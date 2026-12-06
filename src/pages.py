@@ -456,24 +456,27 @@ def inquire(pic, img, ARROW, TEXT):
 <section class="page-hero plain">
   <div class="inner wrap"><span class="label">Check your date</span><h1>Tell us<br>about your day</h1><p class="muted">We reply with availability and a quote within 1 business day. Weekend inquiries are answered Monday.</p></div>
 </section>
-<section class="band" style="padding-top:20px" aria-label="Inquiry">
-  <div class="wrap split">
-    {HB_EMBED}
-    <aside>
-      <h2 class="h-md">What happens <em>next</em></h2>
-      <ol class="steps one">
-        <li><h3>Availability &amp; quote</h3><p>Within 1 business day.</p></li>
-        <li><h3>Hold your date</h3><p>Sign your agreement and pay the reservation fee.</p></li>
-        <li><h3>Trial, schedule, wedding day</h3><p>With the same artist throughout.</p></li>
-      </ol>
-      <p class="terms">Balance due 7 days before. 20% gratuity included. No hidden fees. <a href="faq.html#policies">Policies</a></p>
-      <ul class="contact-list">
-        <li><a href="{TEXT}">Text 407-738-1155</a></li>
-        <li><a href="tel:+14077381155">Call 407-738-1155</a></li>
-        <li><a href="mailto:info@true-artistry.com">info@true-artistry.com</a></li>
-        <li><a href="https://www.instagram.com/trueartistryteam/">DM @trueartistryteam</a></li>
-      </ul>
-    </aside>
+<section class="band inq-steps" aria-label="What happens next">
+  <div class="wrap">
+    <ol class="steps three">
+      <li><h3>Availability &amp; quote</h3><p>Within 1 business day.</p></li>
+      <li><h3>Hold your date</h3><p>Sign your agreement and pay the reservation fee.</p></li>
+      <li><h3>Trial, schedule, wedding day</h3><p>With the same artist throughout.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="band inq-form" aria-labelledby="inq-form-title">
+  <div class="wrap">
+    <span class="label eyebrow">Inquiry form</span>
+    <h2 id="inq-form-title" class="statement">Start <em>here</em></h2>
+    <div class="form-card">{HB_EMBED}</div>
+    <p class="terms center">Balance due 7 days before. 20% gratuity included. No hidden fees. <a href="faq.html#policies">Policies</a></p>
+    <ul class="contact-row">
+      <li><a href="{TEXT}">Text 407-738-1155</a></li>
+      <li><a href="tel:+14077381155">Call 407-738-1155</a></li>
+      <li><a href="mailto:info@true-artistry.com">info@true-artistry.com</a></li>
+      <li><a href="https://www.instagram.com/trueartistryteam/">DM @trueartistryteam</a></li>
+    </ul>
   </div>
 </section>
 """
