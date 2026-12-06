@@ -119,7 +119,7 @@ def footer():
   </div>
 </footer>
 <a class="float-text" href="{TEXT_HREF}">{CHAT}Text us</a>
-<div class="mobile-bar"><a class="btn ghost" href="{TEXT_HREF}">Text us</a><a class="btn" href="inquire.html">Check your date</a></div>"""
+<div class="mobile-bar"><a class="btn ghost" href="{TEXT_HREF}">Text me</a><a class="btn" href="inquire.html">Book your consultation</a></div>"""
 
 
 SCHEMA = json.dumps({
