@@ -44,7 +44,7 @@ No Martini template code, fonts or stock images are used. Tonic's license limits
 
 ## Before launch
 
-1. **Images:** photos currently load from the existing site's image CDN (`img1.wsimg.com`). Download the originals into `assets/img/portfolio/` and update `img()` in `build.py` before the GoDaddy site is cancelled.
+1. **Images:** done. Photos are stored in `assets/img/photos` as WebP.
 2. **Inquiry form:** set `data-endpoint` on `#inquiry-form` in `src/pages.py` to a form service (e.g. Formspree). Until then, the form opens the visitor's email app.
 3. **Reviews:** add 4 to 6 real reviews (TODO in `home()`), with permission.
 4. **Facts to confirm:**
