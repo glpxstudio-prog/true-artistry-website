@@ -14,18 +14,24 @@ ADDRESS = "7350 Futures Dr, Ste 22, Studio 10, Orlando, FL 32819"
 MAPS = "https://maps.google.com/?cid=6950850715816606555"
 SMS = "sms:+14077381155?&body=Hi%20True%20Artistry!%20"
 
-# (label, sub-label, href, icon key). Handles copied from Iliana's Popl card (2026-12-06).
+# (label, sub-label, href, icon key). Handles copied from Iliana's Popl card and Linktree (linktr.ee/true_art), 2026-12-06.
 LINKS = [
     ("Bridal hair & makeup", "Packages, trials and the wedding day", "bridal-hair-makeup-orlando.html", "heart"),
     ("Events & editorial", "Quinceañeras, sweet sixteens, corporate, shoots", "special-events-makeup-orlando.html", "star"),
     ("Private makeup classes", "Learn the pro techniques", "makeup-classes-orlando.html", "brush"),
     ("Portfolio", "See recent work", "portfolio.html", "image"),
     ("Google reviews", "5.0 stars from 37 clients", GOOGLE_URL, "google"),
+    ("Leave us a review", "Tell others about your experience", "https://tinyurl.com/4m4t6wkm", "star"),
+    ("Media kit", "For brands, press and collaborations", "https://www.canva.com/design/DAGNNsyvPAI/w_22oXaMgIOX8kQpsadFSQ/view", "image"),
     ("Instagram @trueartistryteam", "Daily looks and behind the scenes", "https://www.instagram.com/trueartistryteam/", "ig"),
     ("Facebook", "True Artistry Team", "https://www.facebook.com/trueartistryteam", "fb"),
     ("WhatsApp", "Message 407-738-1155", "https://wa.me/14077381155", "sms"),
     ("The Pretty Parlor on WeddingWire", "5.0 stars from 36 couples", WW_URL, "ww"),
     ("The Pretty Parlor on Instagram", "@yourprettyparlor", "https://www.instagram.com/yourprettyparlor/", "ig"),
+    ("Book salon services", "The Pretty Parlor", "https://theprettyparlor.glossgenius.com/about", "brush"),
+    ("Join our team", "Freelance artist application", "https://docs.google.com/forms/d/e/1FAIpQLScO1sPAwRC1tJ_zk8r0sSVV8SbskvlzhquYDFmuGDCuFMhlDg/viewform", "heart"),
+    ("Shop my Amazon favorites", "Products we use and love", "https://www.amazon.com/shop/trueartistryteam", "bag"),
+    ("Must-haves on ShopMy", "shopmy.us/trueartistry", "https://shopmy.us/trueartistry", "bag"),
     ("Website", "true-artistry.com", "./", "globe"),
 ]
 
@@ -37,6 +43,7 @@ PAYMENTS = [
 ]
 
 ICONS = {
+    "bag": '<path d="M6 7h12l1 14H5zM9 7a3 3 0 0 1 6 0"/>',
     "fb": '<path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/>',
     "pay": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
     "phone": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
