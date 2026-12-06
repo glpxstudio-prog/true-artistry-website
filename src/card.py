@@ -14,8 +14,7 @@ ADDRESS = "7350 Futures Dr, Ste 22, Studio 10, Orlando, FL 32819"
 MAPS = "https://maps.google.com/?cid=6950850715816606555"
 SMS = "sms:+14077381155?&body=Hi%20True%20Artistry!%20"
 
-# (label, sub-label, href, icon key). Payment links (Venmo, Cash App, PayPal) and WhatsApp
-# go here once we have the handles.
+# (label, sub-label, href, icon key). Handles copied from Iliana's Popl card (2026-12-06).
 LINKS = [
     ("Bridal hair & makeup", "Packages, trials and the wedding day", "bridal-hair-makeup-orlando.html", "heart"),
     ("Events & editorial", "Quinceañeras, sweet sixteens, corporate, shoots", "special-events-makeup-orlando.html", "star"),
@@ -23,11 +22,23 @@ LINKS = [
     ("Portfolio", "See recent work", "portfolio.html", "image"),
     ("Google reviews", "5.0 stars from 37 clients", GOOGLE_URL, "google"),
     ("Instagram @trueartistryteam", "Daily looks and behind the scenes", "https://www.instagram.com/trueartistryteam/", "ig"),
+    ("Facebook", "True Artistry Team", "https://www.facebook.com/trueartistryteam", "fb"),
+    ("WhatsApp", "Message 407-738-1155", "https://wa.me/14077381155", "sms"),
     ("The Pretty Parlor on WeddingWire", "5.0 stars from 36 couples", WW_URL, "ww"),
+    ("The Pretty Parlor on Instagram", "@yourprettyparlor", "https://www.instagram.com/yourprettyparlor/", "ig"),
     ("Website", "true-artistry.com", "./", "globe"),
 ]
 
+# Payments: (name, handle shown, href). Copied exactly from the Popl card.
+PAYMENTS = [
+    ("Venmo", "@WhosYourStylista", "https://venmo.com/WhosYourStylista"),
+    ("Cash App", "$WhosYourStylista", "https://cash.app/$WhosYourStylista"),
+    ("PayPal", "TrueArtistryTeam", "https://www.paypal.me/TrueArtistryTeam"),
+]
+
 ICONS = {
+    "fb": '<path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/>',
+    "pay": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
     "phone": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
     "sms": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
@@ -112,6 +123,7 @@ h2{{font:600 11.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:upper
 .lk-ic{{width:42px;height:42px;flex:none;border-radius:12px;background:var(--blush);color:var(--ox);display:grid;place-items:center}} .lk-ic svg{{width:21px;height:21px}}
 .lk-tx{{flex:1;min-width:0}} .lk-tx b{{display:block;font-weight:600;font-size:15px}} .lk-tx small{{display:block;color:var(--soft);font-size:13px}}
 .lk-go{{font-size:24px;color:var(--red);line-height:1}}
+.pay{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px}} .py{{background:#fff;border-radius:16px;padding:14px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 6px 18px -14px rgba(90,13,9,.6)}} .py b{{font-size:14px}} .py small{{font-size:11px;color:var(--soft);word-break:break-all}}
 .addr{{margin:26px 20px 0;padding:18px;background:var(--blush);border-radius:16px;font-size:14px;text-align:center}} .addr a{{text-decoration:underline;text-underline-offset:3px}}
 .qr{{text-align:center;margin:26px 20px 0}} .qr img{{width:168px;height:168px;background:#fff;padding:10px;border-radius:16px}} .qr p{{font-size:13px;color:var(--soft);margin:8px 0 0}}
 footer{{text-align:center;font-size:12px;color:var(--soft);margin-top:26px}}
@@ -136,6 +148,8 @@ footer{{text-align:center;font-size:12px;color:var(--soft);margin-top:26px}}
   <div class="quick">{quick}</div>
   <h2>Links</h2>
   <nav class="links" aria-label="Links">{links}</nav>
+  <h2>Pay a deposit or balance</h2>
+  <div class="links">{"".join(f'<a class="lk" href="{h}" rel="noopener"><span class="lk-ic">{icon("pay")}</span><span class="lk-tx"><b>{n}</b><small>{t}</small></span><span class="lk-go" aria-hidden="true">›</span></a>' for n, t, h in PAYMENTS)}</div>
   <div class="addr"><b>Studio (by appointment)</b><br><a href="{MAPS}" rel="noopener">{ADDRESS}</a><br><a href="tel:{PHONE}">{PHONE_TXT}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
   <div class="qr"><img src="assets/img/qr-links.svg" alt="QR code for true-artistry.com/links" width="168" height="168"><p>Scan to open this card</p></div>
   <footer>© True-Artistry LLC</footer>
