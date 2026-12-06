@@ -10,7 +10,7 @@ A static website for True Artistry, luxury bridal hair and makeup in Orlando and
 | `bridal-hair-makeup-orlando.html` | Bridal |
 | `special-events-makeup-orlando.html` | Events & Production |
 | `makeup-classes-orlando.html` | Private classes |
-| `portfolio.html` | Portfolio (70 images in 6 sections) |
+| `portfolio.html` | Portfolio (69 images in 6 sections) |
 | `about.html` | About Iliana and the studio |
 | `faq.html` | FAQ and policies |
 | `inquire.html` | Check your date (inquiry form) |

@@ -9,6 +9,7 @@
 <meta property="og:title" content="Check Your Wedding Date | True Artistry Orlando">
 <meta property="og:description" content="Tell us your date and venue. True Artistry replies with availability and a quote for bridal hair and makeup within 1 business day.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://true-artistry.com/inquire.html">
 <meta property="og:image" content="https://true-artistry.com/assets/img/og-logo.png">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -18,7 +19,7 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BeautySalon", "name": "True Artistry", "url": "https://true-artistry.com", "telephone": "+1-407-738-1155", "email": "info@true-artistry.com", "image": "https://true-artistry.com/assets/img/og-logo.png", "address": {"@type": "PostalAddress", "streetAddress": "7350 Futures Drive, Ste 22, Studio 10", "addressLocality": "Orlando", "addressRegion": "FL", "postalCode": "32819", "addressCountry": "US"}, "areaServed": "Central Florida", "sameAs": ["https://www.instagram.com/trueartistryteam/"]}</script>
 </head>
-<body>
+<body class="no-bar">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header light">
   <nav class="nav" aria-label="Main">
@@ -28,7 +29,7 @@
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </nav>
 </header>
-<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
   <button class="close" type="button">Close</button>
   <ul><li><a href="index.html">Home</a></li><li><a href="bridal-hair-makeup-orlando.html">Bridal</a></li><li><a href="special-events-makeup-orlando.html">Events</a></li><li><a href="makeup-classes-orlando.html">Classes</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li><li><a href="inquire.html">Check your date</a></li></ul>
   <p class="label">407-738-1155 · info@true-artistry.com</p>
@@ -43,26 +44,27 @@
     <form id="inquiry-form" data-endpoint="" novalidate>
       <!-- To receive submissions without email apps, set data-endpoint to a form service URL (e.g. Formspree). -->
       <div class="form-grid">
-        <div class="field"><label for="f-name">Your name <span class="req">*</span></label><input id="f-name" name="Name" autocomplete="name" required></div>
-        <div class="field"><label for="f-contact">Email or phone <span class="req">*</span></label><input id="f-contact" name="Email or phone" autocomplete="email" required></div>
-        <div class="field"><label for="f-date">Event date <span class="req">*</span></label><input id="f-date" name="Event date" type="date" required></div>
-        <div class="field"><label for="f-venue">Venue or getting-ready location <span class="req">*</span></label><input id="f-venue" name="Venue" required></div>
+        <div class="field"><label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="Name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="Email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="Phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="f-date">Event date <span class="req" aria-hidden="true">*</span></label><input id="f-date" name="Event date" type="date" required></div>
+        <div class="field"><label for="f-venue">Venue or getting-ready location <span class="req" aria-hidden="true">*</span></label><input id="f-venue" name="Venue" required></div>
         <div class="field"><label for="f-type">Event type</label><select id="f-type" name="Event type"><option>Wedding</option><option>Engagement</option><option>Quinceañera</option><option>Special event</option><option>Photo or film shoot</option><option>Private class</option></select></div>
         <div class="field"><label for="f-how">How did you find us?</label><input id="f-how" name="Found us via"></div>
-        <div class="field"><label for="f-makeup">Makeup services</label><input id="f-makeup" name="Makeup services" placeholder="e.g. 4 to 6"><span class="hint">Estimates are fine.</span></div>
-        <div class="field"><label for="f-hair">Hair services</label><input id="f-hair" name="Hair services" placeholder="e.g. 3"><span class="hint">Estimates are fine.</span></div>
+        <div class="field"><label for="f-makeup">Number of people: makeup</label><input id="f-makeup" name="People for makeup" placeholder="e.g. 4 to 6" aria-describedby="h-makeup"><span class="hint" id="h-makeup">Estimates are fine.</span></div>
+        <div class="field"><label for="f-hair">Number of people: hair</label><input id="f-hair" name="People for hair" placeholder="e.g. 3" aria-describedby="h-hair"><span class="hint" id="h-hair">Estimates are fine.</span></div>
         <div class="field full"><label for="f-inspo">A look you love</label><input id="f-inspo" name="Inspiration link" type="url" placeholder="Instagram or Pinterest link"></div>
         <div class="field full"><label for="f-notes">Anything else?</label><textarea id="f-notes" name="Notes"></textarea></div>
       </div>
-      <div class="actions" style="margin-top:24px"><button class="btn" type="submit">Send my inquiry</button></div>
+      <div class="actions mt-m"><button class="btn" type="submit">Send my inquiry</button></div>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
     <aside>
-      <h2 style="font-size:clamp(34px,4vw,56px)">What happens <em>next</em></h2>
-      <ol class="steps" style="grid-template-columns:1fr;margin-top:24px">
-        <li><h4>Availability &amp; quote</h4><p>Within 1 business day.</p></li>
-        <li><h4>Hold your date</h4><p>Sign your agreement and pay the reservation fee.</p></li>
-        <li><h4>Trial, schedule, wedding day</h4><p>With the same artist throughout.</p></li>
+      <h2 class="h-md">What happens <em>next</em></h2>
+      <ol class="steps one">
+        <li><h3>Availability &amp; quote</h3><p>Within 1 business day.</p></li>
+        <li><h3>Hold your date</h3><p>Sign your agreement and pay the reservation fee.</p></li>
+        <li><h3>Trial, schedule, wedding day</h3><p>With the same artist throughout.</p></li>
       </ol>
       <p class="terms">Balance due 7 days before. 20% gratuity included. No hidden fees. <a href="faq.html#policies">Policies</a></p>
       <ul class="contact-list">
@@ -82,11 +84,11 @@
     <div class="footer-top">
       <div>
         <img class="footer-mark" src="assets/img/logo-wordmark-light.svg" alt="True Artistry" width="320" height="125">
-        <p class="muted" style="color:rgba(250,247,244,.75);margin-top:22px;max-width:24em">Luxury bridal hair and makeup in Orlando and across Central Florida. In studio or on location.</p>
+        <p class="footer-note">Luxury bridal hair and makeup in Orlando and across Central Florida. In studio or on location.</p>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="bridal-hair-makeup-orlando.html">Bridal</a></li><li><a href="special-events-makeup-orlando.html">Events</a></li><li><a href="makeup-classes-orlando.html">Classes</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li><li><a href="inquire.html">Check your date</a></li></ul></div>
-      <div><h4>More</h4><ul><li><a href="areas-we-serve.html">Areas & venues we serve</a></li><li><a href="join-the-team.html">Join the team</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
-      <div><h4>Visit &amp; contact</h4><ul>
+      <div><p class="label fh">Explore</p><ul><li><a href="bridal-hair-makeup-orlando.html">Bridal</a></li><li><a href="special-events-makeup-orlando.html">Events</a></li><li><a href="makeup-classes-orlando.html">Classes</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ</a></li><li><a href="inquire.html">Check your date</a></li></ul></div>
+      <div><p class="label fh">More</p><ul><li><a href="areas-we-serve.html">Areas & venues we serve</a></li><li><a href="join-the-team.html">Join the team</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><p class="label fh">Visit &amp; contact</p><ul>
         <li>7350 Futures Dr, Ste 22, Studio 10<br>Orlando, FL 32819</li>
         <li><a href="tel:+14077381155">407-738-1155</a></li>
         <li><a href="mailto:info@true-artistry.com">info@true-artistry.com</a></li>

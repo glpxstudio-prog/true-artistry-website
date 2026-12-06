@@ -6,6 +6,23 @@ confirmation before launch (see README).
 """
 
 
+PACKAGES = """    <div class="packages">
+      <article class="package">
+        <div><h3>The O'Natural</h3><span class="label tag">For the bride who wants to look like herself, glowing</span></div>
+        <div><p>You, with a subtle radiance and a gentle glow.</p><ul><li>Consultation and timeline coordination</li><li>Airbrush or traditional foundation, with lashes</li><li>Bridal hairstyling</li><li>Touch-up kit</li></ul><a class="text-link" href="inquire.html">Check your date</a></div>
+      </article>
+      <article class="package">
+        <div><h3>A Touch of Glam</h3><span class="label tag">Soft glam for you and your "I do" crew</span></div>
+        <div><p>Sculpted, highlighted and timeless, so you look flawless in every photo.</p><ul><li>Consultation and timeline coordination</li><li>Airbrush or traditional foundation, with lashes</li><li>Bridal hairstyling</li><li>Touch-up and aftercare kit</li><li>Artist touch-ups for 1 hour after services</li></ul><a class="text-link" href="inquire.html">Check your date</a></div>
+      </article>
+      <article class="package">
+        <div><h3>Make a Statement</h3><span class="label tag">Full glam for the confident, extravagant bride</span></div>
+        <div><p>Stand out from the crowd, with an artist on hand through your ceremony.</p><ul><li>Consultation and timeline coordination</li><li>Airbrush or traditional foundation, lashes and a makeup punch-up</li><li>Bridal hairstyling, 2 looks</li><li>Touch-up and aftercare kit</li><li>Artist stays for touch-ups until the end of the ceremony</li></ul><a class="text-link" href="inquire.html">Check your date</a></div>
+      </article>
+    </div>
+    <p class="terms"><strong>Booking terms.</strong> A signed agreement and reservation fee secure your date. The balance is due 7 days before. 20% gratuity is included. No hidden fees. <a href="faq.html#policies">Full policies</a></p>"""
+
+
 def home(pic, img, ARROW, TEXT):
     return f"""
 <section class="hero" aria-label="True Artistry">
@@ -38,10 +55,10 @@ def home(pic, img, ARROW, TEXT):
   <div class="wrap">
     <h2 id="links-title" class="label">Start here</h2>
     <div class="link-rows">
-      <a class="link-row" href="bridal-hair-makeup-orlando.html"><span><h3>Bridal</h3><span class="sub">Packages, your bridal party and your trial</span></span>{ARROW}</a>
-      <a class="link-row" href="special-events-makeup-orlando.html"><span><h3>Events &amp; Production</h3><span class="sub">Quinceañeras, galas, film, print and special effects</span></span>{ARROW}</a>
-      <a class="link-row" href="makeup-classes-orlando.html"><span><h3>Private Classes</h3><span class="sub">Learn pro techniques with the products you own</span></span>{ARROW}</a>
-      <a class="link-row" href="portfolio.html"><span><h3>The Portfolio</h3><span class="sub">Bridal, beauty, editorial and SFX work</span></span>{ARROW}</a>
+      <a class="link-row" href="bridal-hair-makeup-orlando.html"><div><h3>Bridal</h3><span class="sub">Packages, your bridal party and your trial</span></div>{ARROW}</a>
+      <a class="link-row" href="special-events-makeup-orlando.html"><div><h3>Events &amp; Production</h3><span class="sub">Quinceañeras, galas, film, print and special effects</span></div>{ARROW}</a>
+      <a class="link-row" href="makeup-classes-orlando.html"><div><h3>Private Classes</h3><span class="sub">Learn pro techniques with the products you own</span></div>{ARROW}</a>
+      <a class="link-row" href="portfolio.html"><div><h3>The Portfolio</h3><span class="sub">Bridal, beauty, editorial and SFX work</span></div>{ARROW}</a>
     </div>
   </div>
 </section>
@@ -65,29 +82,15 @@ def home(pic, img, ARROW, TEXT):
 <section class="band paper" aria-labelledby="pk-title">
   <div class="wrap">
     <span class="label eyebrow">Bridal packages</span>
-    <h2 id="pk-title" class="statement" style="font-size:clamp(44px,7vw,110px)">Choose <em>your</em> look</h2>
-    <div class="packages">
-      <article class="package">
-        <div><h3>The O'Natural</h3><span class="label tag">For the bride who wants to look like herself, glowing</span></div>
-        <div><p>You, with a subtle radiance and a gentle glow.</p><ul><li>Consultation and timeline coordination</li><li>Airbrush or traditional foundation, with lashes</li><li>Bridal hairstyling</li><li>Touch-up kit</li></ul><a class="text-link" href="inquire.html">Check your date</a></div>
-      </article>
-      <article class="package">
-        <div><h3>A Touch of Glam</h3><span class="label tag">Soft glam for you and your "I do" crew</span></div>
-        <div><p>Sculpted, highlighted and timeless, so you look flawless in every photo.</p><ul><li>Consultation and timeline coordination</li><li>Airbrush or traditional foundation, with lashes</li><li>Bridal hairstyling</li><li>Touch-up and aftercare kit</li><li>Artist touch-ups for 1 hour after services</li></ul><a class="text-link" href="inquire.html">Check your date</a></div>
-      </article>
-      <article class="package">
-        <div><h3>Make a Statement</h3><span class="label tag">Full glam for the confident, extravagant bride</span></div>
-        <div><p>Stand out from the crowd, with an artist on hand through your ceremony.</p><ul><li>Consultation and timeline coordination</li><li>Airbrush or traditional foundation, lashes and a makeup punch-up</li><li>Bridal hairstyling, 2 looks</li><li>Touch-up and aftercare kit</li><li>Artist stays for touch-ups until the end of the ceremony</li></ul><a class="text-link" href="inquire.html">Check your date</a></div>
-      </article>
-    </div>
-    <p class="terms"><strong>Booking terms.</strong> A signed agreement and reservation fee secure your date. The balance is due 7 days before. 20% gratuity is included. No hidden fees. <a href="faq.html#policies">Full policies</a></p>
+    <h2 id="pk-title" class="statement h-xl">Choose <em>your</em> look</h2>
+    {PACKAGES}
   </div>
 </section>
 
 <section class="work-band" aria-labelledby="work-title">
   <h2 id="work-title" class="giant">Our<br>work</h2>
   <figure>{pic(16, "Bride in a pink lehenga with jewel-toned glam beside her partner")}</figure>
-  <div class="after"><p style="max-width:32em;margin:0 auto 26px">Every skin tone, every hair texture, every age. Our portfolio is real clients, styled by our team.</p><a class="btn light" href="portfolio.html">View the portfolio</a></div>
+  <div class="after"><p class="narrow" style="margin-bottom:26px">Every skin tone, every hair texture, every age. Our portfolio is real clients, styled by our team.</p><a class="btn light" href="portfolio.html">View the portfolio</a></div>
 </section>
 
 <section class="band" aria-labelledby="founder-title">
@@ -108,20 +111,20 @@ def home(pic, img, ARROW, TEXT):
 <section class="band dark rounded-top" aria-labelledby="steps-title">
   <div class="wrap">
     <span class="label eyebrow">How it works</span>
-    <h2 id="steps-title" class="statement" style="font-size:clamp(44px,7vw,110px)">Calm, <em>start</em> to finish</h2>
+    <h2 id="steps-title" class="statement h-xl">Calm, <em>start</em> to finish</h2>
     <ol class="steps">
-      <li><h4>Inquire</h4><p>Share your date, venue and party size.</p></li>
-      <li><h4>Quote &amp; agreement</h4><p>We confirm availability. Your agreement and reservation fee hold the date.</p></li>
-      <li><h4>Your trial</h4><p>With the same artist who styles you on the day.</p></li>
-      <li><h4>Your schedule</h4><p>We build and send it 3 to 4 weeks before the wedding.</p></li>
-      <li><h4>Wedding morning</h4><p>We arrive, set up and keep everyone on time.</p></li>
+      <li><h3>Inquire</h3><p>Share your date, venue and party size.</p></li>
+      <li><h3>Quote &amp; agreement</h3><p>We confirm availability. Your agreement and reservation fee hold the date.</p></li>
+      <li><h3>Your trial</h3><p>With the same artist who styles you on the day.</p></li>
+      <li><h3>Your schedule</h3><p>We build and send it 3 to 4 weeks before the wedding.</p></li>
+      <li><h3>Wedding morning</h3><p>We arrive, set up and keep everyone on time.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="band paper" aria-labelledby="rev-title">
   <div class="wrap">
-    <div class="review-head"><div><span class="label eyebrow">Take it from our brides</span><h2 id="rev-title" class="statement" style="font-size:clamp(44px,7vw,110px)">Kind <em>words</em></h2></div></div>
+    <div class="review-head"><div><span class="label eyebrow">Take it from our brides</span><h2 id="rev-title" class="statement h-xl">Kind <em>words</em></h2></div></div>
     <!-- TODO: add 4 to 6 real, short reviews (first name, month and year) once Iliana approves them. -->
     <div class="review-links">
       <a class="review-card" href="https://www.google.com/search?q=True+Artistry+Orlando+reviews"><span class="label">Google</span><h3>Read our Google reviews</h3><span class="text-link">Open reviews</span></a>
@@ -133,7 +136,7 @@ def home(pic, img, ARROW, TEXT):
 <section class="band" aria-labelledby="faq-title">
   <div class="narrow">
     <span class="label eyebrow">Questions brides ask first</span>
-    <h2 id="faq-title" class="statement" style="font-size:clamp(40px,6vw,88px)">Good <em>to</em> know</h2>
+    <h2 id="faq-title" class="statement">Good <em>to</em> know</h2>
     <div class="faq">
       <details><summary>Will my trial artist be my wedding-day artist?</summary><div class="answer">Yes. The artist who does your trial is the same artist who styles you on your wedding day.</div></details>
       <details><summary>How much time do you need per person?</summary><div class="answer">Brides: 1 hour for hair and 1 hour for makeup. Bridesmaids and mothers: 45 minutes for hair and 45 minutes for makeup.</div></details>
@@ -141,7 +144,7 @@ def home(pic, img, ARROW, TEXT):
       <details><summary>How do I book my date?</summary><div class="answer">A signed bridal service agreement and a reservation payment secure your wedding date. Start with the inquiry form and we'll send availability and a quote.</div></details>
       <details><summary>Are there hidden fees?</summary><div class="answer">No. Standard 20% gratuity is included, and every additional fee is listed on your quote.</div></details>
     </div>
-    <p style="margin-top:28px"><a class="text-link" href="faq.html">All questions</a></p>
+    <p class="mt-m"><a class="text-link" href="faq.html">All questions</a></p>
   </div>
 </section>
 """
@@ -151,7 +154,7 @@ def bridal(pic, img, ARROW, TEXT):
     return f"""
 <section class="page-hero">
   {pic(11, "Bride with glowing skin and soft waves beside her groom", w=2000, eager=True)}
-  <div class="inner wrap"><span class="label">Bridal hair &amp; makeup · Orlando, FL</span><h1>Bridal hair<br>&amp; makeup</h1><p>Long-wear, photo-ready beauty for you and your bridal party, in our Orlando studio or wherever you are getting ready.</p><div class="actions" style="margin-top:24px"><a class="btn light" href="inquire.html">Check your date</a><a class="btn ghost" href="portfolio.html#bridal">See bridal work</a></div></div>
+  <div class="inner wrap"><span class="label">Bridal hair &amp; makeup · Orlando, FL</span><h1>Bridal hair<br>&amp; makeup</h1><p>Long-wear, photo-ready beauty for you and your bridal party, in our Orlando studio or wherever you are getting ready.</p><div class="actions mt-m"><a class="btn light" href="inquire.html">Check your date</a><a class="btn ghost" href="portfolio.html#bridal">See bridal work</a></div></div>
 </section>
 
 <section class="sheet" aria-labelledby="g-title">
@@ -168,16 +171,32 @@ def bridal(pic, img, ARROW, TEXT):
   </div>
 </section>
 
-<section class="band paper" aria-labelledby="morning-title">
+<section class="band paper" aria-labelledby="bpk-title">
+  <div class="wrap">
+    <span class="label eyebrow">Bridal packages</span>
+    <h2 id="bpk-title" class="statement h-xl">Three ways <em>to</em> glow</h2>
+    {PACKAGES}
+  </div>
+</section>
+
+<section class="photo-band" aria-labelledby="bb-title">
+  {pic(20, "Bride with romantic waves and a crystal hairpiece beside her groom", w=2000)}
+  <div class="inner wrap">
+    <h2 id="bb-title" class="stagger"><span>Same artist</span><span>trial to</span><span>wedding day</span></h2>
+    <p>The artist who does your trial is the artist who styles you on the morning, so nothing is left to chance.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="morning-title">
   <div class="wrap">
     <span class="label eyebrow">Your wedding morning</span>
-    <h2 id="morning-title" class="statement" style="font-size:clamp(44px,7vw,110px)">Step <em>by</em> step</h2>
+    <h2 id="morning-title" class="statement h-xl">Step <em>by</em> step</h2>
     <ol class="steps">
-      <li><h4>Your trial</h4><p>One look per trial, with your wedding-day artist. Extra looks can be booked back to back.</p></li>
-      <li><h4>Your schedule</h4><p>Our scheduling team sends it 3 to 4 weeks out for your approval.</p></li>
-      <li><h4>Arrival</h4><p>Your artists arrive and set up where you are getting ready.</p></li>
-      <li><h4>Services</h4><p>Hair or makeup first, whatever suits your day. We keep everyone on time.</p></li>
-      <li><h4>Touch-ups</h4><p>Depending on your package, your artist stays for touch-ups.</p></li>
+      <li><h3>Your trial</h3><p>One look per trial, with your wedding-day artist. Extra looks can be booked back to back.</p></li>
+      <li><h3>Your schedule</h3><p>Our scheduling team sends it 3 to 4 weeks out for your approval.</p></li>
+      <li><h3>Arrival</h3><p>Your artists arrive and set up where you are getting ready.</p></li>
+      <li><h3>Services</h3><p>Hair or makeup first, whatever suits your day. We keep everyone on time.</p></li>
+      <li><h3>Touch-ups</h3><p>Depending on your package, your artist stays for touch-ups.</p></li>
     </ol>
   </div>
 </section>
@@ -186,9 +205,9 @@ def bridal(pic, img, ARROW, TEXT):
   <div class="wrap split reverse">
     <div>
       <span class="label eyebrow">Your bridal party</span>
-      <h2 id="party-title" style="font-size:clamp(40px,5vw,72px)">Everyone, <em>camera-ready</em></h2>
-      <p style="margin-top:22px">We style bridesmaids, mothers and the rest of your party. Plan on 45 minutes per person for hair and 45 minutes for makeup. Every adult makeup application includes complimentary lashes.</p>
-      <p>We build the schedule backwards from your photographer's arrival, and add a second artist when your party size needs one.</p>
+      <h2 id="party-title" class="h-lg">Everyone, <em>camera-ready</em></h2>
+      <p class="mt-s">We style bridesmaids, mothers and the rest of your party. Plan on 45 minutes per person for hair and 45 minutes for makeup. Every adult makeup application includes complimentary lashes.</p>
+      <p>Our scheduling team builds your timeline and sends it 3 to 4 weeks before the wedding for your approval.</p>
       <a class="btn" href="inquire.html">Check your date</a>
     </div>
     <figure>{pic(17, "Bride with bridesmaids in rose dresses, all with soft glam")}</figure>
@@ -198,7 +217,7 @@ def bridal(pic, img, ARROW, TEXT):
 <section class="band blush" aria-labelledby="prep-title">
   <div class="narrow">
     <span class="label eyebrow">Getting ready</span>
-    <h2 id="prep-title" style="font-size:clamp(40px,5vw,72px)">How to <em>prepare</em></h2>
+    <h2 id="prep-title" class="h-lg">How to <em>prepare</em></h2>
     <ul class="contact-list">
       <li>Book your last facial at least 1 week before the wedding, and try one a few months ahead to see how your skin reacts.</li>
       <li>Have brows professionally groomed and any waxing done 5 to 7 days before.</li>
@@ -213,11 +232,25 @@ def bridal(pic, img, ARROW, TEXT):
 <section class="band" aria-labelledby="price-title">
   <div class="narrow">
     <span class="label eyebrow">Pricing</span>
-    <h2 id="price-title" style="font-size:clamp(40px,5vw,72px)">A quote <em>for</em> your day</h2>
-    <p style="margin-top:20px">Every wedding is quoted for its party size, location, foundation choice (airbrush or traditional) and touch-up time. Send your details and we'll reply with availability and a quote within 1 business day.</p>
+    <h2 id="price-title" class="h-lg">A quote <em>for</em> your day</h2>
+    <p class="mt-s">Every wedding is quoted for its party size, location, foundation choice (airbrush or traditional) and touch-up time. Send your details and we'll reply with availability and a quote within 1 business day.</p>
     <!-- TODO: add "from $X" per package if Iliana approves. -->
     <p class="terms" id="terms"><strong>Booking terms.</strong> A signed bridal service agreement and reservation fee secure your date; the reservation fee is non-refundable. Balance due 7 days before your event. Cancellations in writing up to 90 days before; after that a 30% fee applies. 20% gratuity included. No hidden fees.</p>
-    <div class="actions" style="margin-top:28px"><a class="btn" href="inquire.html">Check your date</a><a class="text-link" href="faq.html">Read the FAQ</a></div>
+    <div class="actions mt-m"><a class="btn" href="inquire.html">Check your date</a><a class="text-link" href="faq.html">Read the FAQ</a></div>
+  </div>
+</section>
+
+<section class="band paper" aria-labelledby="bfaq-title">
+  <div class="narrow">
+    <span class="label eyebrow">Bridal questions</span>
+    <h2 id="bfaq-title" class="statement h-xl">Good <em>to</em> know</h2>
+    <div class="faq">
+      <details><summary>How many looks does a trial include?</summary><div class="answer">One look per trial. We can book back-to-back trial looks, each at the trial price.</div></details>
+      <details><summary>When is the balance due?</summary><div class="answer">7 days before your event date.</div></details>
+      <details><summary>Can our headcount change?</summary><div class="answer">Yes, up to 90 days before the wedding. After that, a 30% fee applies to dropped services. You can add services later, subject to artist availability.</div></details>
+      <details><summary>Will I get a schedule?</summary><div class="answer">Yes. Our scheduling team sends a detailed schedule 3 to 4 weeks before the wedding for your approval.</div></details>
+      <details><summary>Do you travel to our venue?</summary><div class="answer">Yes, across Central Florida. See <a href="areas-we-serve.html">areas we serve</a>.</div></details>
+    </div>
   </div>
 </section>
 """
@@ -227,31 +260,34 @@ def events(pic, img, ARROW, TEXT):
     return f"""
 <section class="page-hero">
   {pic(22, "Quinceañera with a jeweled crown, soft glam and a gold gown", w=2000, eager=True)}
-  <div class="inner wrap"><span class="label">Events, film &amp; print · Orlando</span><h1>Events &amp;<br>production</h1><p>Camera-ready hair and makeup for celebrations, shoots and sets, in studio or on location.</p><div class="actions" style="margin-top:24px"><a class="btn light" href="inquire.html">Request a quote</a></div></div>
+  <div class="inner wrap"><span class="label">Events, film &amp; print · Orlando</span><h1>Events &amp;<br>production</h1><p>Camera-ready hair and makeup for celebrations, shoots and sets, in studio or on location.</p><div class="actions mt-m"><a class="btn light" href="inquire.html?type=photo">Check your date</a></div></div>
 </section>
 
 <section class="sheet" aria-labelledby="ev-title">
   <div class="wrap">
     <h2 id="ev-title" class="label">What we do</h2>
-    <div class="cards">
+    <div class="cards two">
       <article class="card">{pic(23, "Quinceañera in a lilac ball gown with a sparkling crown")}<div class="body"><h3>Special events</h3><p>Quinceañeras, engagements, galas, proms, milestone birthdays and maternity shoots.</p><span class="label meta">Studio or on location</span></div></article>
       <article class="card">{pic(39, "Fashion editorial look with a white suit on a city street")}<div class="body"><h3>Film, TV &amp; print</h3><p>Headshots and comp cards, music videos, theatrical and television, runway, commercial campaigns and product shoots.</p><span class="label meta">On-set touch-ups</span></div></article>
       <article class="card">{pic(65, "Special-effects face painting in bright abstract colors")}<div class="body"><h3>Special effects</h3><p>Creative and SFX makeup from an artist trained in special effects at Joe Blasco Orlando.</p><span class="label meta">Concept to camera</span></div></article>
-      <article class="card">{pic(33, "Professional headshot with polished, natural makeup")}<div class="body"><h3>Corporate &amp; teams</h3><p>Headshot days and events, so your whole team looks polished and consistent.</p><span class="label meta">Group scheduling</span></div></article>
+      <article class="card">{pic(33, "Professional headshot with polished, natural makeup")}<div class="body"><h3>Corporate &amp; teams</h3><p>Headshot days and events, so your whole team looks polished and consistent.</p><span class="label meta">Studio or on location</span></div></article>
     </div>
   </div>
 </section>
 
-<section class="band dark rounded-top" aria-labelledby="prod-title">
+<section class="photo-band" aria-labelledby="eb-title">
+  {pic(24, "Two quinceañeras in pastel ball gowns with soft glam", w=2000)}
+  <div class="inner wrap"><h2 id="eb-title" class="stagger"><span>Ready</span><span>for every</span><span>close-up</span></h2><p>Long-wear, camera-ready work for celebrations, stills and video.</p></div>
+</section>
+
+<section class="band dark" aria-labelledby="prod-title">
   <div class="wrap">
     <span class="label eyebrow">Production bookings</span>
-    <h2 id="prod-title" class="statement" style="font-size:clamp(44px,7vw,110px)">On time, <em>on set</em></h2>
-    <ol class="steps">
-      <li><h4>Brief</h4><p>Share the concept, looks, talent count and call time.</p></li>
-      <li><h4>Quote</h4><p>We confirm artists and send a quote.</p></li>
-      <li><h4>Prep</h4><p>Moodboards, product choices and skin notes in advance.</p></li>
-      <li><h4>Shoot day</h4><p>We arrive early and stay for touch-ups between setups.</p></li>
-      <li><h4>Wrap</h4><p>Removal and aftercare for talent when needed.</p></li>
+    <h2 id="prod-title" class="statement h-xl">On time, <em>on set</em></h2>
+    <ol class="steps three">
+      <li><h3>Brief</h3><p>Share the concept, looks, talent count and call time.</p></li>
+      <li><h3>Quote</h3><p>We confirm artists and send a quote.</p></li>
+      <li><h3>Shoot day</h3><p>Your artists arrive camera-ready for your call time.</p></li>
     </ol>
   </div>
 </section>
@@ -267,17 +303,18 @@ def classes(pic, img, ARROW, TEXT):
         ("Full Makeup Remedy", "Makeup 911: Retail Therapy and Makeup Bag Revamp together, at a lower rate.", ["Both sessions in one package", "Can be scheduled on two days"]),
     ]
     cards = "".join(
-        f'<article class="card"><div class="body"><h3>{n}</h3><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in pts)}</ul><span class="label meta">Price on request</span></div></article>'
+        f'<article class="package"><div><h3>{n}</h3><span class="label tag">Price on request</span></div><div><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in pts)}</ul><a class="text-link" href="inquire.html?type=private">Check your date</a></div></article>'
         for n, d, pts in items)
     return f"""
 <section class="page-hero">
   {pic(29, "Close-up beauty portrait with fresh, freckled skin and soft makeup", w=2000, eager=True)}
-  <div class="inner wrap"><span class="label">Private makeup classes · Orlando</span><h1>Private<br>classes</h1><p>Learn the techniques pros use, with the products and tools you already love.</p><div class="actions" style="margin-top:24px"><a class="btn light" href="inquire.html">Book a class</a></div></div>
+  <div class="inner wrap"><span class="label">Private makeup classes · Orlando</span><h1>Private<br>classes</h1><p>Learn the techniques pros use, with the products and tools you already love.</p><div class="actions mt-m"><a class="btn light" href="inquire.html?type=private">Check your date</a></div></div>
 </section>
 <section class="sheet paper" aria-labelledby="cl-title">
   <div class="wrap">
-    <h2 id="cl-title" class="label">Choose your class</h2>
-    <div class="cards">{cards}</div>
+    <span class="label eyebrow">Choose your class</span>
+    <h2 id="cl-title" class="statement h-xl">Learn <em>from</em> a pro</h2>
+    <div class="packages">{cards}</div>
     <p class="terms">Also available: everyday natural looks, day-to-night looks, full glam, camera-ready and HD makeup, special effects, and group classes. For beginners, enthusiasts and working professionals.</p>
   </div>
 </section>
@@ -299,7 +336,8 @@ def portfolio(pic, img, ARROW, TEXT):
     jump = "".join(f'<a href="#{k}">{t}</a>' for k, t, _, _ in groups)
     secs = "".join(
         f'<section class="gallery-section" id="{k}" aria-labelledby="{k}-t"><h2 id="{k}-t">{t}</h2><p class="note">{n}</p>'
-        f'<div class="masonry">{"".join(f"<figure>{pic(i, alt[k], w=1000)}</figure>" for i in ids)}</div></section>'
+        f'<div class="masonry">{"".join(f"<figure>{pic(i, alt[k], w=1000, sizes='(max-width: 600px) 50vw, 33vw')}</figure>" for i in ids)}</div>'
+        f'<div class="gallery-cta"><p>Love this look?</p><a class="btn" href="inquire.html">Check your date</a></div></section>'
         for k, t, n, ids in groups)
     return f"""
 <section class="page-hero plain">
@@ -331,11 +369,11 @@ def about(pic, img, ARROW, TEXT):
 <section class="band paper" aria-labelledby="tl-title">
   <div class="wrap">
     <span class="label eyebrow">Training</span>
-    <h2 id="tl-title" class="statement" style="font-size:clamp(44px,7vw,110px)">Built <em>on</em> craft</h2>
-    <ol class="steps" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-      <li><h4>2005</h4><p>Cosmetology at Paul Mitchell Orlando.</p></li>
-      <li><h4>2009</h4><p>Makeup artistry and special effects at Joe Blasco Orlando.</p></li>
-      <li><h4>Today</h4><p>A team of artists serving brides across Central Florida.</p></li>
+    <h2 id="tl-title" class="statement h-xl">Built <em>on</em> craft</h2>
+    <ol class="steps three">
+      <li><h3>2005</h3><p>Cosmetology at Paul Mitchell Orlando.</p></li>
+      <li><h3>2009</h3><p>Makeup artistry and special effects at Joe Blasco Orlando.</p></li>
+      <li><h3>Today</h3><p>A team of artists serving brides across Central Florida.</p></li>
     </ol>
   </div>
 </section>
@@ -343,19 +381,22 @@ def about(pic, img, ARROW, TEXT):
   <div class="wrap split reverse">
     <div>
       <span class="label eyebrow">The studio</span>
-      <h2 id="studio-title" style="font-size:clamp(40px,5vw,72px)">Visit <em>us</em> in Orlando</h2>
+      <h2 id="studio-title" class="h-lg">Visit <em>us</em> in Orlando</h2>
       <ul class="contact-list">
         <li>7350 Futures Drive, Ste 22, Studio 10, Orlando, FL 32819</li>
         <li>Studio hours by appointment, 10 AM to 5 PM</li>
         <li><a href="tel:+14077381155">407-738-1155</a> · <a href="mailto:info@true-artistry.com">info@true-artistry.com</a></li>
       </ul>
-      <p style="margin-top:20px">Prefer us to come to you? We style on location across Central Florida.</p>
+      <p class="mt-s">Prefer us to come to you? We style on location across Central Florida.</p>
       <a class="btn" href="https://maps.google.com/?q=7350+Futures+Drive+Ste+22+Orlando+FL+32819">Get directions</a>
     </div>
     <figure>{pic(31, "Beauty portrait with braids, warm glam and gold earrings")}</figure>
   </div>
 </section>
 """
+
+
+FAQ_GROUPS = []
 
 
 def faq(pic, img, ARROW, TEXT):
@@ -365,7 +406,7 @@ def faq(pic, img, ARROW, TEXT):
         ("booking", "Booking &amp; payments", [
             ("How do I book my wedding date?", "A signed bridal service agreement with a reservation payment is required to book your date."),
             ("When is my final payment due?", "Your final payment is due 7 days before your event date."),
-            ("Does my deposit come off my total?", "Your reservation fee is non-refundable. It covers our coordination and scheduling."),
+            ("Is the reservation fee refundable?", "No. The reservation fee is non-refundable. It covers our coordination and scheduling."),
             ("Are there hidden fees?", "No. Every additional fee is listed on our price menu and your quote."),
             ("Is gratuity included?", "Yes. Standard 20% gratuity is included. You are welcome to tip your artist directly for outstanding service.")]),
         ("trial", "Your trial", [
@@ -389,6 +430,7 @@ def faq(pic, img, ARROW, TEXT):
             ("What if I need to cancel?", "Reservations can be cancelled up to 90 days before the wedding with a written request. After that, a 30% cancellation fee of the full reservation is charged to the card on file."),
             ("What if my headcount changes?", "Counts can change up to 90 days before the wedding. After that, a 30% fee applies to dropped services, paid to the artist for lost work. You can add services after 90 days; if that needs another artist, we'll check availability right away.")]),
     ]
+    FAQ_GROUPS[:] = groups
     jump = "".join(f'<a href="#{k}">{t}</a>' for k, t, _ in groups)
     body = "".join(f'<div class="faq-group" id="{k}"><h2>{t}</h2><div class="faq">{"".join(qa(q, a) for q, a in items)}</div></div>' for k, t, items in groups)
     return f"""
@@ -409,26 +451,27 @@ def inquire(pic, img, ARROW, TEXT):
     <form id="inquiry-form" data-endpoint="" novalidate>
       <!-- To receive submissions without email apps, set data-endpoint to a form service URL (e.g. Formspree). -->
       <div class="form-grid">
-        <div class="field"><label for="f-name">Your name <span class="req">*</span></label><input id="f-name" name="Name" autocomplete="name" required></div>
-        <div class="field"><label for="f-contact">Email or phone <span class="req">*</span></label><input id="f-contact" name="Email or phone" autocomplete="email" required></div>
-        <div class="field"><label for="f-date">Event date <span class="req">*</span></label><input id="f-date" name="Event date" type="date" required></div>
-        <div class="field"><label for="f-venue">Venue or getting-ready location <span class="req">*</span></label><input id="f-venue" name="Venue" required></div>
+        <div class="field"><label for="f-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="Name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="Email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="Phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="f-date">Event date <span class="req" aria-hidden="true">*</span></label><input id="f-date" name="Event date" type="date" required></div>
+        <div class="field"><label for="f-venue">Venue or getting-ready location <span class="req" aria-hidden="true">*</span></label><input id="f-venue" name="Venue" required></div>
         <div class="field"><label for="f-type">Event type</label><select id="f-type" name="Event type"><option>Wedding</option><option>Engagement</option><option>Quinceañera</option><option>Special event</option><option>Photo or film shoot</option><option>Private class</option></select></div>
         <div class="field"><label for="f-how">How did you find us?</label><input id="f-how" name="Found us via"></div>
-        <div class="field"><label for="f-makeup">Makeup services</label><input id="f-makeup" name="Makeup services" placeholder="e.g. 4 to 6"><span class="hint">Estimates are fine.</span></div>
-        <div class="field"><label for="f-hair">Hair services</label><input id="f-hair" name="Hair services" placeholder="e.g. 3"><span class="hint">Estimates are fine.</span></div>
+        <div class="field"><label for="f-makeup">Number of people: makeup</label><input id="f-makeup" name="People for makeup" placeholder="e.g. 4 to 6" aria-describedby="h-makeup"><span class="hint" id="h-makeup">Estimates are fine.</span></div>
+        <div class="field"><label for="f-hair">Number of people: hair</label><input id="f-hair" name="People for hair" placeholder="e.g. 3" aria-describedby="h-hair"><span class="hint" id="h-hair">Estimates are fine.</span></div>
         <div class="field full"><label for="f-inspo">A look you love</label><input id="f-inspo" name="Inspiration link" type="url" placeholder="Instagram or Pinterest link"></div>
         <div class="field full"><label for="f-notes">Anything else?</label><textarea id="f-notes" name="Notes"></textarea></div>
       </div>
-      <div class="actions" style="margin-top:24px"><button class="btn" type="submit">Send my inquiry</button></div>
+      <div class="actions mt-m"><button class="btn" type="submit">Send my inquiry</button></div>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
     <aside>
-      <h2 style="font-size:clamp(34px,4vw,56px)">What happens <em>next</em></h2>
-      <ol class="steps" style="grid-template-columns:1fr;margin-top:24px">
-        <li><h4>Availability &amp; quote</h4><p>Within 1 business day.</p></li>
-        <li><h4>Hold your date</h4><p>Sign your agreement and pay the reservation fee.</p></li>
-        <li><h4>Trial, schedule, wedding day</h4><p>With the same artist throughout.</p></li>
+      <h2 class="h-md">What happens <em>next</em></h2>
+      <ol class="steps one">
+        <li><h3>Availability &amp; quote</h3><p>Within 1 business day.</p></li>
+        <li><h3>Hold your date</h3><p>Sign your agreement and pay the reservation fee.</p></li>
+        <li><h3>Trial, schedule, wedding day</h3><p>With the same artist throughout.</p></li>
       </ol>
       <p class="terms">Balance due 7 days before. 20% gratuity included. No hidden fees. <a href="faq.html#policies">Policies</a></p>
       <ul class="contact-list">
@@ -454,7 +497,7 @@ def areas(pic, img, ARROW, TEXT):
 <section class="sheet" aria-labelledby="ar-title">
   <div class="wrap">
     <h2 id="ar-title" class="label">Where we style</h2>
-    <div class="link-rows">{"".join(f'<div class="link-row"><h3 style="font-size:clamp(34px,4.6vw,64px)">{t}</h3></div>' for t in towns)}</div>
+    <ul class="town-list">{"".join(f'<li>{t}</li>' for t in towns)}</ul>
     <!-- TODO: add a "Venues we've worked" grid with real venue names and photos, and the travel fee. -->
     <p class="terms">Don't see your town? <a href="inquire.html">Ask us</a>. Travel details and any travel fee are included in your quote.</p>
   </div>
@@ -470,13 +513,9 @@ def join(pic, img, ARROW, TEXT):
 </section>
 <section class="sheet" aria-labelledby="jt-title">
   <div class="narrow">
-    <h2 id="jt-title" style="font-size:clamp(40px,5vw,72px)">Who we're <em>looking</em> for</h2>
-    <ul class="contact-list">
-      <li>Skilled hair and makeup artists with bridal experience</li>
-      <li>Reliable, punctual and calm under wedding-day pressure</li>
-      <li>Comfortable with every skin tone and hair texture</li>
-    </ul>
-    <p style="margin-top:24px">Review our Independent Contractor / Freelance Agreement, then email your portfolio to <a href="mailto:info@true-artistry.com">info@true-artistry.com</a>.</p>
+    <h2 id="jt-title" class="h-lg">Who we're <em>looking</em> for</h2>
+    <!-- TODO: confirm requirements with Iliana (e.g. licensing, experience). -->
+    <p class="mt-m">We're interested in freelance hair and makeup artists whose passion, skill and drive match ours. Email your portfolio and Instagram to <a href="mailto:info@true-artistry.com">info@true-artistry.com</a> and we'll share our freelance agreement.</p>
     <!-- TODO: link the Independent Contractor agreement PDF. -->
   </div>
 </section>
@@ -499,9 +538,9 @@ PAGES = [
      "description": "Luxury bridal and special-event hair and makeup in Orlando and Central Florida. Studio or on location. Check your date with True Artistry."},
     {"file": "bridal-hair-makeup-orlando.html", "title": "Bridal Hair & Makeup in Orlando, FL | True Artistry", "body": bridal,
      "description": "Bridal hair and makeup in Orlando for brides and bridal parties: packages, trials and on-location styling. Get availability and a quote in 1 business day."},
-    {"file": "special-events-makeup-orlando.html", "title": "Special Event & Film Makeup in Orlando | True Artistry", "body": events,
+    {"file": "special-events-makeup-orlando.html", "title": "Special Event & Film Makeup in Orlando | True Artistry", "body": events, "closing": {"eyebrow": "Events, shoots and sets", "text": "Share your date, location and number of looks. We reply with availability and a quote within 1 business day.", "href": "inquire.html?type=photo"},
      "description": "Hair and makeup for quinceañeras, galas, photo shoots, film, TV, print and special effects in Orlando and Central Florida."},
-    {"file": "makeup-classes-orlando.html", "title": "Makeup Classes & Lessons in Orlando | True Artistry", "body": classes,
+    {"file": "makeup-classes-orlando.html", "title": "Makeup Classes & Lessons in Orlando | True Artistry", "body": classes, "closing": {"eyebrow": "Private classes", "text": "Tell us what you want to learn and when. We reply with availability and pricing within 1 business day.", "href": "inquire.html?type=private"},
      "description": "Private makeup classes in Orlando: Beauty Basics, Elevated Artistry, personal shopping and makeup bag revamps with a pro artist."},
     {"file": "portfolio.html", "title": "Bridal & Beauty Makeup Portfolio | True Artistry", "body": portfolio, "light": True, 
      "description": "Browse True Artistry's bridal, quinceañera, beauty, editorial and special-effects hair and makeup work from Orlando and Central Florida."},
@@ -509,12 +548,27 @@ PAGES = [
      "description": "Meet Iliana Rivera, owner and lead artist of True Artistry, trained at Paul Mitchell (2005) and Joe Blasco (2009), and our Orlando studio."},
     {"file": "faq.html", "title": "Bridal Hair & Makeup FAQ | True Artistry Orlando", "body": faq, "light": True,
      "description": "Answers about booking, trials, wedding-day timing, preparation and policies for True Artistry bridal hair and makeup in Orlando."},
-    {"file": "inquire.html", "title": "Check Your Wedding Date | True Artistry Orlando", "body": inquire, "light": True, "no_closing": True,
+    {"file": "inquire.html", "title": "Check Your Wedding Date | True Artistry Orlando", "body": inquire, "light": True, "no_closing": True, "no_bar": True,
      "description": "Tell us your date and venue. True Artistry replies with availability and a quote for bridal hair and makeup within 1 business day."},
     {"file": "areas-we-serve.html", "title": "Areas & Venues We Serve in Central Florida | True Artistry", "body": areas,
      "description": "True Artistry styles brides on location across Central Florida, from Orlando and Winter Park to Lake Nona, Windermere and Kissimmee."},
-    {"file": "join-the-team.html", "title": "Join Our Hair & Makeup Team | True Artistry", "body": join,
+    {"file": "join-the-team.html", "title": "Join Our Hair & Makeup Team | True Artistry", "body": join, "no_closing": True,
      "description": "Freelance hair and makeup artist opportunities with True Artistry in Orlando and Central Florida."},
-    {"file": "privacy.html", "title": "Privacy | True Artistry", "body": privacy, "light": True,
+    {"file": "privacy.html", "title": "Privacy | True Artistry", "body": privacy, "light": True, "no_closing": True,
      "description": "How True Artistry uses the information you share with us."},
 ]
+
+
+def _faq_schema():
+    import json
+    import re
+    faq(None, None, None, None)
+    items = [{"@type": "Question", "name": q,
+              "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}}
+             for _, _, qs in FAQ_GROUPS for q, a in qs]
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": items}) + '</script>'
+
+
+for _p in PAGES:
+    if _p["file"] == "faq.html":
+        _p["extra_head"] = _faq_schema()

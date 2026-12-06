@@ -36,11 +36,11 @@ def img(i, w=1400):
     return f"https://img1.wsimg.com/isteam/ip/b7d46b21-caa1-4774-86a6-b6eaa84c4453/{f}/:/rs=w:{w}"
 
 
-def pic(i, alt, cls="", w=1400, eager=False):
+def pic(i, alt, cls="", w=1400, eager=False, sizes="(max-width: 700px) 100vw, 60vw"):
     srcset = ", ".join(f"{img(i, x)} {x}w" for x in (600, 1000, 1600))
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     c = f' class="{cls}"' if cls else ""
-    return f'<img{c} src="{img(i, w)}" srcset="{srcset}" sizes="(max-width: 700px) 100vw, 60vw" alt="{alt}" {load} decoding="async">'
+    return f'<img{c} src="{img(i, w)}" srcset="{srcset}" sizes="{sizes}" alt="{alt}" {load} decoding="async">'
 
 
 def nav_items(items, current):
@@ -61,20 +61,24 @@ def header(current, light):
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </nav>
 </header>
-<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
   <button class="close" type="button">Close</button>
   <ul>{mobile}</ul>
   <p class="label">407-738-1155 · info@true-artistry.com</p>
 </div>"""
 
 
-def closing():
+def closing(c=None):
+    c = c or {}
+    eyebrow = c.get('eyebrow', 'Now booking weddings across Central Florida')
+    text = c.get('text', 'Tell us your date and venue. We reply with availability and a quote within 1 business day; weekend inquiries are answered Monday.')
+    href = c.get('href', 'inquire.html')
     return f"""<section class="band closing rounded-top" aria-labelledby="closing-title">
   <div class="wrap">
-    <span class="label eyebrow">Now booking weddings across Central Florida</span>
+    <span class="label eyebrow">{eyebrow}</span>
     <h2 id="closing-title">Let's check <em>your</em> date</h2>
-    <p>Tell us your date and venue. We reply with availability and a quote within 1 business day; weekend inquiries are answered Monday.</p>
-    <div class="actions"><a class="btn" href="inquire.html">Check your date</a><a class="btn ghost" href="{TEXT_HREF}">Text us</a></div>
+    <p>{text}</p>
+    <div class="actions"><a class="btn" href="{href}">Check your date</a><a class="btn ghost" href="{TEXT_HREF}">Text us</a></div>
   </div>
 </section>"""
 
@@ -89,11 +93,11 @@ def footer():
     <div class="footer-top">
       <div>
         <img class="footer-mark" src="assets/img/logo-wordmark-light.svg" alt="True Artistry" width="320" height="125">
-        <p class="muted" style="color:rgba(250,247,244,.75);margin-top:22px;max-width:24em">Luxury bridal hair and makeup in Orlando and across Central Florida. In studio or on location.</p>
+        <p class="footer-note">Luxury bridal hair and makeup in Orlando and across Central Florida. In studio or on location.</p>
       </div>
-      <div><h4>Explore</h4><ul>{links}</ul></div>
-      <div><h4>More</h4><ul>{more}</ul></div>
-      <div><h4>Visit &amp; contact</h4><ul>
+      <div><p class="label fh">Explore</p><ul>{links}</ul></div>
+      <div><p class="label fh">More</p><ul>{more}</ul></div>
+      <div><p class="label fh">Visit &amp; contact</p><ul>
         <li>7350 Futures Dr, Ste 22, Studio 10<br>Orlando, FL 32819</li>
         <li><a href="tel:+14077381155">407-738-1155</a></li>
         <li><a href="mailto:info@true-artistry.com">info@true-artistry.com</a></li>
@@ -130,6 +134,7 @@ def page(p):
 <meta property="og:title" content="{p['title']}">
 <meta property="og:description" content="{p['description']}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{SITE}/{'' if p['file'] == 'index.html' else p['file']}">
 <meta property="og:image" content="{SITE}/assets/img/og-logo.png">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -137,13 +142,13 @@ def page(p):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<script type="application/ld+json">{SCHEMA}</script>
+<script type="application/ld+json">{SCHEMA}</script>{p.get("extra_head", "")}
 </head>
-<body>
+<body{' class="no-bar"' if p.get('no_bar') else ''}>
 {header(p['file'], light)}
 <main id="main">
 {p['body'](pic, img, ARROW, TEXT_HREF)}
-{'' if p.get('no_closing') else closing()}
+{'' if p.get('no_closing') else closing(p.get('closing'))}
 </main>
 {footer()}
 <script src="assets/js/main.js" defer></script>

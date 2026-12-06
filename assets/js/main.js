@@ -29,6 +29,7 @@
   const setMenu = (open) => {
     if (!menu) return;
     menu.classList.toggle('open', open);
+    menu.inert = !open;
     menu.setAttribute('aria-hidden', String(!open));
     openBtn && openBtn.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
@@ -51,6 +52,14 @@
 
   // Current year in the footer.
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  // Preselect the event type from ?type= on the inquiry page.
+  const typeSel = document.querySelector('#f-type');
+  const wanted = new URLSearchParams(location.search).get('type');
+  if (typeSel && wanted) {
+    const opt = [...typeSel.options].find((o) => o.value.toLowerCase().startsWith(wanted.toLowerCase()));
+    if (opt) typeSel.value = opt.value;
+  }
 
   // Inquiry form: posts to FORM_ENDPOINT when set (e.g. Formspree), otherwise opens an email.
   const form = document.querySelector('#inquiry-form');
