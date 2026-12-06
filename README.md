@@ -1,0 +1,63 @@
+# True Artistry website
+
+A static website for True Artistry, luxury bridal hair and makeup in Orlando and Central Florida. Its structure follows the website outline. The look is an original editorial design inspired by the Martini Showit template: oversized serif type over full-bleed photography, a split menu with the TA monogram in the middle, rounded content sheets and bold color bands.
+
+## Pages
+
+| File | Page |
+| --- | --- |
+| `index.html` | Home |
+| `bridal-hair-makeup-orlando.html` | Bridal |
+| `special-events-makeup-orlando.html` | Events & Production |
+| `makeup-classes-orlando.html` | Private classes |
+| `portfolio.html` | Portfolio (70 images in 6 sections) |
+| `about.html` | About Iliana and the studio |
+| `faq.html` | FAQ and policies |
+| `inquire.html` | Check your date (inquiry form) |
+| `areas-we-serve.html` | Areas and venues |
+| `join-the-team.html` | Join the team |
+| `privacy.html` | Privacy (placeholder) |
+
+## Editing
+
+The HTML pages are generated. Change content in `src/pages.py`, and change the shared header, footer and head in `build.py`. Then run:
+
+```
+python3 build.py
+```
+
+Styles live in `assets/css/style.css`, and behavior (header, hero photo stack, menu, form) lives in `assets/js/main.js`.
+
+## Brand
+
+- **Logo:** `assets/img/logo-wordmark*.svg` (editorial wordmark) and `logo-monogram.svg` (TA monogram), vector-traced from `logo-source.png`.
+- **Fonts:** Playfair Display (display) and Inter (text and labels), both free Google Fonts.
+- **Colors:**
+  - Near-black `#1B1B1B`, paper `#FAF7F4`, blush `#F2E6E1`, rosewood `#3E2A25`.
+  - Deep mauve `#765B52` for buttons and small text (6.2:1 contrast on white).
+  - Dusty mauve `#AB8E84` for decoration only.
+
+## Licensing note
+
+No Martini template code, fonts or stock images are used. Tonic's license limits those to the Showit template. Every photo is True Artistry's own portfolio work.
+
+## Before launch
+
+1. **Images:** photos currently load from the existing site's image CDN (`img1.wsimg.com`). Download the originals into `assets/img/portfolio/` and update `img()` in `build.py` before the GoDaddy site is cancelled.
+2. **Inquiry form:** set `data-endpoint` on `#inquiry-form` in `src/pages.py` to a form service (e.g. Formspree). Until then, the form opens the visitor's email app.
+3. **Reviews:** add 4 to 6 real reviews (TODO in `home()`), with permission.
+4. **Facts to confirm:**
+   - Years in business
+   - Rating and review counts
+   - "From" prices
+   - Trial price
+   - Travel fee
+   - Whether 407-738-1155 receives texts
+   - Spanish-language service
+5. **Join the team:** link the Independent Contractor agreement PDF.
+6. **Privacy:** replace the placeholder page with the full privacy policy.
+7. **Iliana's photo:** add a portrait of Iliana to the About page and the "Meet the artist" block. Those spots use portfolio work for now.
+
+## Hosting
+
+Works on any static host: GitHub Pages, Netlify, Cloudflare Pages or Vercel. Point true-artistry.com at the host when ready.

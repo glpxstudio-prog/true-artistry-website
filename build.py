@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Builds the static True Artistry site.
+
+Edit page content in src/pages.py, shared header/footer here, then run:
+    python3 build.py
+Every page is written to the repository root as plain HTML (works on GitHub Pages,
+Netlify, or any static host).
+"""
+import json
+import pathlib
+
+from src.pages import PAGES
+
+ROOT = pathlib.Path(__file__).parent
+IMAGES = json.loads((ROOT / "src" / "images.json").read_text())
+MONOGRAM = (ROOT / "assets" / "img" / "logo-monogram.svg").read_text().replace(
+    'aria-label="True Artistry"', 'aria-hidden="true" focusable="false"')
+SITE = "https://true-artistry.com"
+
+NAV_LEFT = [("bridal-hair-makeup-orlando.html", "Bridal"),
+            ("special-events-makeup-orlando.html", "Events"),
+            ("makeup-classes-orlando.html", "Classes"),
+            ("portfolio.html", "Portfolio")]
+NAV_RIGHT = [("about.html", "About"), ("faq.html", "FAQ")]
+
+ARROW = ('<svg class="arrow" viewBox="0 0 56 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">'
+         '<path d="M0 10h54M45 1l9 9-9 9"/></svg>')
+CHAT = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'
+        '<path d="M4 5h16v11H9l-5 4z"/></svg>')
+TEXT_HREF = "sms:+14077381155?&body=Hi%20True%20Artistry!%20My%20wedding%20is%20on%20___%20at%20___."
+
+
+def img(i, w=1400):
+    """URL of portfolio image i, served (and resized) by the current site's image CDN."""
+    f = IMAGES[i]["file"]
+    return f"https://img1.wsimg.com/isteam/ip/b7d46b21-caa1-4774-86a6-b6eaa84c4453/{f}/:/rs=w:{w}"
+
+
+def pic(i, alt, cls="", w=1400, eager=False):
+    srcset = ", ".join(f"{img(i, x)} {x}w" for x in (600, 1000, 1600))
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    c = f' class="{cls}"' if cls else ""
+    return f'<img{c} src="{img(i, w)}" srcset="{srcset}" sizes="(max-width: 700px) 100vw, 60vw" alt="{alt}" {load} decoding="async">'
+
+
+def nav_items(items, current):
+    return "".join(
+        f'<li><a href="{h}"{" aria-current=page" if h == current else ""}>{t}</a></li>' for h, t in items)
+
+
+def header(current, light):
+    cls = "site-header light" if light else "site-header"
+    mobile = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in
+                     [("index.html", "Home")] + NAV_LEFT + NAV_RIGHT + [("inquire.html", "Check your date")])
+    return f"""<a class="skip" href="#main">Skip to content</a>
+<header class="{cls}">
+  <nav class="nav" aria-label="Main">
+    <ul>{nav_items(NAV_LEFT, current)}</ul>
+    <a class="brand" href="index.html" aria-label="True Artistry home">{MONOGRAM}</a>
+    <ul class="right">{nav_items(NAV_RIGHT, current)}<li><a class="btn-nav" href="inquire.html">Check your date</a></li></ul>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </nav>
+</header>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <button class="close" type="button">Close</button>
+  <ul>{mobile}</ul>
+  <p class="label">407-738-1155 · info@true-artistry.com</p>
+</div>"""
+
+
+def closing():
+    return f"""<section class="band closing rounded-top" aria-labelledby="closing-title">
+  <div class="wrap">
+    <span class="label eyebrow">Now booking weddings across Central Florida</span>
+    <h2 id="closing-title">Let's check <em>your</em> date</h2>
+    <p>Tell us your date and venue. We reply with availability and a quote within 1 business day; weekend inquiries are answered Monday.</p>
+    <div class="actions"><a class="btn" href="inquire.html">Check your date</a><a class="btn ghost" href="{TEXT_HREF}">Text us</a></div>
+  </div>
+</section>"""
+
+
+def footer():
+    links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV_LEFT + NAV_RIGHT + [("inquire.html", "Check your date")])
+    more = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in [
+        ("areas-we-serve.html", "Areas & venues we serve"), ("join-the-team.html", "Join the team"),
+        ("privacy.html", "Privacy")])
+    return f"""<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <img class="footer-mark" src="assets/img/logo-wordmark-light.svg" alt="True Artistry" width="320" height="125">
+        <p class="muted" style="color:rgba(250,247,244,.75);margin-top:22px;max-width:24em">Luxury bridal hair and makeup in Orlando and across Central Florida. In studio or on location.</p>
+      </div>
+      <div><h4>Explore</h4><ul>{links}</ul></div>
+      <div><h4>More</h4><ul>{more}</ul></div>
+      <div><h4>Visit &amp; contact</h4><ul>
+        <li>7350 Futures Dr, Ste 22, Studio 10<br>Orlando, FL 32819</li>
+        <li><a href="tel:+14077381155">407-738-1155</a></li>
+        <li><a href="mailto:info@true-artistry.com">info@true-artistry.com</a></li>
+        <li><a href="https://www.instagram.com/trueartistryteam/">Instagram @trueartistryteam</a></li>
+        <li>Studio hours by appointment, 10 AM to 5 PM</li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><span>© <span data-year>2026</span> True-Artistry LLC. All rights reserved.</span><span>Bridal hair &amp; makeup · Orlando, FL</span></div>
+  </div>
+</footer>
+<a class="float-text" href="{TEXT_HREF}">{CHAT}Text us</a>
+<div class="mobile-bar"><a class="btn ghost" href="{TEXT_HREF}">Text us</a><a class="btn" href="inquire.html">Check your date</a></div>"""
+
+
+SCHEMA = json.dumps({
+    "@context": "https://schema.org", "@type": "BeautySalon", "name": "True Artistry",
+    "url": SITE, "telephone": "+1-407-738-1155", "email": "info@true-artistry.com",
+    "image": f"{SITE}/assets/img/og-logo.png",
+    "address": {"@type": "PostalAddress", "streetAddress": "7350 Futures Drive, Ste 22, Studio 10",
+                "addressLocality": "Orlando", "addressRegion": "FL", "postalCode": "32819", "addressCountry": "US"},
+    "areaServed": "Central Florida", "sameAs": ["https://www.instagram.com/trueartistryteam/"]})
+
+
+def page(p):
+    light = p.get("light", False)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{p['title']}</title>
+<meta name="description" content="{p['description']}">
+<link rel="canonical" href="{SITE}/{'' if p['file'] == 'index.html' else p['file']}">
+<meta property="og:title" content="{p['title']}">
+<meta property="og:description" content="{p['description']}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{SITE}/assets/img/og-logo.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{SCHEMA}</script>
+</head>
+<body>
+{header(p['file'], light)}
+<main id="main">
+{p['body'](pic, img, ARROW, TEXT_HREF)}
+{'' if p.get('no_closing') else closing()}
+</main>
+{footer()}
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
+"""
+
+
+if __name__ == "__main__":
+    for p in PAGES:
+        (ROOT / p["file"]).write_text(page(p))
+        print("built", p["file"])
