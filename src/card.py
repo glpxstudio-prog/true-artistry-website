@@ -37,9 +37,9 @@ LINKS = [
 
 # Payments: (name, handle shown, href). Copied exactly from the Popl card.
 PAYMENTS = [
-    ("Venmo", "@WhosYourStylista", "https://venmo.com/WhosYourStylista"),
-    ("Cash App", "$WhosYourStylista", "https://cash.app/$WhosYourStylista"),
-    ("PayPal", "TrueArtistryTeam", "https://www.paypal.me/TrueArtistryTeam"),
+    ("Venmo", "@WhosYourStylista", "https://venmo.com/WhosYourStylista", "#008CFF", "V"),
+    ("Cash App", "$WhosYourStylista", "https://cash.app/$WhosYourStylista", "#00C244", "$"),
+    ("PayPal", "TrueArtistryTeam", "https://www.paypal.me/TrueArtistryTeam", "#003087", "P"),
 ]
 
 ICONS = {
@@ -131,6 +131,9 @@ h2{{font:600 11.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:upper
 .lk-tx{{flex:1;min-width:0}} .lk-tx b{{display:block;font-weight:600;font-size:15px}} .lk-tx small{{display:block;color:var(--soft);font-size:13px}}
 .lk-go{{font-size:24px;color:var(--red);line-height:1}}
 .pay{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px}} .py{{background:#fff;border-radius:16px;padding:14px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 6px 18px -14px rgba(90,13,9,.6)}} .py b{{font-size:14px}} .py small{{font-size:11px;color:var(--soft);word-break:break-all}}
+.paybox{{margin:22px 20px 0;background:var(--ox);border-radius:20px;padding:6px 14px 14px;color:#fff}} .paybox h2{{color:#f3c9c3;margin:16px 6px 12px}}
+.payrow{{display:grid;gap:8px}} .pm{{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px}}
+.pm-b{{width:40px;height:40px;flex:none;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 19px/1 Inter,sans-serif}} .pm .lk-go{{color:var(--c)}}
 .addr{{margin:26px 20px 0;padding:18px;background:var(--blush);border-radius:16px;font-size:14px;text-align:center}} .addr a{{text-decoration:underline;text-underline-offset:3px}}
 .qr{{text-align:center;margin:26px 20px 0}} .qr img{{width:168px;height:168px;background:#fff;padding:10px;border-radius:16px}} .qr p{{font-size:13px;color:var(--soft);margin:8px 0 0}}
 footer{{text-align:center;font-size:12px;color:var(--soft);margin-top:26px}}
@@ -152,11 +155,13 @@ footer{{text-align:center;font-size:12px;color:var(--soft);margin-top:26px}}
     <a class="btn" href="assets/true-artistry.vcf" download="Iliana-Rivera-True-Artistry.vcf">{icon("save")}Save contact</a>
     <button class="btn" type="button" id="share" style="background:none;font:inherit;font-weight:600;cursor:pointer">{icon("share")}Share</button>
   </div>
+  <section class="paybox" aria-labelledby="pay-title">
+    <h2 id="pay-title">Pay your deposit or balance</h2>
+    <div class="payrow">{"".join(f'<a class="pm" href="{h}" rel="noopener" style="--c:{c}"><span class="pm-b">{m}</span><span class="lk-tx"><b>Pay with {n}</b><small>{t}</small></span><span class="lk-go" aria-hidden="true">›</span></a>' for n, t, h, c, m in PAYMENTS)}</div>
+  </section>
   <div class="quick">{quick}</div>
   <h2>Links</h2>
   <nav class="links" aria-label="Links">{links}</nav>
-  <h2>Pay a deposit or balance</h2>
-  <div class="links">{"".join(f'<a class="lk" href="{h}" rel="noopener"><span class="lk-ic">{icon("pay")}</span><span class="lk-tx"><b>{n}</b><small>{t}</small></span><span class="lk-go" aria-hidden="true">›</span></a>' for n, t, h in PAYMENTS)}</div>
   <div class="addr"><b>Studio (by appointment)</b><br><a href="{MAPS}" rel="noopener">{ADDRESS}</a><br><a href="tel:{PHONE}">{PHONE_TXT}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
   <div class="qr"><img src="assets/img/qr-links.svg" alt="QR code for true-artistry.com/links" width="168" height="168"><p>Scan to open this card</p></div>
   <footer>© True-Artistry LLC</footer>
