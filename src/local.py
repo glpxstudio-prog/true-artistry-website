@@ -11,6 +11,8 @@ TODO: add real reviews, venue photos and travel fees per town as they come in.
 """
 import json
 
+from src.reviews import block as REVIEWS
+
 SITE = "https://true-artistry.com"
 
 # ---------------------------------------------------------------- services
@@ -402,6 +404,7 @@ def service_city_body(svc, city):
 
 {how}
 
+{REVIEWS(svc['key'], 3, offset=seed, heading="Kind <em>words</em>")}
 <section class="band" aria-labelledby="faq-title">
   <div class="narrow">
     <h2 id="faq-title" class="h-lg">{name} <em>questions</em></h2>
@@ -442,7 +445,8 @@ def hub_body(city):
     <div class="narrow mt-m"><p class="lede">{city['intro']}</p><ul class="checklist">{spots}</ul></div>
   </div>
 </section>
-<section class="band paper" aria-labelledby="svc-title">
+{REVIEWS("home", 3, offset=seed, heading="Kind <em>words</em>")}
+<section class="band" aria-labelledby="svc-title">
   <div class="wrap">
     <h2 id="svc-title" class="label">Services in {city['name']}</h2>
     <div class="link-rows">{rows}</div>

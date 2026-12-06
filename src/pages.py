@@ -24,6 +24,7 @@ PACKAGES = """    <div class="packages">
 
 
 def home(pic, img, ARROW, TEXT):
+    from src.reviews import block as REVIEWS
     return f"""
 <section class="hero" aria-label="True Artistry">
   <div class="hero-stage">
@@ -122,16 +123,7 @@ def home(pic, img, ARROW, TEXT):
   </div>
 </section>
 
-<section class="band paper" aria-labelledby="rev-title">
-  <div class="wrap">
-    <div class="review-head"><div><span class="label eyebrow">Take it from our brides</span><h2 id="rev-title" class="statement h-xl">Kind <em>words</em></h2></div></div>
-    <!-- TODO: add 4 to 6 real, short reviews (first name, month and year) once Iliana approves them. -->
-    <div class="review-links">
-      <a class="review-card" href="https://www.google.com/search?q=True+Artistry+Orlando+reviews"><span class="label">Google</span><h3>Read our Google reviews</h3><span class="text-link">Open reviews</span></a>
-      <a class="review-card" href="https://www.weddingwire.com/search/fl/orlando/wedding-beauty-health?keyword=True%20Artistry"><span class="label">WeddingWire</span><h3>Read our WeddingWire reviews</h3><span class="text-link">Open reviews</span></a>
-    </div>
-  </div>
-</section>
+{REVIEWS("home", 6, heading="Kind <em>words</em>")}
 
 <section class="band" aria-labelledby="faq-title">
   <div class="narrow">
@@ -151,6 +143,7 @@ def home(pic, img, ARROW, TEXT):
 
 
 def bridal(pic, img, ARROW, TEXT):
+    from src.reviews import block as REVIEWS
     from src.local import CITIES, SVC, file_for
     SVC_B = SVC['bridal']
     return f"""
@@ -255,7 +248,8 @@ def bridal(pic, img, ARROW, TEXT):
     </div>
   </div>
 </section>
-<section class="band paper" aria-labelledby="bnear-title">
+{REVIEWS("bridal", 6, heading="From <em>our</em> brides")}
+<section class="band" aria-labelledby="bnear-title">
   <div class="wrap">
     <h2 id="bnear-title" class="label">Bridal hair &amp; makeup near you</h2>
     <ul class="near-list">{"".join(f'<li><a href="{file_for(SVC_B, c)}">{c["name"]}</a></li>' for c in CITIES if c["key"] != "orlando")}</ul>
@@ -265,6 +259,7 @@ def bridal(pic, img, ARROW, TEXT):
 
 
 def events(pic, img, ARROW, TEXT):
+    from src.reviews import block as REVIEWS
     jump = "".join(f'<a href="#{k}">{t}</a>' for k, t in [
         ("quinceaneras", "Quinceañeras"), ("sweet-sixteens", "Sweet sixteens"), ("special-occasions", "Special occasions"),
         ("corporate", "Corporate"), ("editorial", "Editorial"), ("film-sfx", "Film, TV &amp; SFX")])
@@ -288,6 +283,7 @@ def events(pic, img, ARROW, TEXT):
   </div>
 </section>
 
+{REVIEWS("occasion", 3, heading="Kind <em>words</em>")}
 <section class="photo-band" aria-labelledby="eb-title">
   {pic(21, "Quinceañera glam with a sparkling crown", w=2000)}
   <div class="inner wrap"><h2 id="eb-title" class="stagger"><span>Ready</span><span>for every</span><span>close-up</span></h2><p>Long-wear, camera-ready work for celebrations, stills and video.</p></div>
