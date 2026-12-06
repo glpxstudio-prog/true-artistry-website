@@ -263,6 +263,11 @@ if __name__ == "__main__":
     for p in all_pages:
         (ROOT / p["file"]).write_text(clean_urls(page(p)))
     print("built", len(all_pages), "pages")
+    from src.card import card_page, vcard
+    cover = card_page("links.html", img(17, 1000), f"{img(17, 600)} 600w, {img(17, 1000)} 1000w")
+    for f in ("links.html", "card.html"):
+        (ROOT / f).write_text(clean_urls(cover))
+    (ROOT / "assets" / "true-artistry.vcf").write_text(vcard(), newline="")
     for old, new in REDIRECTS.items():
         (ROOT / f"{old}.html").write_text(redirect_page(new))
     (ROOT / "404.html").write_text(not_found(base))
