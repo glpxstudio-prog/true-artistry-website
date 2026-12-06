@@ -16,6 +16,9 @@ IMAGES = json.loads((ROOT / "src" / "images.json").read_text())
 MONOGRAM = (ROOT / "assets" / "img" / "logo-monogram.svg").read_text().replace(
     'aria-label="True Artistry"', 'aria-hidden="true" focusable="false"')
 SITE = "https://true-artistry.com"
+import hashlib
+def _v(p):  # short content hash so browsers pick up new CSS/JS after each deploy
+    return hashlib.md5((ROOT / p).read_bytes()).hexdigest()[:8]
 
 NAV_LEFT = [("bridal-hair-makeup-orlando.html", "Bridal"),
             ("special-events-makeup-orlando.html", "Events & Editorial"),
@@ -147,7 +150,7 @@ def page(p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v={_v('assets/css/style.css')}">
 <script type="application/ld+json">{SCHEMA}</script>{p.get("extra_head", "")}
 </head>
 <body{' class="no-bar"' if p.get('no_bar') else ''}>
@@ -157,7 +160,7 @@ def page(p):
 {'' if p.get('no_closing') else closing(p.get('closing'))}
 </main>
 {footer()}
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v={_v('assets/js/main.js')}" defer></script>
 </body>
 </html>
 """
