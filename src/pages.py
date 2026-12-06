@@ -451,18 +451,14 @@ def faq(pic, img, ARROW, TEXT):
 
 
 def inquire(pic, img, ARROW, TEXT):
+    from build import HB_EMBED
     return f"""
 <section class="page-hero plain">
   <div class="inner wrap"><span class="label">Check your date</span><h1>Tell us<br>about your day</h1><p class="muted">We reply with availability and a quote within 1 business day. Weekend inquiries are answered Monday.</p></div>
 </section>
 <section class="band" style="padding-top:20px" aria-label="Inquiry">
   <div class="wrap split">
-    <div class="hb-embed">
-      <!-- HoneyBook contact form (Iliana's account, same form as the old GoDaddy inquiry page). Submissions go straight into HoneyBook. -->
-      <div class="hb-p-63d4252dc45ede7f30420869-5"></div><img height="1" width="1" style="display:none" alt="" src="https://www.honeybook.com/p.png?pid=63d4252dc45ede7f30420869">
-      <script>(function(h,b,s,n,i,p,e,t){{h._HB_=h._HB_||{{}};h._HB_.pid=i;t=b.createElement(s);t.type="text/javascript";t.async=!0;t.src=n;e=b.getElementsByTagName(s)[0];e.parentNode.insertBefore(t,e);}})(window,document,"script","https://widget.honeybook.com/assets_users_production/websiteplacements/placement-controller.min.js","63d4252dc45ede7f30420869");</script>
-      <noscript><p>Our inquiry form needs JavaScript. Email <a href="mailto:info@true-artistry.com">info@true-artistry.com</a> or text 407-738-1155.</p></noscript>
-    </div>
+    {HB_EMBED}
     <aside>
       <h2 class="h-md">What happens <em>next</em></h2>
       <ol class="steps one">

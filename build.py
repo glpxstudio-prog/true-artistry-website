@@ -80,17 +80,27 @@ def header(current, light):
 </div>"""
 
 
+HB_PID = "63d4252dc45ede7f30420869"
+# Iliana's HoneyBook contact form (copied from the old GoDaddy inquiry page). Submissions go straight into HoneyBook.
+HB_EMBED = (f'<div class="hb-embed"><div class="hb-p-{HB_PID}-5"></div>'
+            f'<img height="1" width="1" style="display:none" alt="" src="https://www.honeybook.com/p.png?pid={HB_PID}">'
+            '<script>(function(h,b,s,n,i,p,e,t){h._HB_=h._HB_||{};h._HB_.pid=i;t=b.createElement(s);t.type="text/javascript";t.async=!0;t.src=n;'
+            'e=b.getElementsByTagName(s)[0];e.parentNode.insertBefore(t,e);})(window,document,"script",'
+            f'"https://widget.honeybook.com/assets_users_production/websiteplacements/placement-controller.min.js","{HB_PID}");</script>'
+            '<noscript><p>Our inquiry form needs JavaScript. Email <a href="mailto:info@true-artistry.com">info@true-artistry.com</a> or text 407-738-1155.</p></noscript></div>')
+
+
 def closing(c=None):
     c = c or {}
     eyebrow = c.get('eyebrow', 'Now booking weddings across Central Florida')
     text = c.get('text', 'Tell us your date and venue. We reply with availability and a quote within 1 business day; weekend inquiries are answered Monday.')
-    href = c.get('href', 'inquire.html')
-    return f"""<section class="band closing rounded-top" aria-labelledby="closing-title">
+    return f"""<section class="band closing rounded-top" id="contact" aria-labelledby="closing-title">
   <div class="wrap">
     <span class="label eyebrow">{eyebrow}</span>
     <h2 id="closing-title">Let's check <em>your</em> date</h2>
     <p>{text}</p>
-    <div class="actions"><a class="btn" href="{href}">Check your date</a><a class="btn ghost" href="{TEXT_HREF}">Text us</a></div>
+    <div class="form-card">{HB_EMBED}</div>
+    <p class="closing-alt">Prefer to text? <a href="{TEXT_HREF}">Text 407-738-1155</a></p>
   </div>
 </section>"""
 
