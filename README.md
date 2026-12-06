@@ -33,9 +33,10 @@ Styles live in `assets/css/style.css`, and behavior (header, hero photo stack, m
 - **Logo:** `assets/img/logo-wordmark*.svg` (editorial wordmark) and `logo-monogram.svg` (TA monogram), vector-traced from `logo-source.png`.
 - **Fonts:** Playfair Display (display) and Inter (text and labels), both free Google Fonts.
 - **Colors:**
-  - Near-black `#1B1B1B`, paper `#FAF7F4`, blush `#F2E6E1`, rosewood `#3E2A25`.
-  - Deep mauve `#765B52` for buttons and small text (6.2:1 contrast on white).
-  - Dusty mauve `#AB8E84` for decoration only.
+  - Near-black `#1B1B1B`, paper `#FAF7F4`, cream `#F3EBE6`, oxblood `#5A0D09` for dark bands.
+  - Signature red `#DD1D13` for buttons, the closing band and big accents (4.9:1 with white).
+  - Deep red `#C41810` for small red text on paper or cream (5.1:1 or better).
+  - Soft red `#F39A92` for small text on dark bands.
 
 ## Licensing note
 

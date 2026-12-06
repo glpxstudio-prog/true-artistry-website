@@ -18,7 +18,7 @@ MONOGRAM = (ROOT / "assets" / "img" / "logo-monogram.svg").read_text().replace(
 SITE = "https://true-artistry.com"
 
 NAV_LEFT = [("bridal-hair-makeup-orlando.html", "Bridal"),
-            ("special-events-makeup-orlando.html", "Events"),
+            ("special-events-makeup-orlando.html", "Events & Editorial"),
             ("makeup-classes-orlando.html", "Classes"),
             ("portfolio.html", "Portfolio")]
 NAV_RIGHT = [("about.html", "About"), ("faq.html", "FAQ")]
@@ -85,6 +85,12 @@ def closing(c=None):
 
 def footer():
     links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV_LEFT + NAV_RIGHT + [("inquire.html", "Check your date")])
+    ev = "special-events-makeup-orlando.html"
+    services = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in [
+        ("bridal-hair-makeup-orlando.html", "Bridal"), (ev + "#quinceaneras", "Quinceañeras"),
+        (ev + "#sweet-sixteens", "Sweet sixteens"), (ev + "#special-occasions", "Special occasions"),
+        (ev + "#corporate", "Corporate"), (ev + "#editorial", "Editorial"),
+        ("makeup-classes-orlando.html", "Private classes")])
     more = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in [
         ("areas-we-serve.html", "Areas & venues we serve"), ("join-the-team.html", "Join the team"),
         ("privacy.html", "Privacy")])
@@ -95,8 +101,8 @@ def footer():
         <img class="footer-mark" src="assets/img/logo-wordmark-light.svg" alt="True Artistry" width="320" height="125">
         <p class="footer-note">Luxury bridal hair and makeup in Orlando and across Central Florida. In studio or on location.</p>
       </div>
-      <div><p class="label fh">Explore</p><ul>{links}</ul></div>
-      <div><p class="label fh">More</p><ul>{more}</ul></div>
+      <div><p class="label fh">Services</p><ul>{services}</ul></div>
+      <div><p class="label fh">Explore</p><ul>{links}{more}</ul></div>
       <div><p class="label fh">Visit &amp; contact</p><ul>
         <li>7350 Futures Dr, Ste 22, Studio 10<br>Orlando, FL 32819</li>
         <li><a href="tel:+14077381155">407-738-1155</a></li>

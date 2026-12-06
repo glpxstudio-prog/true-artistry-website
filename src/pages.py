@@ -56,7 +56,7 @@ def home(pic, img, ARROW, TEXT):
     <h2 id="links-title" class="label">Start here</h2>
     <div class="link-rows">
       <a class="link-row" href="bridal-hair-makeup-orlando.html"><div><h3>Bridal</h3><span class="sub">Packages, your bridal party and your trial</span></div>{ARROW}</a>
-      <a class="link-row" href="special-events-makeup-orlando.html"><div><h3>Events &amp; Production</h3><span class="sub">Quinceañeras, galas, film, print and special effects</span></div>{ARROW}</a>
+      <a class="link-row" href="special-events-makeup-orlando.html"><div><h3>Events &amp; Editorial</h3><span class="sub">Quinceañeras, sweet sixteens, special occasions, corporate and editorial</span></div>{ARROW}</a>
       <a class="link-row" href="makeup-classes-orlando.html"><div><h3>Private Classes</h3><span class="sub">Learn pro techniques with the products you own</span></div>{ARROW}</a>
       <a class="link-row" href="portfolio.html"><div><h3>The Portfolio</h3><span class="sub">Bridal, beauty, editorial and SFX work</span></div>{ARROW}</a>
     </div>
@@ -257,37 +257,42 @@ def bridal(pic, img, ARROW, TEXT):
 
 
 def events(pic, img, ARROW, TEXT):
+    jump = "".join(f'<a href="#{k}">{t}</a>' for k, t in [
+        ("quinceaneras", "Quinceañeras"), ("sweet-sixteens", "Sweet sixteens"), ("special-occasions", "Special occasions"),
+        ("corporate", "Corporate"), ("editorial", "Editorial"), ("film-sfx", "Film, TV &amp; SFX")])
     return f"""
 <section class="page-hero">
   {pic(22, "Quinceañera with a jeweled crown, soft glam and a gold gown", w=2000, eager=True)}
-  <div class="inner wrap"><span class="label">Events, film &amp; print · Orlando</span><h1>Events &amp;<br>production</h1><p>Camera-ready hair and makeup for celebrations, shoots and sets, in studio or on location.</p><div class="actions mt-m"><a class="btn light" href="inquire.html?type=photo">Check your date</a></div></div>
+  <div class="inner wrap"><span class="label">Events &amp; editorial · Orlando</span><h1>Events &amp;<br>editorial</h1><p>Camera-ready hair and makeup for quinceañeras, sweet sixteens, special occasions, corporate events and editorial shoots, in studio or on location.</p><nav class="svc-jump" aria-label="Services on this page">{jump}</nav><div class="actions mt-m"><a class="btn light" href="inquire.html">Check your date</a></div></div>
 </section>
 
 <section class="sheet" aria-labelledby="ev-title">
   <div class="wrap">
     <h2 id="ev-title" class="label">What we do</h2>
     <div class="cards two">
-      <article class="card">{pic(23, "Quinceañera in a lilac ball gown with a sparkling crown")}<div class="body"><h3>Special events</h3><p>Quinceañeras, engagements, galas, proms, milestone birthdays and maternity shoots.</p><span class="label meta">Studio or on location</span></div></article>
-      <article class="card">{pic(39, "Fashion editorial look with a white suit on a city street")}<div class="body"><h3>Film, TV &amp; print</h3><p>Headshots and comp cards, music videos, theatrical and television, runway, commercial campaigns and product shoots.</p><span class="label meta">On-set touch-ups</span></div></article>
-      <article class="card">{pic(65, "Special-effects face painting in bright abstract colors")}<div class="body"><h3>Special effects</h3><p>Creative and SFX makeup from an artist trained in special effects at Joe Blasco Orlando.</p><span class="label meta">Concept to camera</span></div></article>
-      <article class="card">{pic(33, "Professional headshot with polished, natural makeup")}<div class="body"><h3>Corporate &amp; teams</h3><p>Headshot days and events, so your whole team looks polished and consistent.</p><span class="label meta">Studio or on location</span></div></article>
+      <article class="card" id="quinceaneras">{pic(23, "Quinceañera in a lilac ball gown with a sparkling crown")}<div class="body"><h3>Quinceañeras</h3><p>Glam for the quinceañera and her court, styled to hold up from the ceremony to the last dance.</p><a class="text-link meta" href="inquire.html?type=quince">Check your date</a></div></article>
+      <article class="card" id="sweet-sixteens">{pic(24, "Two young women in pastel ball gowns with soft glam")}<div class="body"><h3>Sweet sixteens</h3><p>Age-appropriate glam and hair for the guest of honor and her friends.</p><a class="text-link meta" href="inquire.html?type=sweet">Check your date</a></div></article>
+      <article class="card" id="special-occasions">{pic(26, "Soft, glowing makeup for a maternity session")}<div class="body"><h3>Special occasions</h3><p>Engagements, galas, proms, milestone birthdays, anniversaries and maternity sessions.</p><a class="text-link meta" href="inquire.html?type=special">Check your date</a></div></article>
+      <article class="card" id="corporate">{pic(33, "Professional headshot with polished, natural makeup")}<div class="body"><h3>Corporate</h3><p>Headshot days, conferences and company events, so your whole team looks polished and consistent.</p><a class="text-link meta" href="inquire.html?type=corporate">Check your date</a></div></article>
+      <article class="card" id="editorial">{pic(52, "Fashion editorial hair and makeup")}<div class="body"><h3>Editorial</h3><p>Fashion stories, campaigns, lookbooks, runway and product shoots, with on-set touch-ups.</p><a class="text-link meta" href="inquire.html?type=editorial">Check your date</a></div></article>
+      <article class="card" id="film-sfx">{pic(65, "Special-effects face painting in bright abstract colors")}<div class="body"><h3>Film, TV &amp; SFX</h3><p>Music videos, theatrical and television work, headshots and comp cards, plus creative SFX from an artist trained at Joe Blasco Orlando.</p><a class="text-link meta" href="inquire.html?type=photo">Check your date</a></div></article>
     </div>
   </div>
 </section>
 
 <section class="photo-band" aria-labelledby="eb-title">
-  {pic(24, "Two quinceañeras in pastel ball gowns with soft glam", w=2000)}
+  {pic(21, "Quinceañera glam with a sparkling crown", w=2000)}
   <div class="inner wrap"><h2 id="eb-title" class="stagger"><span>Ready</span><span>for every</span><span>close-up</span></h2><p>Long-wear, camera-ready work for celebrations, stills and video.</p></div>
 </section>
 
 <section class="band dark" aria-labelledby="prod-title">
   <div class="wrap">
-    <span class="label eyebrow">Production bookings</span>
-    <h2 id="prod-title" class="statement h-xl">On time, <em>on set</em></h2>
+    <span class="label eyebrow">How booking works</span>
+    <h2 id="prod-title" class="statement h-xl">On time, <em>every time</em></h2>
     <ol class="steps three">
-      <li><h3>Brief</h3><p>Share the concept, looks, talent count and call time.</p></li>
-      <li><h3>Quote</h3><p>We confirm artists and send a quote.</p></li>
-      <li><h3>Shoot day</h3><p>Your artists arrive camera-ready for your call time.</p></li>
+      <li><h3>Share the details</h3><p>Tell us the date, location, number of looks and your start or call time.</p></li>
+      <li><h3>Get a quote</h3><p>We confirm artists and send a quote.</p></li>
+      <li><h3>The day</h3><p>Your artists arrive on time, set up and camera-ready.</p></li>
     </ol>
   </div>
 </section>
@@ -456,7 +461,7 @@ def inquire(pic, img, ARROW, TEXT):
         <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="Phone" type="tel" autocomplete="tel"></div>
         <div class="field"><label for="f-date">Event date <span class="req" aria-hidden="true">*</span></label><input id="f-date" name="Event date" type="date" required></div>
         <div class="field"><label for="f-venue">Venue or getting-ready location <span class="req" aria-hidden="true">*</span></label><input id="f-venue" name="Venue" required></div>
-        <div class="field"><label for="f-type">Event type</label><select id="f-type" name="Event type"><option>Wedding</option><option>Engagement</option><option>Quinceañera</option><option>Special event</option><option>Photo or film shoot</option><option>Private class</option></select></div>
+        <div class="field"><label for="f-type">Event type</label><select id="f-type" name="Event type"><option>Wedding</option><option>Engagement</option><option>Quinceañera</option><option>Sweet sixteen</option><option>Special occasion</option><option>Corporate event or headshots</option><option>Editorial shoot</option><option>Photo or film shoot</option><option>Private class</option></select></div>
         <div class="field"><label for="f-how">How did you find us?</label><input id="f-how" name="Found us via"></div>
         <div class="field"><label for="f-makeup">Number of people: makeup</label><input id="f-makeup" name="People for makeup" placeholder="e.g. 4 to 6" aria-describedby="h-makeup"><span class="hint" id="h-makeup">Estimates are fine.</span></div>
         <div class="field"><label for="f-hair">Number of people: hair</label><input id="f-hair" name="People for hair" placeholder="e.g. 3" aria-describedby="h-hair"><span class="hint" id="h-hair">Estimates are fine.</span></div>
@@ -538,8 +543,8 @@ PAGES = [
      "description": "Luxury bridal and special-event hair and makeup in Orlando and Central Florida. Studio or on location. Check your date with True Artistry."},
     {"file": "bridal-hair-makeup-orlando.html", "title": "Bridal Hair & Makeup in Orlando, FL | True Artistry", "body": bridal,
      "description": "Bridal hair and makeup in Orlando for brides and bridal parties: packages, trials and on-location styling. Get availability and a quote in 1 business day."},
-    {"file": "special-events-makeup-orlando.html", "title": "Special Event & Film Makeup in Orlando | True Artistry", "body": events, "closing": {"eyebrow": "Events, shoots and sets", "text": "Share your date, location and number of looks. We reply with availability and a quote within 1 business day.", "href": "inquire.html?type=photo"},
-     "description": "Hair and makeup for quinceañeras, galas, photo shoots, film, TV, print and special effects in Orlando and Central Florida."},
+    {"file": "special-events-makeup-orlando.html", "title": "Quinceañera, Event & Editorial Makeup in Orlando | True Artistry", "body": events, "closing": {"eyebrow": "Events, shoots and celebrations", "text": "Share your date, location and number of looks. We reply with availability and a quote within 1 business day.", "href": "inquire.html"},
+     "description": "Hair and makeup for quinceañeras, sweet sixteens, special occasions, corporate events and editorial shoots in Orlando and Central Florida."},
     {"file": "makeup-classes-orlando.html", "title": "Makeup Classes & Lessons in Orlando | True Artistry", "body": classes, "closing": {"eyebrow": "Private classes", "text": "Tell us what you want to learn and when. We reply with availability and pricing within 1 business day.", "href": "inquire.html?type=private"},
      "description": "Private makeup classes in Orlando: Beauty Basics, Elevated Artistry, personal shopping and makeup bag revamps with a pro artist."},
     {"file": "portfolio.html", "title": "Bridal & Beauty Makeup Portfolio | True Artistry", "body": portfolio, "light": True, 
