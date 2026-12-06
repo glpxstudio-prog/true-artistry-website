@@ -401,3 +401,11 @@ body.no-bar .mobile-bar { display: none; }
 .contact-row a { color: var(--oxblood); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 700px) { .form-card { margin-left: -8px; margin-right: -8px; border-radius: 14px; } .contact-row { flex-direction: column; } }
 .closing .form-card { border-top-color: var(--oxblood); }
+/* Inquiry page photos */
+.inq-photos { padding-top: 0; padding-bottom: 20px; }
+.inq-layout { display: grid; grid-template-columns: 1fr minmax(0, 720px) 1fr; gap: clamp(20px, 3vw, 48px); align-items: start; margin-top: 40px; }
+.inq-layout .form-card { margin: 0; }
+.inq-side { margin: 0; position: sticky; top: 110px; }
+.inq-side img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; }
+.inq-side:last-child { margin-top: 140px; }
+@media (max-width: 1100px) { .inq-layout { grid-template-columns: minmax(0, 720px); justify-content: center; } .inq-side { display: none; } }

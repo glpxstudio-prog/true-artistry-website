@@ -456,6 +456,13 @@ def inquire(pic, img, ARROW, TEXT):
 <section class="page-hero plain">
   <div class="inner wrap"><span class="label">Check your date</span><h1>Tell us<br>about your day</h1><p class="muted">We reply with availability and a quote within 1 business day. Weekend inquiries are answered Monday.</p></div>
 </section>
+<section class="band inq-photos" aria-label="Recent work">
+  <div class="wrap strip">
+    <figure>{pic(17, "Bride with bridesmaids in rose dresses, all with soft glam", w=700, eager=True, sizes="(max-width: 700px) 50vw, 30vw")}<figcaption>Weddings</figcaption></figure>
+    <figure>{pic(1, "Bride with a sleek updo and lace-back gown, soft bronze makeup", w=900, eager=True, sizes="(max-width: 700px) 50vw, 38vw")}<figcaption>Bridal hair &amp; makeup</figcaption></figure>
+    <figure>{pic(22, "Quinceañera with a jeweled crown, soft glam and a gold gown", w=700, sizes="30vw")}<figcaption>Quinceañeras &amp; events</figcaption></figure>
+  </div>
+</section>
 <section class="band inq-steps" aria-label="What happens next">
   <div class="wrap">
     <ol class="steps three">
@@ -469,7 +476,11 @@ def inquire(pic, img, ARROW, TEXT):
   <div class="wrap">
     <span class="label eyebrow">Inquiry form</span>
     <h2 id="inq-form-title" class="statement">Start <em>here</em></h2>
-    <div class="form-card">{HB_EMBED}</div>
+    <div class="inq-layout">
+      <figure class="inq-side">{pic(9, "Bride with long dark waves, radiant skin and a lace gown", w=600, sizes="20vw")}</figure>
+      <div class="form-card">{HB_EMBED}</div>
+      <figure class="inq-side">{pic(31, "Beauty portrait with braids, warm glam and gold earrings", w=600, sizes="20vw")}</figure>
+    </div>
     <p class="terms center">Balance due 7 days before. 20% gratuity included. No hidden fees. <a href="faq.html#policies">Policies</a></p>
     <ul class="contact-row">
       <li><a href="{TEXT}">Text 407-738-1155</a></li>
