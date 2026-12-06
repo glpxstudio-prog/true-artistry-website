@@ -362,3 +362,16 @@ body.no-bar .mobile-bar { display: none; }
 .band.dark .eyebrow, .band.dark .statement em, .photo-band .eyebrow, .photo-band em { color: var(--sand); }
 .closing .eyebrow, .closing em, .page-hero .eyebrow, .page-hero em { color: inherit; }
 .band.dark .steps li::before { color: var(--sand); }
+
+/* local service pages */
+.checklist { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.checklist li { padding: 16px 0 16px 34px; border-bottom: 1px solid var(--line); position: relative; }
+.checklist li::before { content: ""; position: absolute; left: 4px; top: 25px; width: 14px; height: 1px; background: var(--red); }
+.band.dark .checklist li { border-color: rgba(250, 247, 244, .18); }
+.near-list { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.near-list a { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: 15px; background: var(--white); }
+.near-list a:hover { border-color: var(--red-deep); color: var(--red-deep); }
+.page-hero h1 em { font-size: .55em; display: inline-block; margin-top: .2em; }
+.town-list a { text-decoration: none; }
+.town-list a:hover { color: var(--red-deep); }
+.card .body a.meta2 { align-self: flex-start; margin-top: 12px; color: var(--ink-soft); }

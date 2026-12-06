@@ -62,3 +62,11 @@ No Martini template code, fonts or stock images are used. Tonic's license limits
 ## Hosting
 
 Works on any static host: GitHub Pages, Netlify, Cloudflare Pages or Vercel. Point true-artistry.com at the host when ready.
+
+## City pages
+
+`src/local.py` generates a page for each service in each city (Orlando, Winter Park, Lake Nona,
+Windermere, Kissimmee, Winter Garden, Lake Mary, Sanford) plus a hub page per city, and `build.py`
+writes `sitemap.xml` and `robots.txt`. To add a city, add an entry to `CITIES` with its own intro,
+planning tip, photo spots and one line per service. Keep the copy specific to the town: near-identical
+city pages can be treated as doorway pages by Google. Real reviews and photos from each town make them stronger.

@@ -10,6 +10,7 @@ import json
 import pathlib
 
 from src.pages import PAGES
+from src.local import local_pages, CITIES, SERVICES, file_for, hub_file
 
 ROOT = pathlib.Path(__file__).parent
 IMAGES = json.loads((ROOT / "src" / "images.json").read_text())
@@ -90,9 +91,9 @@ def footer():
     links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV_LEFT + NAV_RIGHT + [("inquire.html", "Check your date")])
     ev = "special-events-makeup-orlando.html"
     services = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in [
-        ("bridal-hair-makeup-orlando.html", "Bridal"), (ev + "#quinceaneras", "Quinceañeras"),
-        (ev + "#sweet-sixteens", "Sweet sixteens"), (ev + "#special-occasions", "Special occasions"),
-        (ev + "#corporate", "Corporate"), (ev + "#editorial", "Editorial"),
+        ("bridal-hair-makeup-orlando.html", "Bridal"), ("quinceanera-hair-makeup-orlando.html", "Quinceañeras"),
+        ("sweet-sixteen-hair-makeup-orlando.html", "Sweet sixteens"), ("special-occasion-hair-makeup-orlando.html", "Special occasions"),
+        ("corporate-hair-makeup-orlando.html", "Corporate"), ("editorial-hair-makeup-orlando.html", "Editorial"),
         ("makeup-classes-orlando.html", "Private classes")])
     more = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in [
         ("areas-we-serve.html", "Areas & venues we serve"), ("join-the-team.html", "Join the team"),
@@ -167,6 +168,13 @@ def page(p):
 
 
 if __name__ == "__main__":
-    for p in PAGES:
+    all_pages = PAGES + local_pages()
+    for p in all_pages:
         (ROOT / p["file"]).write_text(page(p))
-        print("built", p["file"])
+    print("built", len(all_pages), "pages")
+    skip = {"privacy.html"}
+    urls = "".join(f"<url><loc>{SITE}/{'' if p['file'] == 'index.html' else p['file']}</loc></url>"
+                   for p in all_pages if p["file"] not in skip)
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                      f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")

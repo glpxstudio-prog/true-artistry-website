@@ -151,6 +151,8 @@ def home(pic, img, ARROW, TEXT):
 
 
 def bridal(pic, img, ARROW, TEXT):
+    from src.local import CITIES, SVC, file_for
+    SVC_B = SVC['bridal']
     return f"""
 <section class="page-hero">
   {pic(11, "Bride with glowing skin and soft waves beside her groom", w=2000, eager=True)}
@@ -253,6 +255,12 @@ def bridal(pic, img, ARROW, TEXT):
     </div>
   </div>
 </section>
+<section class="band paper" aria-labelledby="bnear-title">
+  <div class="wrap">
+    <h2 id="bnear-title" class="label">Bridal hair &amp; makeup near you</h2>
+    <ul class="near-list">{"".join(f'<li><a href="{file_for(SVC_B, c)}">{c["name"]}</a></li>' for c in CITIES if c["key"] != "orlando")}</ul>
+  </div>
+</section>
 """
 
 
@@ -270,11 +278,11 @@ def events(pic, img, ARROW, TEXT):
   <div class="wrap">
     <h2 id="ev-title" class="label">What we do</h2>
     <div class="cards two">
-      <article class="card" id="quinceaneras">{pic(23, "Quinceañera in a lilac ball gown with a sparkling crown")}<div class="body"><h3>Quinceañeras</h3><p>Glam for the quinceañera and her court, styled to hold up from the ceremony to the last dance.</p><a class="text-link meta" href="inquire.html?type=quince">Check your date</a></div></article>
-      <article class="card" id="sweet-sixteens">{pic(24, "Two young women in pastel ball gowns with soft glam")}<div class="body"><h3>Sweet sixteens</h3><p>Age-appropriate glam and hair for the guest of honor and her friends.</p><a class="text-link meta" href="inquire.html?type=sweet">Check your date</a></div></article>
-      <article class="card" id="special-occasions">{pic(26, "Soft, glowing makeup for a maternity session")}<div class="body"><h3>Special occasions</h3><p>Engagements, galas, proms, milestone birthdays, anniversaries and maternity sessions.</p><a class="text-link meta" href="inquire.html?type=special">Check your date</a></div></article>
-      <article class="card" id="corporate">{pic(33, "Professional headshot with polished, natural makeup")}<div class="body"><h3>Corporate</h3><p>Headshot days, conferences and company events, so your whole team looks polished and consistent.</p><a class="text-link meta" href="inquire.html?type=corporate">Check your date</a></div></article>
-      <article class="card" id="editorial">{pic(52, "Fashion editorial hair and makeup")}<div class="body"><h3>Editorial</h3><p>Fashion stories, campaigns, lookbooks, runway and product shoots, with on-set touch-ups.</p><a class="text-link meta" href="inquire.html?type=editorial">Check your date</a></div></article>
+      <article class="card" id="quinceaneras">{pic(23, "Quinceañera in a lilac ball gown with a sparkling crown")}<div class="body"><h3>Quinceañeras</h3><p>Glam for the quinceañera and her court, styled to hold up from the ceremony to the last dance.</p><a class="text-link meta" href="quinceanera-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=quince">Check your date</a></div></article>
+      <article class="card" id="sweet-sixteens">{pic(24, "Two young women in pastel ball gowns with soft glam")}<div class="body"><h3>Sweet sixteens</h3><p>Age-appropriate glam and hair for the guest of honor and her friends.</p><a class="text-link meta" href="sweet-sixteen-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=sweet">Check your date</a></div></article>
+      <article class="card" id="special-occasions">{pic(26, "Soft, glowing makeup for a maternity session")}<div class="body"><h3>Special occasions</h3><p>Engagements, galas, proms, milestone birthdays, anniversaries and maternity sessions.</p><a class="text-link meta" href="special-occasion-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=special">Check your date</a></div></article>
+      <article class="card" id="corporate">{pic(33, "Professional headshot with polished, natural makeup")}<div class="body"><h3>Corporate</h3><p>Headshot days, conferences and company events, so your whole team looks polished and consistent.</p><a class="text-link meta" href="corporate-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=corporate">Check your date</a></div></article>
+      <article class="card" id="editorial">{pic(52, "Fashion editorial hair and makeup")}<div class="body"><h3>Editorial</h3><p>Fashion stories, campaigns, lookbooks, runway and product shoots, with on-set touch-ups.</p><a class="text-link meta" href="editorial-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=editorial">Check your date</a></div></article>
       <article class="card" id="film-sfx">{pic(65, "Special-effects face painting in bright abstract colors")}<div class="body"><h3>Film, TV &amp; SFX</h3><p>Music videos, theatrical and television work, headshots and comp cards, plus creative SFX from an artist trained at Joe Blasco Orlando.</p><a class="text-link meta" href="inquire.html?type=photo">Check your date</a></div></article>
     </div>
   </div>
@@ -492,6 +500,8 @@ def inquire(pic, img, ARROW, TEXT):
 
 
 def areas(pic, img, ARROW, TEXT):
+    from src.local import CITIES, hub_file
+    HUBS = {c['name']: hub_file(c) for c in CITIES}
     towns = ["Orlando", "Winter Park", "Lake Nona", "Dr. Phillips", "Windermere", "Kissimmee", "Celebration",
              "Winter Garden", "Lake Mary", "Sanford", "Clermont", "Lake Buena Vista"]
     return f"""
@@ -502,7 +512,7 @@ def areas(pic, img, ARROW, TEXT):
 <section class="sheet" aria-labelledby="ar-title">
   <div class="wrap">
     <h2 id="ar-title" class="label">Where we style</h2>
-    <ul class="town-list">{"".join(f'<li>{t}</li>' for t in towns)}</ul>
+    <ul class="town-list">{"".join(f'<li><a href="{HUBS[t]}">{t}</a></li>' if t in HUBS else f'<li>{t}</li>' for t in towns)}</ul>
     <!-- TODO: add a "Venues we've worked" grid with real venue names and photos, and the travel fee. -->
     <p class="terms">Don't see your town? <a href="inquire.html">Ask us</a>. Travel details and any travel fee are included in your quote.</p>
   </div>
