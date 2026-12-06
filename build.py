@@ -34,17 +34,25 @@ CHAT = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 TEXT_HREF = "sms:+14077381155?&body=Hi%20True%20Artistry!%20My%20wedding%20is%20on%20___%20at%20___."
 
 
+SIZES = json.loads((ROOT / "assets" / "img" / "photos" / "sizes.json").read_text())
+
+
 def img(i, w=1400):
-    """URL of portfolio image i, served (and resized) by the current site's image CDN."""
-    f = IMAGES[i]["file"]
-    return f"https://img1.wsimg.com/isteam/ip/b7d46b21-caa1-4774-86a6-b6eaa84c4453/{f}/:/rs=w:{w}"
+    """Path of portfolio photo i at the closest stored width (600, 1000 or 1600)."""
+    step = next((x for x in (600, 1000, 1600) if x >= w), 1600)
+    return f"assets/img/photos/{i}-{step}.webp"
 
 
 def pic(i, alt, cls="", w=1400, eager=False, sizes="(max-width: 700px) 100vw, 60vw"):
-    srcset = ", ".join(f"{img(i, x)} {x}w" for x in (600, 1000, 1600))
+    ow, oh = SIZES[str(i)]
+    widths = {}
+    for x in (600, 1000, 1600):
+        widths.setdefault(min(x, ow), x)  # files wider than the original are the original size
+    srcset = ", ".join(f"assets/img/photos/{i}-{x}.webp {real}w" for real, x in widths.items())
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     c = f' class="{cls}"' if cls else ""
-    return f'<img{c} src="{img(i, w)}" srcset="{srcset}" sizes="{sizes}" alt="{alt}" {load} decoding="async">'
+    return (f'<img{c} src="{img(i, w)}" srcset="{srcset}" sizes="{sizes}" alt="{alt}" '
+            f'width="{ow}" height="{oh}" {load} decoding="async">')
 
 
 def nav_items(items, current):
