@@ -167,13 +167,25 @@ def page(p):
 """
 
 
+import re as _re
+
+
+def clean_urls(html):
+    """Drop .html from every internal link and URL: /about instead of /about.html, ./ for home."""
+    html = _re.sub(r'(href|content)="index\.html([?#][^"]*)?"', lambda m: f'{m.group(1)}="./{m.group(2) or ""}"', html)
+    html = _re.sub(r'(href="(?![a-z]+:)[^"#?]+?)\.html(?=[?#"])', r"\1", html)
+    html = html.replace(f"{SITE}/index.html", f"{SITE}/")
+    html = _re.sub(_re.escape(SITE) + r'/([A-Za-z0-9-]+)\.html', SITE + r'/\1', html)
+    return html
+
+
 if __name__ == "__main__":
     all_pages = PAGES + local_pages()
     for p in all_pages:
-        (ROOT / p["file"]).write_text(page(p))
+        (ROOT / p["file"]).write_text(clean_urls(page(p)))
     print("built", len(all_pages), "pages")
     skip = {"privacy.html"}
-    urls = "".join(f"<url><loc>{SITE}/{'' if p['file'] == 'index.html' else p['file']}</loc></url>"
+    urls = "".join(f"<url><loc>{SITE}/{'' if p['file'] == 'index.html' else p['file'][:-5]}</loc></url>"
                    for p in all_pages if p["file"] not in skip)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
