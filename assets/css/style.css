@@ -386,3 +386,4 @@ body.no-bar .mobile-bar { display: none; }
 .review-links-inline { display: flex; flex-wrap: wrap; gap: 22px; }
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hb-embed { min-height: 520px; }
