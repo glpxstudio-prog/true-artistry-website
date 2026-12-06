@@ -32,7 +32,7 @@ def home(pic, img, ARROW, TEXT):
     <figure>{pic(18, "Bride in a satin robe with glossy waves and full-glam makeup", w=2000)}</figure>
     <figure>{pic(9, "Bride with long dark waves, radiant skin and a lace gown", w=2000)}</figure>
     <div class="hero-copy">
-      <h1 class="hero-mark"><img src="assets/img/logo-wordmark-light.svg" alt="True Artistry" width="1100" height="430"></h1>
+      <h1 class="hero-mark"><img src="assets/img/logo-wordmark-light.svg" alt="True Artistry" width="1100" height="430"><span class="visually-hidden"> Luxury Bridal Hair &amp; Makeup in Orlando</span></h1>
       <p class="hero-tag label">Bridal hair &amp; makeup · Orlando &amp; Central Florida</p>
       <div class="actions hero-cta"><a class="btn light" href="inquire.html">Check your date</a><a class="btn ghost" href="portfolio.html">See the work</a></div>
     </div>
@@ -392,7 +392,7 @@ def about(pic, img, ARROW, TEXT):
       <span class="label eyebrow">The studio</span>
       <h2 id="studio-title" class="h-lg">Visit <em>us</em> in Orlando</h2>
       <ul class="contact-list">
-        <li>7350 Futures Drive, Ste 22, Studio 10, Orlando, FL 32819</li>
+        <li>7350 Futures Dr, Ste 22, Studio 10, Orlando, FL 32819</li>
         <li>Studio hours by appointment, 10 AM to 5 PM</li>
         <li><a href="tel:+14077381155">407-738-1155</a> · <a href="mailto:info@true-artistry.com">info@true-artistry.com</a></li>
       </ul>
@@ -548,7 +548,7 @@ PAGES = [
      "description": "Luxury bridal and special-event hair and makeup in Orlando and Central Florida. Studio or on location. Check your date with True Artistry."},
     {"file": "bridal-hair-makeup-orlando.html", "title": "Bridal Hair & Makeup in Orlando, FL | True Artistry", "body": bridal,
      "description": "Bridal hair and makeup in Orlando for brides and bridal parties: packages, trials and on-location styling. Get availability and a quote in 1 business day."},
-    {"file": "special-events-makeup-orlando.html", "title": "Quinceañera, Event & Editorial Makeup in Orlando | True Artistry", "body": events, "closing": {"eyebrow": "Events, shoots and celebrations", "text": "Share your date, location and number of looks. We reply with availability and a quote within 1 business day.", "href": "inquire.html"},
+    {"file": "special-events-makeup-orlando.html", "title": "Event & Editorial Hair & Makeup in Orlando | True Artistry", "body": events, "closing": {"eyebrow": "Events, shoots and celebrations", "text": "Share your date, location and number of looks. We reply with availability and a quote within 1 business day.", "href": "inquire.html"},
      "description": "Hair and makeup for quinceañeras, sweet sixteens, special occasions, corporate events and editorial shoots in Orlando and Central Florida."},
     {"file": "makeup-classes-orlando.html", "title": "Makeup Classes & Lessons in Orlando | True Artistry", "body": classes, "closing": {"eyebrow": "Private classes", "text": "Tell us what you want to learn and when. We reply with availability and pricing within 1 business day.", "href": "inquire.html?type=private"},
      "description": "Private makeup classes in Orlando: Beauty Basics, Elevated Artistry, personal shopping and makeup bag revamps with a pro artist."},
@@ -564,7 +564,7 @@ PAGES = [
      "description": "True Artistry styles brides on location across Central Florida, from Orlando and Winter Park to Lake Nona, Windermere and Kissimmee."},
     {"file": "join-the-team.html", "title": "Join Our Hair & Makeup Team | True Artistry", "body": join, "no_closing": True,
      "description": "Freelance hair and makeup artist opportunities with True Artistry in Orlando and Central Florida."},
-    {"file": "privacy.html", "title": "Privacy | True Artistry", "body": privacy, "light": True, "no_closing": True,
+    {"file": "privacy.html", "title": "Privacy | True Artistry", "body": privacy, "light": True, "no_closing": True, "noindex": True,
      "description": "How True Artistry uses the information you share with us."},
 ]
 
@@ -582,3 +582,4 @@ def _faq_schema():
 for _p in PAGES:
     if _p["file"] == "faq.html":
         _p["extra_head"] = _faq_schema()
+

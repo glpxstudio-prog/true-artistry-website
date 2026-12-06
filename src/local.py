@@ -20,7 +20,7 @@ SERVICES = [
     {
         "key": "bridal", "name": "Bridal hair & makeup", "short": "Bridal", "type": "", "noun": "wedding",
         "h1": "Bridal hair<br>&amp; makeup", "title": "Bridal Hair & Makeup",
-        "orlando_file": "bridal-hair-makeup-orlando.html", "slug": "bridal-hair-makeup",
+        "tshort": "Bridal Hair & Makeup", "orlando_file": "bridal-hair-makeup-orlando.html", "slug": "bridal-hair-makeup",
         "lede": "Long-wear, photo-ready beauty for you and your bridal party, with the same artist from trial to wedding day.",
         "includes": ["Consultation and timeline coordination", "Airbrush or traditional foundation, with strip lashes",
                      "Bridal hairstyling, from soft waves to sleek updos", "Bridesmaids, mothers and flower girls",
@@ -36,7 +36,7 @@ SERVICES = [
     {
         "key": "quince", "name": "Quinceañera hair & makeup", "short": "Quinceañeras", "type": "quince", "noun": "quinceañera",
         "h1": "Quinceañera<br>glam", "title": "Quinceañera Hair & Makeup",
-        "orlando_file": "quinceanera-hair-makeup-orlando.html", "slug": "quinceanera-hair-makeup",
+        "tshort": "Quinceañera Hair & Makeup", "orlando_file": "quinceanera-hair-makeup-orlando.html", "slug": "quinceanera-hair-makeup",
         "lede": "Glam for the quinceañera and her court, styled to hold up from the Mass or ceremony to the last dance.",
         "includes": ["Age-appropriate glam that still photographs beautifully", "Hairstyles built to hold a crown or tiara",
                      "Hair and makeup for damas, mom and family", "Long-wear products for a full day and night",
@@ -52,7 +52,7 @@ SERVICES = [
     {
         "key": "sweet16", "name": "Sweet sixteen hair & makeup", "short": "Sweet sixteens", "type": "sweet", "noun": "sweet sixteen",
         "h1": "Sweet sixteen<br>glam", "title": "Sweet Sixteen Hair & Makeup",
-        "orlando_file": "sweet-sixteen-hair-makeup-orlando.html", "slug": "sweet-sixteen-hair-makeup",
+        "tshort": "Sweet 16 Hair & Makeup", "orlando_file": "sweet-sixteen-hair-makeup-orlando.html", "slug": "sweet-sixteen-hair-makeup",
         "lede": "Fresh, age-appropriate glam and hair for the guest of honor and her friends.",
         "includes": ["Soft glam that looks like her, only more polished", "Hairstyles that last through photos and dancing",
                      "Group bookings for friends and family", "Lashes on request", "On-location service wherever she's getting ready"],
@@ -67,7 +67,7 @@ SERVICES = [
     {
         "key": "occasion", "name": "Special occasion hair & makeup", "short": "Special occasions", "type": "special", "noun": "event",
         "h1": "Special<br>occasions", "title": "Special Occasion Hair & Makeup",
-        "orlando_file": "special-occasion-hair-makeup-orlando.html", "slug": "special-occasion-hair-makeup",
+        "tshort": "Event Hair & Makeup", "orlando_file": "special-occasion-hair-makeup-orlando.html", "slug": "special-occasion-hair-makeup",
         "lede": "Engagements, galas, proms, milestone birthdays, anniversaries and maternity sessions, styled by a pro.",
         "includes": ["Natural to full glam, matched to the occasion", "Hairstyling, from blowouts to formal updos",
                      "Engagement and maternity photo sessions", "Galas, proms, birthdays and date nights",
@@ -83,7 +83,7 @@ SERVICES = [
     {
         "key": "corporate", "name": "Corporate hair & makeup", "short": "Corporate", "type": "corporate", "noun": "corporate event",
         "h1": "Corporate<br>hair &amp; makeup", "title": "Corporate Event & Headshot Makeup",
-        "orlando_file": "corporate-hair-makeup-orlando.html", "slug": "corporate-hair-makeup",
+        "tshort": "Corporate Makeup & Headshots", "orlando_file": "corporate-hair-makeup-orlando.html", "slug": "corporate-hair-makeup",
         "lede": "Headshot days, conferences, speakers and company events, so your whole team looks polished and consistent.",
         "includes": ["Headshot days for teams of any size", "Natural, camera-ready grooming for every skin tone",
                      "Speaker and on-stage makeup", "On-set touch-ups for photo and video", "Invoicing for companies and agencies"],
@@ -98,7 +98,7 @@ SERVICES = [
     {
         "key": "editorial", "name": "Editorial hair & makeup", "short": "Editorial", "type": "editorial", "noun": "shoot",
         "h1": "Editorial<br>hair &amp; makeup", "title": "Editorial & Photoshoot Hair & Makeup",
-        "orlando_file": "editorial-hair-makeup-orlando.html", "slug": "editorial-hair-makeup",
+        "tshort": "Editorial Hair & Makeup", "orlando_file": "editorial-hair-makeup-orlando.html", "slug": "editorial-hair-makeup",
         "lede": "Fashion stories, campaigns, lookbooks, runway, music videos and product shoots, with on-set touch-ups.",
         "includes": ["Concept and look development with your team", "Clean beauty to bold, creative looks",
                      "Creative and SFX makeup", "Hair for fashion, beauty and product work", "On-set touch-ups all day"],
@@ -464,13 +464,20 @@ def _schema(svc, city, file):
         "name": f'{svc["name"]} in {city["name"]}, FL', "serviceType": svc["name"],
         "url": f"{SITE}/{file}",
         "areaServed": {"@type": "City", "name": city["name"], "containedInPlace": {"@type": "State", "name": "Florida"}},
-        "provider": {"@type": "BeautySalon", "name": "True Artistry", "telephone": "+1-407-738-1155", "url": SITE},
+        "provider": {"@id": f"{SITE}/#business"},
     }
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
         {"@type": "ListItem", "position": 2, "name": city["name"], "item": f"{SITE}/{hub_file(city)}"},
         {"@type": "ListItem", "position": 3, "name": svc["short"], "item": f"{SITE}/{file}"}]}
     return ("".join(f'\n<script type="application/ld+json">{json.dumps(d)}</script>' for d in (data, crumbs)))
+
+
+def _title(core):
+    for t in (f"{core}, FL | True Artistry", f"{core} | True Artistry", f"{core}, FL", core):
+        if len(t) <= 60:
+            return t
+    return core
 
 
 def local_pages():
@@ -482,7 +489,7 @@ def local_pages():
                 continue  # the main bridal page already covers Orlando
             pages.append({
                 "file": f, "body": service_city_body(svc, city),
-                "title": f'{svc["title"]} in {city["name"]}, FL | True Artistry',
+                "title": _title(f'{svc["tshort"]} in {city["name"]}'),
                 "description": f'{svc["name"]} in {city["name"]}, FL. {city["spot"][svc["key"]]}'[:158].rsplit(" ", 1)[0] + "…"
                 if len(f'{svc["name"]} in {city["name"]}, FL. {city["spot"][svc["key"]]}') > 160 else f'{svc["name"]} in {city["name"]}, FL. {city["spot"][svc["key"]]}',
                 "extra_head": _schema(svc, city, f),
@@ -491,7 +498,7 @@ def local_pages():
             })
         pages.append({
             "file": hub_file(city), "body": hub_body(city),
-            "title": f'Hair & Makeup Artist in {city["name"]}, FL | True Artistry',
+            "title": "Hair & Makeup Services Across Orlando | True Artistry" if city["key"] == "orlando" else _title(f'Hair & Makeup Artist in {city["name"]}'),
             "closing": {"eyebrow": f'Now booking in {city["name"]}', "text": "Share your date, location and number of people. We reply with availability and a quote within 1 business day.", "href": "inquire.html"},
             "description": f'Bridal, quinceañera, sweet sixteen, special occasion, corporate and editorial hair and makeup in {city["name"]}, FL. On location or at our Orlando studio.',
         })

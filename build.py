@@ -122,13 +122,36 @@ def footer():
 <div class="mobile-bar"><a class="btn ghost" href="{TEXT_HREF}">Text me</a><a class="btn" href="inquire.html">Book your consultation</a></div>"""
 
 
-SCHEMA = json.dumps({
-    "@context": "https://schema.org", "@type": "BeautySalon", "name": "True Artistry",
-    "url": SITE, "telephone": "+1-407-738-1155", "email": "info@true-artistry.com",
-    "image": f"{SITE}/assets/img/og-logo.png",
-    "address": {"@type": "PostalAddress", "streetAddress": "7350 Futures Drive, Ste 22, Studio 10",
+BIZ_ID = f"{SITE}/#business"
+_town_names = [c["name"] for c in CITIES]
+SCHEMA = json.dumps([{
+    "@context": "https://schema.org", "@type": "BeautySalon", "@id": BIZ_ID, "name": "True Artistry",
+    "legalName": "True-Artistry LLC", "url": f"{SITE}/", "telephone": "+1-407-738-1155", "email": "info@true-artistry.com",
+    "image": f"{SITE}/assets/img/og-logo.png", "logo": f"{SITE}/assets/img/og-logo.png", "priceRange": "$$",
+    "address": {"@type": "PostalAddress", "streetAddress": "7350 Futures Dr, Ste 22, Studio 10",
                 "addressLocality": "Orlando", "addressRegion": "FL", "postalCode": "32819", "addressCountry": "US"},
-    "areaServed": "Central Florida", "sameAs": ["https://www.instagram.com/trueartistryteam/"]})
+    "geo": {"@type": "GeoCoordinates", "latitude": 28.4393782, "longitude": -81.428671},
+    # Hours as shown on the Google Business Profile (by appointment). TODO: confirm with Iliana.
+    "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "17:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "20:30"}],
+    "areaServed": [{"@type": "City", "name": n} for n in _town_names],
+    "founder": {"@type": "Person", "@id": f"{SITE}/about#iliana", "name": "Iliana Rivera", "jobTitle": "Owner and lead artist"},
+    "sameAs": ["https://www.instagram.com/trueartistryteam/", "https://maps.google.com/?cid=6950850715816606555",
+               "https://www.weddingwire.com/reviews/the-pretty-parlor/84950b07e9135379.html",
+               "https://www.theknot.com/marketplace/the-pretty-parlor-orlando-fl-2057668"]},
+    {"@context": "https://schema.org", "@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/",
+     "name": "True Artistry", "publisher": {"@id": BIZ_ID}}])
+
+
+def service_schema(name, file, crumb):
+    url = f"{SITE}/{file[:-5]}"
+    return (f'\n<script type="application/ld+json">' + json.dumps([
+        {"@context": "https://schema.org", "@type": "Service", "name": name, "serviceType": name, "url": url,
+         "provider": {"@id": BIZ_ID}, "areaServed": {"@type": "State", "name": "Florida"}},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]}]) + '</script>')
 
 
 def page(p):
@@ -146,13 +169,14 @@ def page(p):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}/{'' if p['file'] == 'index.html' else p['file']}">
 <meta property="og:image" content="{SITE}/assets/img/og-logo.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v={_v('assets/css/style.css')}">
-<script type="application/ld+json">{SCHEMA}</script>{p.get("extra_head", "")}
+{f'<script type="application/ld+json">{SCHEMA}</script>' if p['file'] == 'index.html' else ''}{p.get("extra_head", "")}{'<meta name="robots" content="noindex">' if p.get('noindex') else ''}
 </head>
 <body{' class="no-bar"' if p.get('no_bar') else ''}>
 {header(p['file'], light)}
@@ -179,13 +203,56 @@ def clean_urls(html):
     return html
 
 
+REDIRECTS = {  # old GoDaddy addresses -> new pages
+    "portfolio-1": "portfolio", "services": "bridal-hair-makeup-orlando", "inquiry": "inquire", "blog-1": "./"}
+
+
+def redirect_page(target):
+    url = f"{SITE}/" if target == "./" else f"{SITE}/{target}"
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved | True Artistry</title>
+<link rel="canonical" href="{url}"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={target}">
+<script>location.replace("{target}" + location.hash)</script></head>
+<body><p>This page has moved. <a href="{target}">Continue to True Artistry</a>.</p></body></html>
+"""
+
+
+def not_found(base):
+    html = page({"file": "404.html", "title": "Page not found | True Artistry", "light": True, "no_closing": False, "noindex": True,
+                 "description": "This page could not be found.",
+                 "body": lambda *a: '<section class="page-hero plain"><div class="inner wrap"><span class="label">404</span>'
+                                    '<h1>Page not<br>found</h1><p class="muted">The page you were looking for has moved or no longer exists.</p>'
+                                    '<div class="actions mt-m"><a class="btn" href="index.html">Go to the home page</a>'
+                                    '<a class="btn ghost" href="areas-we-serve.html">Find your town</a></div></div></section>'})
+    html = clean_urls(html).replace('<link rel="canonical" href="https://true-artistry.com/404">', "")
+    # 404 can be served at any depth, so make local links absolute to the site root.
+    return re.sub(r'(href|src)="(?![a-z]+:|#|/)([^"]*)"', lambda m: f'{m.group(1)}="{base}{m.group(2).lstrip("./")}"', html)
+
+
 if __name__ == "__main__":
+    import datetime, re, sys
+    domain = "--domain" in sys.argv  # run with --domain on switch day: writes CNAME and root paths
+    base = "/" if domain else "/true-artistry-website/"
+    svc_schema = {"bridal-hair-makeup-orlando.html": ("Bridal hair and makeup", "Bridal"),
+                  "special-events-makeup-orlando.html": ("Event and editorial hair and makeup", "Events & Editorial"),
+                  "makeup-classes-orlando.html": ("Private makeup classes", "Classes")}
+    for p in PAGES:
+        if p["file"] in svc_schema:
+            n, c = svc_schema[p["file"]]
+            p["extra_head"] = p.get("extra_head", "") + service_schema(n, p["file"], c)
     all_pages = PAGES + local_pages()
     for p in all_pages:
         (ROOT / p["file"]).write_text(clean_urls(page(p)))
     print("built", len(all_pages), "pages")
+    for old, new in REDIRECTS.items():
+        (ROOT / f"{old}.html").write_text(redirect_page(new))
+    (ROOT / "404.html").write_text(not_found(base))
+    if domain:
+        (ROOT / "CNAME").write_text("true-artistry.com\n")
+    today = datetime.date.today().isoformat()
     skip = {"privacy.html"}
-    urls = "".join(f"<url><loc>{SITE}/{'' if p['file'] == 'index.html' else p['file'][:-5]}</loc></url>"
+    urls = "".join(f"<url><loc>{SITE}/{'' if p['file'] == 'index.html' else p['file'][:-5]}</loc><lastmod>{today}</lastmod></url>"
                    for p in all_pages if p["file"] not in skip)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
