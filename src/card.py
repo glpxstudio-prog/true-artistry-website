@@ -15,19 +15,10 @@ MAPS = "https://maps.google.com/?cid=6950850715816606555"
 SMS = "sms:+14077381155?&body=Hi%20True%20Artistry!%20"
 
 # (label, sub-label, href, icon key). Handles copied from Iliana's Popl card and Linktree (linktr.ee/true_art), 2026-12-06.
-LINKS = [
-    ("Bridal hair & makeup", "Packages, trials and the wedding day", "bridal-hair-makeup-orlando.html", "heart"),
-    ("Events & editorial", "Quinceañeras, sweet sixteens, corporate, shoots", "special-events-makeup-orlando.html", "star"),
-    ("Private makeup classes", "Learn the pro techniques", "makeup-classes-orlando.html", "brush"),
-    ("Portfolio", "See recent work", "portfolio.html", "image"),
-    ("Google reviews", "5.0 stars from 37 clients", GOOGLE_URL, "google"),
-    ("Leave us a review", "Tell others about your experience", "https://tinyurl.com/4m4t6wkm", "star"),
-    ("Media kit", "For brands, press and collaborations", "https://www.canva.com/design/DAGNNsyvPAI/w_22oXaMgIOX8kQpsadFSQ/view", "image"),
+LINKS = [  # Gerson's list, 2026-12-06
     ("Instagram @trueartistryteam", "Daily looks and behind the scenes", "https://www.instagram.com/trueartistryteam/", "ig"),
-    ("Facebook", "True Artistry Team", "https://www.facebook.com/trueartistryteam", "fb"),
-    ("WhatsApp", "Message 407-738-1155", "https://wa.me/14077381155", "sms"),
-    ("The Pretty Parlor on WeddingWire", "5.0 stars from 36 couples", WW_URL, "ww"),
-    ("The Pretty Parlor on Instagram", "@yourprettyparlor", "https://www.instagram.com/yourprettyparlor/", "ig"),
+    ("Instagram @yourprettyparlor", "The Pretty Parlor", "https://www.instagram.com/yourprettyparlor/", "ig"),
+    ("Leave us a review", "Tell others about your experience", "https://tinyurl.com/4m4t6wkm", "star"),
     ("Book salon services", "The Pretty Parlor", "https://theprettyparlor.glossgenius.com/about", "brush"),
     ("Join our team", "Freelance artist application", "https://docs.google.com/forms/d/e/1FAIpQLScO1sPAwRC1tJ_zk8r0sSVV8SbskvlzhquYDFmuGDCuFMhlDg/viewform", "heart"),
     ("Shop my Amazon favorites", "Products we use and love", "https://www.amazon.com/shop/trueartistryteam", "bag"),
@@ -152,27 +143,15 @@ footer{{text-align:center;font-size:12px;color:var(--soft);margin-top:26px}}
   </div>
   <div class="actions">
     <a class="btn primary full" href="inquire.html">{icon("cal")}Book your consultation</a>
-    <a class="btn" href="assets/true-artistry.vcf" download="Iliana-Rivera-True-Artistry.vcf">{icon("save")}Save contact</a>
-    <button class="btn" type="button" id="share" style="background:none;font:inherit;font-weight:600;cursor:pointer">{icon("share")}Share</button>
   </div>
   <section class="paybox" aria-labelledby="pay-title">
     <h2 id="pay-title">Pay your deposit or balance</h2>
     <div class="payrow">{"".join(f'<a class="pm" href="{h}" rel="noopener" style="--c:{c}"><span class="pm-b">{m}</span><span class="lk-tx"><b>Pay with {n}</b><small>{t}</small></span><span class="lk-go" aria-hidden="true">›</span></a>' for n, t, h, c, m in PAYMENTS)}</div>
   </section>
-  <div class="quick">{quick}</div>
   <h2>Links</h2>
   <nav class="links" aria-label="Links">{links}</nav>
-  <div class="addr"><b>Studio (by appointment)</b><br><a href="{MAPS}" rel="noopener">{ADDRESS}</a><br><a href="tel:{PHONE}">{PHONE_TXT}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
-  <div class="qr"><img src="assets/img/qr-links.svg" alt="QR code for true-artistry.com/links" width="168" height="168"><p>Scan to open this card</p></div>
   <footer>© True-Artistry LLC</footer>
 </main>
-<script>
-document.getElementById('share').addEventListener('click', async () => {{
-  const data = {{title: 'Iliana Rivera · True Artistry', text: 'Luxury bridal & event hair and makeup in Orlando', url: '{SITE}/links'}};
-  if (navigator.share) {{ try {{ await navigator.share(data); }} catch (e) {{}} }}
-  else {{ await navigator.clipboard.writeText(data.url); document.getElementById('share').lastChild.textContent = 'Link copied'; }}
-}});
-</script>
 </body>
 </html>
 """
