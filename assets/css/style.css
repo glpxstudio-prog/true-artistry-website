@@ -337,7 +337,7 @@ em, i { font-style: italic; }
 .band.dark + .closing, .band.ink + .closing, .photo-band + .closing { margin-top: calc(-1 * var(--radius)); position: relative; z-index: 3; }
 .cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 700px) { .cards.two { grid-template-columns: 1fr; } }
-.town-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); border-top: 1px solid var(--line); }
+.town-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); column-gap: 28px; border-top: 1px solid var(--line); }
 .town-list li { font: 400 clamp(30px, 3.4vw, 46px)/1.1 var(--serif); padding: 22px 0; border-bottom: 1px solid var(--line); }
 .h-xl { font-size: clamp(44px, 7vw, 110px); }
 .h-lg { font-size: clamp(40px, 5vw, 72px); }

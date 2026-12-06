@@ -502,12 +502,11 @@ def inquire(pic, img, ARROW, TEXT):
 def areas(pic, img, ARROW, TEXT):
     from src.local import CITIES, hub_file
     HUBS = {c['name']: hub_file(c) for c in CITIES}
-    towns = ["Orlando", "Winter Park", "Lake Nona", "Dr. Phillips", "Windermere", "Kissimmee", "Celebration",
-             "Winter Garden", "Lake Mary", "Sanford", "Clermont", "Lake Buena Vista"]
+    towns = [c["name"] for c in CITIES]
     return f"""
 <section class="page-hero">
   {pic(6, "Bride and groom outdoors among tropical greenery in Central Florida", w=2000, eager=True)}
-  <div class="inner wrap"><span class="label">Areas &amp; venues</span><h1>Central<br>Florida</h1><p>Our studio is in Orlando, and our artists travel to you across Central Florida.</p></div>
+  <div class="inner wrap"><span class="label">Areas &amp; venues</span><h1>Central<br>Florida</h1><p>Our studio is in Orlando, and our artists travel to you across Central Florida. Pick your town to see services there.</p></div>
 </section>
 <section class="sheet" aria-labelledby="ar-title">
   <div class="wrap">

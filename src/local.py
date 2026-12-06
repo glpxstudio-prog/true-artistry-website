@@ -291,6 +291,9 @@ CITIES = [
     },
 ]
 
+from src.local_more import MORE_CITIES  # noqa: E402
+CITIES += MORE_CITIES
+
 SVC = {s["key"]: s for s in SERVICES}
 CITY = {c["key"]: c for c in CITIES}
 
@@ -330,8 +333,9 @@ def service_city_body(svc, city):
         others = "".join(
             f'<a class="link-row" href="{file_for(s, city)}"><div><h3>{s["short"]}</h3><span class="sub">{s["name"]} {here}</span></div>{ARROW}</a>'
             for s in SERVICES if s["key"] != svc["key"])
-        near = [c for c in CITIES if c["key"] != city["key"]]
-        near_links = "".join(f'<li><a href="{file_for(svc, c)}">{svc["short"]} in {c["name"]}</a></li>' for c in near)
+        byname = {c["name"]: c for c in CITIES}
+        near = [byname[n] for n in city["near"] if n in byname]
+        near_links = "".join(f'<li><a href="{file_for(svc, c)}">{svc["short"]} in {c["name"]}</a></li>' for c in near) + '<li><a href="areas-we-serve.html">All areas</a></li>'
         faqs = [
             (f"Do you travel to {name}?", f"Yes. We come to you {here} and nearby, including {', '.join(city['near'][:-1])} and {city['near'][-1]}. You can also book an appointment at our Orlando studio."),
             (f"Is there a travel fee for {name}?", "Any travel fee depends on your exact location and headcount, and it's always listed in your quote. No hidden fees."),
