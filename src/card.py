@@ -15,24 +15,26 @@ MAPS = "https://maps.google.com/?cid=6950850715816606555"
 SMS = "sms:+14077381155?&body=Hi%20True%20Artistry!%20"
 
 # (label, sub-label, href, icon key). Handles copied from Iliana's Popl card and Linktree (linktr.ee/true_art), 2026-12-06.
-LINKS = [
-    ("Bridal hair & makeup", "Packages, trials and the wedding day", "bridal-hair-makeup-orlando.html", "heart"),
-    ("Events & editorial", "Quinceañeras, sweet sixteens, corporate, shoots", "special-events-makeup-orlando.html", "star"),
-    ("Private makeup classes", "Learn the pro techniques", "makeup-classes-orlando.html", "brush"),
-    ("Portfolio", "See recent work", "portfolio.html", "image"),
-    ("Google reviews", "5.0 stars from 37 clients", GOOGLE_URL, "google"),
-    ("Leave us a review", "Tell others about your experience", "https://tinyurl.com/4m4t6wkm", "star"),
-    ("Media kit", "For brands, press and collaborations", "https://www.canva.com/design/DAGNNsyvPAI/w_22oXaMgIOX8kQpsadFSQ/view", "image"),
-    ("Instagram @trueartistryteam", "Daily looks and behind the scenes", "https://www.instagram.com/trueartistryteam/", "ig"),
-    ("Facebook", "True Artistry Team", "https://www.facebook.com/trueartistryteam", "fb"),
-    ("WhatsApp", "Message 407-738-1155", "https://wa.me/14077381155", "sms"),
-    ("The Pretty Parlor on WeddingWire", "5.0 stars from 36 couples", WW_URL, "ww"),
-    ("The Pretty Parlor on Instagram", "@yourprettyparlor", "https://www.instagram.com/yourprettyparlor/", "ig"),
-    ("Book salon services", "The Pretty Parlor", "https://theprettyparlor.glossgenius.com/about", "brush"),
-    ("Join our team", "Freelance artist application", "https://docs.google.com/forms/d/e/1FAIpQLScO1sPAwRC1tJ_zk8r0sSVV8SbskvlzhquYDFmuGDCuFMhlDg/viewform", "heart"),
-    ("Shop my Amazon favorites", "Products we use and love", "https://www.amazon.com/shop/trueartistryteam", "bag"),
-    ("Must-haves on ShopMy", "shopmy.us/trueartistry", "https://shopmy.us/trueartistry", "bag"),
-    ("Website", "true-artistry.com", "./", "globe"),
+KEY_LINKS = [  # (label, href): the main buttons
+    ("Bridal hair & makeup", "bridal-hair-makeup-orlando.html"),
+    ("Events & editorial", "special-events-makeup-orlando.html"),
+    ("Portfolio", "portfolio.html"),
+    ("Google reviews", GOOGLE_URL),
+    ("Instagram", "https://www.instagram.com/trueartistryteam/"),
+]
+MORE_LINKS = [  # behind the "More links" toggle
+    ("Private makeup classes", "makeup-classes-orlando.html"),
+    ("Leave us a review", "https://tinyurl.com/4m4t6wkm"),
+    ("Media kit", "https://www.canva.com/design/DAGNNsyvPAI/w_22oXaMgIOX8kQpsadFSQ/view"),
+    ("Book salon services · The Pretty Parlor", "https://theprettyparlor.glossgenius.com/about"),
+    ("The Pretty Parlor on WeddingWire", WW_URL),
+    ("The Pretty Parlor on Instagram", "https://www.instagram.com/yourprettyparlor/"),
+    ("Facebook", "https://www.facebook.com/trueartistryteam"),
+    ("WhatsApp", "https://wa.me/14077381155"),
+    ("Shop my Amazon favorites", "https://www.amazon.com/shop/trueartistryteam"),
+    ("Must-haves on ShopMy", "https://shopmy.us/trueartistry"),
+    ("Join our team", "https://docs.google.com/forms/d/e/1FAIpQLScO1sPAwRC1tJ_zk8r0sSVV8SbskvlzhquYDFmuGDCuFMhlDg/viewform"),
+    ("Website", "./"),
 ]
 
 # Payments: (name, handle shown, href). Copied exactly from the Popl card.
@@ -80,15 +82,18 @@ def vcard():
         "END:VCARD", ""])
 
 
+def _rel(h):
+    return ' rel="noopener"' if h.startswith("http") else ""
+
+
 def card_page(file, cover_src, cover_srcset):
-    links = "".join(
-        f'<a class="lk" href="{h}"{" rel=\"noopener\"" if h.startswith("http") else ""}>'
-        f'<span class="lk-ic">{icon(i)}</span><span class="lk-tx"><b>{t}</b><small>{s}</small></span>'
-        f'<span class="lk-go" aria-hidden="true">›</span></a>'
-        for t, s, h, i in LINKS)
-    quick = "".join(
-        f'<a class="qk" href="{h}"{" rel=\"noopener\"" if h.startswith("http") else ""}><span>{icon(i)}</span>{t}</a>'
-        for t, h, i in [("Call", f"tel:{PHONE}", "phone"), ("Text", SMS, "sms"), ("Email", f"mailto:{EMAIL}", "mail"), ("Directions", MAPS, "pin")])
+    key = "".join(f'<a class="lk" href="{h}"{_rel(h)}>{t}</a>' for t, h in KEY_LINKS)
+    more = "".join(f'<a class="mk" href="{h}"{_rel(h)}>{t}</a>' for t, h in MORE_LINKS)
+    icons = "".join(
+        f'<a class="ic" href="{h}"{_rel(h)} aria-label="{t}" title="{t}"{d}>{icon(i)}</a>'
+        for t, h, i, d in [("Call", f"tel:{PHONE}", "phone", ""), ("Text", SMS, "sms", ""), ("Email", f"mailto:{EMAIL}", "mail", ""),
+                           ("Directions", MAPS, "pin", ""), ("Save contact", "assets/true-artistry.vcf", "save", ' download="Iliana-Rivera-True-Artistry.vcf"')])
+    pay = "".join(f'<a class="pm" href="{h}" rel="noopener" style="--c:{c}"><span class="pm-b">{m}</span><b>{n}</b><small>{t}</small></a>' for n, t, h, c, m in PAYMENTS)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -107,70 +112,62 @@ def card_page(file, cover_src, cover_srcset):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
-:root{{--red:#dd1d13;--ox:#5a0d09;--blush:#f3ebe6;--paper:#faf7f4;--ink:#1b1b1b;--soft:#5e5e5e}}
+:root{{--red:#dd1d13;--ox:#5a0d09;--blush:#f3ebe6;--paper:#faf7f4;--ink:#1b1b1b;--soft:#6b6b6b}}
 *{{box-sizing:border-box}} body{{margin:0;background:var(--ox);font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}}
 a{{color:inherit;text-decoration:none}}
-.card{{max-width:480px;margin:0 auto;background:var(--paper);min-height:100vh;padding-bottom:40px;box-shadow:0 0 80px rgba(0,0,0,.35)}}
-.cover{{position:relative;height:230px;overflow:hidden}} .cover img{{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}}
-.cover::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(90,13,9,0) 40%,rgba(90,13,9,.55))}}
-.mark{{width:150px;height:150px;border-radius:50%;background:#fff;margin:-78px auto 0;position:relative;z-index:2;display:grid;place-items:center;box-shadow:0 10px 30px -10px rgba(90,13,9,.5);border:4px solid var(--paper)}}
-.mark img{{width:80%;height:auto}}
-.who{{text-align:center;padding:16px 24px 0}} .who h1{{font:400 34px/1.1 "Playfair Display",serif;margin:0}} .who h1 em{{color:var(--red)}}
-.who p{{margin:6px 0 0;color:var(--soft);font-size:14.5px}} .who .role{{color:var(--ox);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:11.5px;margin-top:10px}}
-.stars{{display:inline-flex;gap:6px;align-items:center;margin-top:12px;font-size:13px;color:var(--ink);background:#fff;border-radius:99px;padding:6px 14px}} .stars b{{color:var(--red);letter-spacing:2px}}
-.actions{{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:22px 20px 0}}
-.btn{{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:99px;font-weight:600;font-size:15px;border:1.5px solid var(--ink)}}
-.btn svg{{width:18px;height:18px}} .btn.primary{{background:var(--red);border-color:var(--red);color:#fff}} .btn.full{{grid-column:1/-1}}
-.quick{{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:18px 20px 0}}
-.qk{{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:500}}
-.qk span{{width:56px;height:56px;border-radius:18px;background:#fff;display:grid;place-items:center;color:var(--ox);box-shadow:0 6px 18px -12px rgba(90,13,9,.6)}} .qk svg{{width:24px;height:24px}}
-h2{{font:600 11.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:30px 24px 12px}}
-.links{{display:grid;gap:10px;padding:0 20px}}
-.lk{{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 6px 18px -14px rgba(90,13,9,.6);transition:transform .15s}} .lk:active{{transform:scale(.98)}}
-.lk-ic{{width:42px;height:42px;flex:none;border-radius:12px;background:var(--blush);color:var(--ox);display:grid;place-items:center}} .lk-ic svg{{width:21px;height:21px}}
-.lk-tx{{flex:1;min-width:0}} .lk-tx b{{display:block;font-weight:600;font-size:15px}} .lk-tx small{{display:block;color:var(--soft);font-size:13px}}
-.lk-go{{font-size:24px;color:var(--red);line-height:1}}
-.pay{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px}} .py{{background:#fff;border-radius:16px;padding:14px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 6px 18px -14px rgba(90,13,9,.6)}} .py b{{font-size:14px}} .py small{{font-size:11px;color:var(--soft);word-break:break-all}}
-.paybox{{margin:22px 20px 0;background:var(--ox);border-radius:20px;padding:6px 14px 14px;color:#fff}} .paybox h2{{color:#f3c9c3;margin:16px 6px 12px}}
-.payrow{{display:grid;gap:8px}} .pm{{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px}}
-.pm-b{{width:40px;height:40px;flex:none;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 19px/1 Inter,sans-serif}} .pm .lk-go{{color:var(--c)}}
-.addr{{margin:26px 20px 0;padding:18px;background:var(--blush);border-radius:16px;font-size:14px;text-align:center}} .addr a{{text-decoration:underline;text-underline-offset:3px}}
-.qr{{text-align:center;margin:26px 20px 0}} .qr img{{width:168px;height:168px;background:#fff;padding:10px;border-radius:16px}} .qr p{{font-size:13px;color:var(--soft);margin:8px 0 0}}
-footer{{text-align:center;font-size:12px;color:var(--soft);margin-top:26px}}
-@media (min-width:520px){{body{{padding:24px 0}} .card{{border-radius:28px;overflow:hidden;min-height:0}}}}
+.card{{max-width:460px;margin:0 auto;background:var(--paper);min-height:100vh;padding-bottom:36px}}
+.cover{{height:170px;overflow:hidden}} .cover img{{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}}
+.mark{{width:132px;height:132px;border-radius:50%;background:#fff;margin:-66px auto 0;position:relative;display:grid;place-items:center;border:4px solid var(--paper);box-shadow:0 10px 30px -14px rgba(90,13,9,.5)}} .mark img{{width:80%;height:auto}}
+.who{{text-align:center;padding:12px 24px 0}} .who h1{{font:400 30px/1.1 "Playfair Display",serif;margin:0}} .who h1 em{{color:var(--red)}}
+.who p{{margin:6px 0 0;color:var(--ox);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:11px}}
+.who .stars{{display:inline-block;margin-top:8px;font-size:13px;color:var(--soft)}} .who .stars b{{color:var(--red);letter-spacing:1px}}
+.icons{{display:flex;justify-content:center;gap:12px;margin:18px 0 0}}
+.ic{{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center}} .ic svg{{width:20px;height:20px}}
+.wrap{{padding:0 22px}}
+.book{{display:flex;align-items:center;justify-content:center;height:54px;border-radius:99px;background:var(--red);color:#fff;font-weight:600;margin-top:20px}}
+h2{{font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-align:center;margin:26px 0 10px}}
+.pay{{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}}
+.pm{{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border-radius:14px;padding:12px 2px 10px;border:1px solid #ece4df;min-width:0}}
+.pm-b{{width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 16px/1 Inter,sans-serif}}
+.pm b{{font-size:13.5px}} .pm small{{font-size:10px;letter-spacing:-.01em;color:var(--soft);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}}
+.links{{display:grid;gap:10px}}
+.lk{{display:block;text-align:center;padding:15px;border-radius:99px;border:1.5px solid var(--ink);font-weight:500;font-size:15px;background:#fff}}
+details{{margin-top:12px}} summary{{list-style:none;cursor:pointer;text-align:center;font-size:14px;font-weight:600;color:var(--ox);padding:10px}} summary::-webkit-details-marker{{display:none}}
+summary::after{{content:" +"}} details[open] summary::after{{content:" –"}}
+.more{{display:grid;gap:2px;background:#fff;border-radius:16px;padding:6px 16px;border:1px solid #ece4df}}
+.mk{{display:block;padding:12px 0;font-size:14.5px;border-bottom:1px solid #f0e9e5}} .mk:last-child{{border-bottom:0}}
+.qr{{text-align:center;margin-top:14px}} .qr img{{width:132px;height:132px}} .qr p{{font-size:12px;color:var(--soft);margin:2px 0 0}}
+footer{{text-align:center;font-size:12px;color:var(--soft);margin-top:24px;line-height:1.6}} footer a{{text-decoration:underline;text-underline-offset:2px}}
+@media (min-width:500px){{body{{padding:24px 0}} .card{{border-radius:28px;overflow:hidden;min-height:0}}}}
 </style>
 </head>
 <body>
 <main class="card">
-  <div class="cover"><img src="{cover_src}" srcset="{cover_srcset}" sizes="480px" alt="Bride and bridesmaids styled by True Artistry"></div>
+  <div class="cover"><img src="{cover_src}" srcset="{cover_srcset}" sizes="460px" alt="Bride and bridesmaids styled by True Artistry"></div>
   <div class="mark"><img src="assets/img/logo-wordmark-dark.svg" alt="True Artistry" width="3532" height="1384"></div>
   <div class="who">
     <h1>Iliana <em>Rivera</em></h1>
-    <p class="role">Owner &amp; lead artist · True Artistry</p>
-    <p>Luxury bridal &amp; event hair and makeup in Orlando and across Central Florida</p>
-    <a class="stars" href="{GOOGLE_URL}" rel="noopener"><b>★★★★★</b> 5.0 on Google · 37 reviews</a>
+    <p>Owner &amp; lead artist · Orlando</p>
+    <a class="stars" href="{GOOGLE_URL}" rel="noopener"><b>★★★★★</b> 5.0 · 37 Google reviews</a>
   </div>
-  <div class="actions">
-    <a class="btn primary full" href="inquire.html">{icon("cal")}Book your consultation</a>
-    <a class="btn" href="assets/true-artistry.vcf" download="Iliana-Rivera-True-Artistry.vcf">{icon("save")}Save contact</a>
-    <button class="btn" type="button" id="share" style="background:none;font:inherit;font-weight:600;cursor:pointer">{icon("share")}Share</button>
+  <div class="icons">{icons}</div>
+  <div class="wrap">
+    <a class="book" href="inquire.html">Book your consultation</a>
+    <h2>Pay deposit or balance</h2>
+    <div class="pay">{pay}</div>
+    <h2>Links</h2>
+    <nav class="links" aria-label="Links">{key}</nav>
+    <details><summary>More links</summary><nav class="more" aria-label="More links">{more}</nav>
+      <div class="qr"><img src="assets/img/qr-links.svg" alt="QR code for true-artistry.com/links" width="132" height="132"><p>Scan to open this page</p></div>
+    </details>
   </div>
-  <section class="paybox" aria-labelledby="pay-title">
-    <h2 id="pay-title">Pay your deposit or balance</h2>
-    <div class="payrow">{"".join(f'<a class="pm" href="{h}" rel="noopener" style="--c:{c}"><span class="pm-b">{m}</span><span class="lk-tx"><b>Pay with {n}</b><small>{t}</small></span><span class="lk-go" aria-hidden="true">›</span></a>' for n, t, h, c, m in PAYMENTS)}</div>
-  </section>
-  <div class="quick">{quick}</div>
-  <h2>Links</h2>
-  <nav class="links" aria-label="Links">{links}</nav>
-  <div class="addr"><b>Studio (by appointment)</b><br><a href="{MAPS}" rel="noopener">{ADDRESS}</a><br><a href="tel:{PHONE}">{PHONE_TXT}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></div>
-  <div class="qr"><img src="assets/img/qr-links.svg" alt="QR code for true-artistry.com/links" width="168" height="168"><p>Scan to open this card</p></div>
-  <footer>© True-Artistry LLC</footer>
+  <footer>{ADDRESS}<br><a href="tel:{PHONE}">{PHONE_TXT}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="#" id="share">Share</a></footer>
 </main>
 <script>
-document.getElementById('share').addEventListener('click', async () => {{
+document.getElementById('share').addEventListener('click', async (e) => {{ e.preventDefault();
   const data = {{title: 'Iliana Rivera · True Artistry', text: 'Luxury bridal & event hair and makeup in Orlando', url: '{SITE}/links'}};
   if (navigator.share) {{ try {{ await navigator.share(data); }} catch (e) {{}} }}
-  else {{ await navigator.clipboard.writeText(data.url); document.getElementById('share').lastChild.textContent = 'Link copied'; }}
+  else {{ await navigator.clipboard.writeText(data.url); document.getElementById('share').textContent = 'Link copied'; }}
 }});
 </script>
 </body>
