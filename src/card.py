@@ -16,8 +16,8 @@ SMS = "sms:+14077381155?&body=Hi%20True%20Artistry!%20"
 
 # (label, sub-label, href, icon key). Handles copied from Iliana's Popl card and Linktree (linktr.ee/true_art), 2026-12-06.
 LINKS = [  # Gerson's list, 2026-12-06
-    ("Instagram @trueartistryteam", "Daily looks and behind the scenes", "https://www.instagram.com/trueartistryteam/", "ig"),
-    ("Instagram @yourprettyparlor", "The Pretty Parlor", "https://www.instagram.com/yourprettyparlor/", "ig"),
+    ("@trueartistryteam", "", "https://www.instagram.com/trueartistryteam/", "ig"),
+    ("@yourprettyparlor", "", "https://www.instagram.com/yourprettyparlor/", "ig"),
     ("Leave us a review", "Tell others about your experience", "https://tinyurl.com/4m4t6wkm", "star"),
     ("Book salon services", "The Pretty Parlor", "https://theprettyparlor.glossgenius.com/about", "brush"),
     ("Join our team", "Freelance artist application", "https://docs.google.com/forms/d/e/1FAIpQLScO1sPAwRC1tJ_zk8r0sSVV8SbskvlzhquYDFmuGDCuFMhlDg/viewform", "heart"),
@@ -74,7 +74,7 @@ def vcard():
 def card_page(file, cover_src, cover_srcset):
     links = "".join(
         f'<a class="lk" href="{h}"{" rel=\"noopener\"" if h.startswith("http") else ""}>'
-        f'<span class="lk-ic">{icon(i)}</span><span class="lk-tx"><b>{t}</b><small>{s}</small></span>'
+        f'<span class="lk-ic">{icon(i)}</span><span class="lk-tx"><b>{t}</b>{f"<small>{s}</small>" if s else ""}</span>'
         f'<span class="lk-go" aria-hidden="true">›</span></a>'
         for t, s, h, i in LINKS)
     quick = "".join(
