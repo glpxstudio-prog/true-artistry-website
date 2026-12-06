@@ -105,7 +105,7 @@ a{{color:inherit;text-decoration:none}}
 .cover{{position:relative;height:230px;overflow:hidden}} .cover img{{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}}
 .cover::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(90,13,9,0) 40%,rgba(90,13,9,.55))}}
 .mark{{width:150px;height:150px;border-radius:50%;background:#fff;margin:-78px auto 0;position:relative;z-index:2;display:grid;place-items:center;box-shadow:0 10px 30px -10px rgba(90,13,9,.5);border:4px solid var(--paper)}}
-.mark img{{width:80%;height:auto}}
+.mark img{{width:80%;height:auto}} .mark .avatar{{position:absolute;right:-14px;bottom:-4px;width:64px;height:64px;border-radius:50%;border:3px solid var(--paper);object-fit:cover;box-shadow:0 6px 16px -8px rgba(90,13,9,.6)}}
 .who{{text-align:center;padding:16px 24px 0}} .who h1{{font:400 34px/1.1 "Playfair Display",serif;margin:0}} .who h1 em{{color:var(--red)}}
 .who p{{margin:6px 0 0;color:var(--soft);font-size:14.5px}} .who .role{{color:var(--ox);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:11.5px;margin-top:10px}}
 .stars{{display:inline-flex;gap:6px;align-items:center;margin-top:12px;font-size:13px;color:var(--ink);background:#fff;border-radius:99px;padding:6px 14px}} .stars b{{color:var(--red);letter-spacing:2px}}
@@ -134,7 +134,7 @@ footer{{text-align:center;font-size:12px;color:var(--soft);margin-top:26px}}
 <body>
 <main class="card">
   <div class="cover"><img src="{cover_src}" srcset="{cover_srcset}" sizes="480px" alt="Bride and bridesmaids styled by True Artistry"></div>
-  <div class="mark"><img src="assets/img/logo-wordmark-dark.svg" alt="True Artistry" width="3532" height="1384"></div>
+  <div class="mark"><img src="assets/img/logo-wordmark-dark.svg" alt="True Artistry" width="3532" height="1384"><img class="avatar" src="assets/img/iliana-avatar.webp" alt="Iliana Rivera" width="360" height="360"></div>
   <div class="who">
     <h1>Iliana <em>Rivera</em></h1>
     <p class="role">Owner &amp; lead artist · True Artistry</p>
