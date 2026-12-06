@@ -16,6 +16,7 @@ SMS = "sms:+14077381155?&body=Hi%20True%20Artistry!%20"
 
 # (label, sub-label, href, icon key). Handles copied from Iliana's Popl card and Linktree (linktr.ee/true_art), 2026-12-06.
 LINKS = [  # Gerson's list, 2026-12-06
+    ("Website", "true-artistry.com", "./", "globe"),
     ("@trueartistryteam", "", "https://www.instagram.com/trueartistryteam/", "ig"),
     ("@yourprettyparlor", "", "https://www.instagram.com/yourprettyparlor/", "ig"),
     ("Leave us a review", "Tell others about your experience", "https://tinyurl.com/4m4t6wkm", "star"),
@@ -23,7 +24,6 @@ LINKS = [  # Gerson's list, 2026-12-06
     ("Join our team", "Freelance artist application", "https://docs.google.com/forms/d/e/1FAIpQLScO1sPAwRC1tJ_zk8r0sSVV8SbskvlzhquYDFmuGDCuFMhlDg/viewform", "heart"),
     ("Shop my Amazon favorites", "Products we use and love", "https://www.amazon.com/shop/trueartistryteam", "bag"),
     ("Must-haves on ShopMy", "shopmy.us/trueartistry", "https://shopmy.us/trueartistry", "bag"),
-    ("Website", "true-artistry.com", "./", "globe"),
 ]
 
 # Payments: (name, handle shown, href). Copied exactly from the Popl card.
