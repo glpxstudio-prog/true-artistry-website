@@ -88,7 +88,7 @@ em, i { font-style: italic; }
 @media (min-width: 701px) {
   .hero-stage img { object-position: center top; }
   .hero-stage figure:nth-child(1) img { transform: scale(1.22); transform-origin: 40% 100%; }
-  .hero-stage figure:nth-child(2) img { transform: scale(1.145); transform-origin: 50% 100%; }
+  .hero-stage figure:nth-child(2) img { transform: scale(1.66); transform-origin: 40% 51%; }
   .hero-stage figure:nth-child(3) img { transform: scale(1.66); transform-origin: 55% 0%; }
   .hero-stage figure figcaption { top: clamp(78px, 9.5vh, 96px); }
   /* Soft blend where the photos meet: each later photo overlaps the one before and fades in. */
