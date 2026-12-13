@@ -11,6 +11,7 @@ import pathlib
 
 from src.pages import PAGES
 from src.local import local_pages, CITIES, SERVICES, file_for, hub_file
+from src.client import CLIENT_PAGES  # private guides for booked brides (noindex, not in sitemap)
 
 ROOT = pathlib.Path(__file__).parent
 IMAGES = json.loads((ROOT / "src" / "images.json").read_text())
@@ -266,9 +267,11 @@ if __name__ == "__main__":
     all_pages = PAGES + local_pages()
     for p in all_pages:
         (ROOT / p["file"]).write_text(clean_urls(page(p)))
-    print("built", len(all_pages), "pages")
+    for p in CLIENT_PAGES:
+        (ROOT / p["file"]).write_text(clean_urls(page(p)))
+    print("built", len(all_pages), "pages +", len(CLIENT_PAGES), "client guides")
     from src.card import card_page, vcard
-    cover = card_page("links.html", img(17, 1000), f"{img(17, 600)} 600w, {img(17, 1000)} 1000w")
+    cover = card_page("links.html", img(1, 1000), f"{img(1, 600)} 600w, {img(1, 1000)} 1000w")
     for f in ("links.html", "card.html"):
         (ROOT / f).write_text(clean_urls(cover))
     (ROOT / "assets" / "true-artistry.vcf").write_text(vcard(), newline="")

@@ -10,13 +10,25 @@ A static website for True Artistry, luxury bridal hair and makeup in Orlando and
 | `bridal-hair-makeup-orlando.html` | Bridal |
 | `special-events-makeup-orlando.html` | Events & Production |
 | `makeup-classes-orlando.html` | Private classes |
-| `portfolio.html` | Portfolio (69 images in 6 sections) |
+| `portfolio.html` | Portfolio (106 images in 7 sections) |
 | `about.html` | About Iliana and the studio |
 | `faq.html` | FAQ and policies |
 | `inquire.html` | Check your date (inquiry form) |
 | `areas-we-serve.html` | Areas and venues |
 | `join-the-team.html` | Join the team |
 | `privacy.html` | Privacy (placeholder) |
+
+**Client guides** (private, noindex, not in the menu or sitemap; send the link after booking). Content in `src/client.py`:
+
+| File | Guide |
+| --- | --- |
+| `bride.html` | Hub: your bridal experience |
+| `bride-preview.html` | /01 Preview preparation + questionnaire form |
+| `bride-final-details.html` | /02 Final details form |
+| `bride-party.html` | /03 Bridal party guide |
+| `bride-morning.html` | /04 Wedding morning prep & schedule |
+
+The two forms open an email to the studio until `data-endpoint` is set on the `<form>` (for example a GoHighLevel webhook).
 
 ## Editing
 
@@ -26,7 +38,7 @@ The HTML pages are generated. Change content in `src/pages.py`, and change the s
 python3 build.py
 ```
 
-Styles live in `assets/css/style.css`, and behavior (header, hero photo stack, menu, form) lives in `assets/js/main.js`.
+Styles live in `assets/css/style.css`, and behavior (header, menu, form) lives in `assets/js/main.js`.
 
 ## Brand
 
@@ -44,7 +56,7 @@ No Martini template code, fonts or stock images are used. Tonic's license limits
 
 ## Before launch
 
-1. **Images:** done. Photos are stored in `assets/img/photos` as WebP.
+1. **Images:** done. Photos come from the "True Artistry Wedding Pictures Website" Dropbox folder. `src/images.json` lists each one (id, Dropbox file, category, alt text); `python3 scripts/import_photos.py` rebuilds the WebP files in `assets/img/photos`.
 2. **Inquiry form:** set `data-endpoint` on `#inquiry-form` in `src/pages.py` to a form service (e.g. Formspree). Until then, the form opens the visitor's email app.
 3. **Reviews:** add 4 to 6 real reviews (TODO in `home()`), with permission.
 4. **Facts to confirm:**

@@ -4,6 +4,9 @@ body(pic, img, ARROW, TEXT) returns the page's HTML between header and closing b
 Facts here come from the current true-artistry.com. Items marked TODO need Iliana's
 confirmation before launch (see README).
 """
+import json, pathlib
+
+IMAGES = json.loads((pathlib.Path(__file__).parent / "images.json").read_text())
 
 
 PACKAGES = """    <div class="packages">
@@ -28,9 +31,9 @@ def home(pic, img, ARROW, TEXT):
     return f"""
 <section class="hero" aria-label="True Artistry">
   <div class="hero-stage">
-    <figure class="on">{pic(1, "Bride with a sleek updo and lace-back gown, soft bronze makeup", w=2000, eager=True)}</figure>
-    <figure>{pic(18, "Bride in a satin robe with glossy waves and full-glam makeup", w=2000)}</figure>
-    <figure>{pic(9, "Bride with long dark waves, radiant skin and a lace gown", w=2000)}</figure>
+    <figure>{pic(1, "Bride in a pearl-edged veil with radiant soft glam and a blush rose bouquet", w=1000, eager=True, sizes="(max-width: 700px) 100vw, 34vw")}<figcaption class="label">Bridal</figcaption></figure>
+    <figure>{pic(53, "Quinceañera in a teal and gold gown with a tiara and soft glam", w=1000, eager=True, sizes="(max-width: 700px) 100vw, 34vw")}<figcaption class="label">Quinceañeras</figcaption></figure>
+    <figure>{pic(89, "Editorial portrait with a classic red lip and long waves in dramatic light", w=1000, eager=True, sizes="(max-width: 700px) 100vw, 34vw")}<figcaption class="label">Editorial</figcaption></figure>
     <div class="hero-copy">
       <h1 class="hero-mark"><img src="assets/img/logo-wordmark-light.svg" alt="True Artistry" width="1100" height="430"><span class="visually-hidden"> Luxury Bridal Hair &amp; Makeup in Orlando</span></h1>
       <p class="hero-tag label">Bridal hair &amp; makeup · Orlando &amp; Central Florida</p>
@@ -46,8 +49,8 @@ def home(pic, img, ARROW, TEXT):
     <p class="intro reveal">Getting ready for a wedding can be stressful. We make it calm. Our artists design hair and makeup around <strong>your</strong> features, then make it last from the first look to the last dance, in studio or wherever you are getting ready.</p>
     <div class="values" aria-label="Our values"><span>TRUE</span><span>AUTHENTIC</span><span>ARTISTRY</span></div>
     <div class="float-pair">
-      <figure>{pic(12, "Bride with a half-up style and bouquet of red and blush flowers")}</figure>
-      <figure>{pic(13, "Artist finishing a bride's low chignon before the ceremony")}</figure>
+      <figure>{pic(2, "Bride with a sleek updo, glowing skin and a calla lily bouquet")}</figure>
+      <figure>{pic(10, "Artist applying lip color to a bride in her robe")}</figure>
     </div>
   </div>
 </section>
@@ -65,7 +68,7 @@ def home(pic, img, ARROW, TEXT):
 </section>
 
 <section class="photo-band" aria-labelledby="band-title">
-  {pic(19, "Bridesmaids in sage dresses with soft, matching glam", w=2000)}
+  {pic(41, "Bride with her bridesmaids in emerald gowns", w=2000)}
   <div class="inner wrap">
     <h2 id="band-title" class="stagger"><span>Flawless</span><span>from vows</span><span>to last dance</span></h2>
     <p>Long-wear, HD-ready makeup and hair that holds through Florida heat. Airbrush or traditional, with lashes included on every adult makeup application.</p>
@@ -74,9 +77,9 @@ def home(pic, img, ARROW, TEXT):
 
 <section class="band" aria-label="Recent brides">
   <div class="wrap strip">
-    <figure>{pic(8, "Blonde bride with soft curls, veil and natural glam")}<figcaption>Natural glam</figcaption></figure>
-    <figure>{pic(2, "Bride with a sculpted updo and soft smoky eye")}<figcaption>Soft glam</figcaption></figure>
-    <figure>{pic(10, "Beach bride with tousled waves and a pastel bouquet")}<figcaption>Beach wedding</figcaption></figure>
+    <figure>{pic(33, "Bride with natural curls and a lace veil beside her groom")}<figcaption>Natural glam</figcaption></figure>
+    <figure>{pic(6, "Bride with crystal hair pins, a shimmering lid and a red lip")}<figcaption>Classic red lip</figcaption></figure>
+    <figure>{pic(17, "Bride with a lace train and veil, soft updo and bouquet")}<figcaption>Soft glam</figcaption></figure>
   </div>
 </section>
 
@@ -90,7 +93,7 @@ def home(pic, img, ARROW, TEXT):
 
 <section class="work-band" aria-labelledby="work-title">
   <h2 id="work-title" class="giant">Our<br>work</h2>
-  <figure>{pic(16, "Bride in a pink lehenga with jewel-toned glam beside her partner")}</figure>
+  <figure>{pic(28, "Bride in a red and pink lehenga surrounded by her bridal party")}</figure>
   <div class="after"><p class="narrow" style="margin-bottom:26px">Every skin tone, every hair texture, every age. Our portfolio is real clients, styled by our team.</p><a class="btn light" href="portfolio.html">View the portfolio</a></div>
 </section>
 
@@ -104,7 +107,7 @@ def home(pic, img, ARROW, TEXT):
         <p>I approach hair and makeup as an art form, and I built a team of artists whose skill and care match my own. Soft natural glam or full glam, our goal is the same: you, feeling beautiful and empowered.</p>
         <a class="text-link" href="about.html">Meet the team</a>
       </div>
-      <figure>{pic(14, "Bride and her mother, both styled by True Artistry")}</figure>
+      <figure>{pic(109, "Iliana Rivera in a pink blazer, holding a makeup brush")}</figure>
     </div>
   </div>
 </section>
@@ -148,7 +151,7 @@ def bridal(pic, img, ARROW, TEXT):
     SVC_B = SVC['bridal']
     return f"""
 <section class="page-hero">
-  {pic(11, "Bride with glowing skin and soft waves beside her groom", w=2000, eager=True)}
+  {pic(5, "Bride and groom kissing under her veil at golden hour", w=2000, eager=True)}
   <div class="inner wrap"><span class="label">Bridal hair &amp; makeup · Orlando, FL</span><h1>Bridal hair<br>&amp; makeup</h1><p>Long-wear, photo-ready beauty for you and your bridal party, in our Orlando studio or wherever you are getting ready.</p><div class="actions mt-m"><a class="btn light" href="inquire.html">Check your date</a><a class="btn ghost" href="portfolio.html#bridal">See bridal work</a></div></div>
 </section>
 
@@ -156,12 +159,12 @@ def bridal(pic, img, ARROW, TEXT):
   <div class="wrap">
     <h2 id="g-title" class="label">Recent brides</h2>
     <div class="masonry">
-      <figure>{pic(5, "Bride in a lace gown with a soft updo and a deep red bouquet")}</figure>
-      <figure>{pic(7, "Bride in a veil with luminous skin, kissed by her groom")}</figure>
-      <figure>{pic(12, "Bride with a half-up style and bridal bouquet")}</figure>
-      <figure>{pic(20, "Bride with romantic waves and a crystal hairpiece")}</figure>
-      <figure>{pic(15, "Bride with soft curls and natural glam beside her groom")}</figure>
-      <figure>{pic(3, "Bride with an illuminated gown, glowing makeup and a floral crown")}</figure>
+      <figure>{pic(20, "Bride with a deep red and white bouquet and soft glam")}</figure>
+      <figure>{pic(4, "Bride with long soft waves and natural glam, kissed by her groom")}</figure>
+      <figure>{pic(27, "Bride with a pearl-trimmed veil and soft, glowing makeup")}</figure>
+      <figure>{pic(35, "Bride with long blonde waves nose to nose with her groom")}</figure>
+      <figure>{pic(15, "Bride on a garden swing with a soft updo and blush bouquet")}</figure>
+      <figure>{pic(37, "Bride with a curly updo and glowing skin beside her groom")}</figure>
     </div>
   </div>
 </section>
@@ -175,7 +178,7 @@ def bridal(pic, img, ARROW, TEXT):
 </section>
 
 <section class="photo-band" aria-labelledby="bb-title">
-  {pic(20, "Bride with romantic waves and a crystal hairpiece beside her groom", w=2000)}
+  {pic(9, "Mother of the bride helping her daughter into her lace gown", w=2000)}
   <div class="inner wrap">
     <h2 id="bb-title" class="stagger"><span>Same artist</span><span>trial to</span><span>wedding day</span></h2>
     <p>The artist who does your trial is the artist who styles you on the morning, so nothing is left to chance.</p>
@@ -205,7 +208,7 @@ def bridal(pic, img, ARROW, TEXT):
       <p>Our scheduling team builds your timeline and sends it 3 to 4 weeks before the wedding for your approval.</p>
       <a class="btn" href="inquire.html">Check your date</a>
     </div>
-    <figure>{pic(17, "Bride with bridesmaids in rose dresses, all with soft glam")}</figure>
+    <figure>{pic(43, "Bride with her bridesmaids in pastel gowns under an oak tree")}</figure>
   </div>
 </section>
 
@@ -265,7 +268,7 @@ def events(pic, img, ARROW, TEXT):
         ("corporate", "Corporate"), ("editorial", "Editorial"), ("film-sfx", "Film, TV &amp; SFX")])
     return f"""
 <section class="page-hero">
-  {pic(22, "Quinceañera with a jeweled crown, soft glam and a gold gown", w=2000, eager=True)}
+  {pic(53, "Quinceañera in a teal and gold gown with a tiara and soft glam", w=2000, eager=True)}
   <div class="inner wrap"><span class="label">Events &amp; editorial · Orlando</span><h1>Events &amp;<br>editorial</h1><p>Camera-ready hair and makeup for quinceañeras, sweet sixteens, special occasions, corporate events and editorial shoots, in studio or on location.</p><nav class="svc-jump" aria-label="Services on this page">{jump}</nav><div class="actions mt-m"><a class="btn light" href="inquire.html">Check your date</a></div></div>
 </section>
 
@@ -273,19 +276,19 @@ def events(pic, img, ARROW, TEXT):
   <div class="wrap">
     <h2 id="ev-title" class="label">What we do</h2>
     <div class="cards two">
-      <article class="card" id="quinceaneras">{pic(23, "Quinceañera in a lilac ball gown with a sparkling crown")}<div class="body"><h3>Quinceañeras</h3><p>Glam for the quinceañera and her court, styled to hold up from the ceremony to the last dance.</p><a class="text-link meta" href="quinceanera-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=quince">Check your date</a></div></article>
-      <article class="card" id="sweet-sixteens">{pic(24, "Two young women in pastel ball gowns with soft glam")}<div class="body"><h3>Sweet sixteens</h3><p>Age-appropriate glam and hair for the guest of honor and her friends.</p><a class="text-link meta" href="sweet-sixteen-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=sweet">Check your date</a></div></article>
-      <article class="card" id="special-occasions">{pic(26, "Soft, glowing makeup for a maternity session")}<div class="body"><h3>Special occasions</h3><p>Engagements, galas, proms, milestone birthdays, anniversaries and maternity sessions.</p><a class="text-link meta" href="special-occasion-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=special">Check your date</a></div></article>
-      <article class="card" id="corporate">{pic(33, "Professional headshot with polished, natural makeup")}<div class="body"><h3>Corporate</h3><p>Headshot days, conferences and company events, so your whole team looks polished and consistent.</p><a class="text-link meta" href="corporate-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=corporate">Check your date</a></div></article>
-      <article class="card" id="editorial">{pic(52, "Fashion editorial hair and makeup")}<div class="body"><h3>Editorial</h3><p>Fashion stories, campaigns, lookbooks, runway and product shoots, with on-set touch-ups.</p><a class="text-link meta" href="editorial-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=editorial">Check your date</a></div></article>
-      <article class="card" id="film-sfx">{pic(65, "Special-effects face painting in bright abstract colors")}<div class="body"><h3>Film, TV &amp; SFX</h3><p>Music videos, theatrical and television work, headshots and comp cards, plus creative SFX from an artist trained at Joe Blasco Orlando.</p><a class="text-link meta" href="inquire.html?type=photo">Check your date</a></div></article>
+      <article class="card" id="quinceaneras">{pic(50, "Quinceañera in a lilac ball gown and crown, laughing at sunset")}<div class="body"><h3>Quinceañeras</h3><p>Glam for the quinceañera and her court, styled to hold up from the ceremony to the last dance.</p><a class="text-link meta" href="quinceanera-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=quince">Check your date</a></div></article>
+      <article class="card" id="sweet-sixteens">{pic(60, "Birthday glam with lilac shimmer and long Hollywood waves")}<div class="body"><h3>Sweet sixteens</h3><p>Age-appropriate glam and hair for the guest of honor and her friends.</p><a class="text-link meta" href="sweet-sixteen-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=sweet">Check your date</a></div></article>
+      <article class="card" id="special-occasions">{pic(73, "Engaged couple, with soft glam and a blush dress")}<div class="body"><h3>Special occasions</h3><p>Engagements, galas, proms, milestone birthdays, anniversaries and maternity sessions.</p><a class="text-link meta" href="special-occasion-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=special">Check your date</a></div></article>
+      <article class="card" id="corporate">{pic(81, "Headshot with polished makeup, a deep red lip and natural curls")}<div class="body"><h3>Corporate</h3><p>Headshot days, conferences and company events, so your whole team looks polished and consistent.</p><a class="text-link meta" href="corporate-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=corporate">Check your date</a></div></article>
+      <article class="card" id="editorial">{pic(93, "Graphic winged liner and a berry lip on a fashion shoot")}<div class="body"><h3>Editorial</h3><p>Fashion stories, campaigns, lookbooks, runway and product shoots, with on-set touch-ups.</p><a class="text-link meta" href="editorial-hair-makeup-orlando.html">Learn more</a> <a class="text-link meta2" href="inquire.html?type=editorial">Check your date</a></div></article>
+      <article class="card" id="film-sfx">{pic(104, "Beauty shot with orchids over one eye and long auburn waves")}<div class="body"><h3>Film, TV &amp; SFX</h3><p>Music videos, theatrical and television work, headshots and comp cards, plus creative SFX from an artist trained at Joe Blasco Orlando.</p><a class="text-link meta" href="inquire.html?type=photo">Check your date</a></div></article>
     </div>
   </div>
 </section>
 
 {REVIEWS("occasion", 3, heading="Kind <em>words</em>")}
 <section class="photo-band" aria-labelledby="eb-title">
-  {pic(21, "Quinceañera glam with a sparkling crown", w=2000)}
+  {pic(56, "Quinceañera with her court in gold satin dresses", w=2000)}
   <div class="inner wrap"><h2 id="eb-title" class="stagger"><span>Ready</span><span>for every</span><span>close-up</span></h2><p>Long-wear, camera-ready work for celebrations, stills and video.</p></div>
 </section>
 
@@ -316,7 +319,7 @@ def classes(pic, img, ARROW, TEXT):
         for n, d, pts in items)
     return f"""
 <section class="page-hero">
-  {pic(29, "Close-up beauty portrait with fresh, freckled skin and soft makeup", w=2000, eager=True)}
+  {pic(79, "Beauty portrait of three women with bronzed, dewy skin", w=2000, eager=True)}
   <div class="inner wrap"><span class="label">Private makeup classes · Orlando</span><h1>Private<br>classes</h1><p>Learn the techniques pros use, with the products and tools you already love.</p><div class="actions mt-m"><a class="btn light" href="inquire.html?type=private">Check your date</a></div></div>
 </section>
 <section class="sheet paper" aria-labelledby="cl-title">
@@ -331,21 +334,23 @@ def classes(pic, img, ARROW, TEXT):
 
 
 def portfolio(pic, img, ARROW, TEXT):
+    cats = {}
+    for x in IMAGES:
+        cats.setdefault(x["cat"], []).append(x["i"])
     groups = [
-        ("bridal", "Bridal", "Brides and their parties, styled in studio and on location across Central Florida.", list(range(1, 21))),
-        ("events", "Quinceañeras & events", "Celebrations that call for camera-ready glam.", [21, 22, 23, 24]),
-        ("maternity", "Maternity", "Soft, glowing looks for maternity sessions.", [25, 26, 27]),
-        ("beauty", "Beauty & headshots", "Natural to full glam on every skin tone and hair texture.", list(range(28, 50))),
-        ("editorial", "Editorial & fashion", "Campaigns, shoots and fashion stories.", list(range(50, 61)) + [62, 63, 64, 67, 68]),
-        ("sfx", "Creative & special effects", "Color, texture and fantasy work.", [61, 65, 66, 69]),
+        ("bridal", "Bridal", "Brides styled in studio and on location across Central Florida.", cats["bridal"]),
+        ("bridal-party", "Bridal parties", "Bridesmaids, mothers and the whole getting-ready crew.", cats["party"]),
+        ("events", "Quinceañeras & celebrations", "Quinceañeras, birthdays and engagements that call for camera-ready glam.", cats["events"]),
+        ("maternity", "Maternity", "Soft, glowing looks for maternity sessions.", cats["maternity"]),
+        ("beauty", "Beauty & headshots", "Natural to full glam on every skin tone and hair texture.", cats["beauty"]),
+        ("editorial", "Editorial & fashion", "Campaigns, shoots and fashion stories.", cats["editorial"]),
+        ("creative", "Creative", "Color, florals and fantasy work.", cats["creative"]),
     ]
-    alt = {"bridal": "Bridal hair and makeup by True Artistry", "events": "Event glam by True Artistry",
-           "maternity": "Maternity session makeup by True Artistry", "beauty": "Beauty makeup by True Artistry",
-           "editorial": "Editorial makeup and hair by True Artistry", "sfx": "Creative special-effects makeup by True Artistry"}
+    alt = {x["i"]: x["alt"].replace("&", "&amp;") for x in IMAGES}
     jump = "".join(f'<a href="#{k}">{t}</a>' for k, t, _, _ in groups)
     secs = "".join(
         f'<section class="gallery-section" id="{k}" aria-labelledby="{k}-t"><h2 id="{k}-t">{t}</h2><p class="note">{n}</p>'
-        f'<div class="masonry">{"".join(f"<figure>{pic(i, alt[k], w=1000, sizes='(max-width: 600px) 50vw, 33vw')}</figure>" for i in ids)}</div>'
+        f'<div class="masonry">{"".join(f"<figure>{pic(i, alt[i], w=1000, sizes='(max-width: 600px) 50vw, 33vw')}</figure>" for i in ids)}</div>'
         f'<div class="gallery-cta"><p>Love this look?</p><a class="btn" href="inquire.html">Check your date</a></div></section>'
         for k, t, n, ids in groups)
     return f"""
@@ -359,7 +364,7 @@ def portfolio(pic, img, ARROW, TEXT):
 def about(pic, img, ARROW, TEXT):
     return f"""
 <section class="page-hero">
-  {pic(6, "Bride with soft glam and a white bouquet, embraced by her groom", w=2000, eager=True)}
+  {pic(14, "Artist finishing a bride's braided half-up style", w=2000, eager=True)}
   <div class="inner wrap"><span class="label">About True Artistry</span><h1>The woman<br>behind the chair</h1></div>
 </section>
 <section class="sheet" aria-labelledby="ab-title">
@@ -372,7 +377,7 @@ def about(pic, img, ARROW, TEXT):
       <p>Today I specialize in everything from soft natural glam to full glam. Beyond weddings, my work appears in commercial campaigns, photo shoots, film and production.</p>
       <p>I see a bare face as a canvas, and every look as a collaboration that builds on your best features. It took years to build a team of artists whose passion, skill and drive mirror my own.</p>
     </div>
-    <figure><img src="assets/img/iliana-rivera.webp" alt="Iliana Rivera, owner and lead artist of True Artistry, holding a makeup brush" width="854" height="936" loading="lazy"><figcaption>Iliana Rivera, owner &amp; lead artist</figcaption></figure>
+    <figure>{pic(110, "Iliana Rivera, owner and lead artist of True Artistry, smiling with a red lipstick in hand")}<figcaption>Iliana Rivera, owner &amp; lead artist</figcaption></figure>
   </div>
 </section>
 <section class="band paper" aria-labelledby="tl-title">
@@ -399,7 +404,7 @@ def about(pic, img, ARROW, TEXT):
       <p class="mt-s">Prefer us to come to you? We style on location across Central Florida.</p>
       <a class="btn" href="https://maps.google.com/?q=7350+Futures+Drive+Ste+22+Orlando+FL+32819">Get directions</a>
     </div>
-    <figure>{pic(31, "Beauty portrait with braids, warm glam and gold earrings")}</figure>
+    <figure>{pic(85, "Beauty portrait with braids, a warm glow and pearl earrings")}</figure>
   </div>
 </section>
 """
@@ -458,9 +463,9 @@ def inquire(pic, img, ARROW, TEXT):
 </section>
 <section class="band inq-photos" aria-label="Recent work">
   <div class="wrap strip">
-    <figure>{pic(17, "Bride with bridesmaids in rose dresses, all with soft glam", w=700, eager=True, sizes="(max-width: 700px) 50vw, 30vw")}<figcaption>Weddings</figcaption></figure>
-    <figure>{pic(1, "Bride with a sleek updo and lace-back gown, soft bronze makeup", w=900, eager=True, sizes="(max-width: 700px) 50vw, 38vw")}<figcaption>Bridal hair &amp; makeup</figcaption></figure>
-    <figure>{pic(22, "Quinceañera with a jeweled crown, soft glam and a gold gown", w=700, sizes="30vw")}<figcaption>Quinceañeras &amp; events</figcaption></figure>
+    <figure>{pic(43, "Bride with her bridesmaids in pastel gowns under an oak tree", w=700, eager=True, sizes="(max-width: 700px) 50vw, 30vw")}<figcaption>Weddings</figcaption></figure>
+    <figure>{pic(1, "Bride in a pearl-edged veil with radiant soft glam and a blush rose bouquet", w=900, eager=True, sizes="(max-width: 700px) 50vw, 38vw")}<figcaption>Bridal hair &amp; makeup</figcaption></figure>
+    <figure>{pic(53, "Quinceañera in a teal and gold gown with a tiara and soft glam", w=700, sizes="30vw")}<figcaption>Quinceañeras &amp; events</figcaption></figure>
   </div>
 </section>
 <section class="band inq-steps" aria-label="What happens next">
@@ -477,9 +482,9 @@ def inquire(pic, img, ARROW, TEXT):
     <span class="label eyebrow">Inquiry form</span>
     <h2 id="inq-form-title" class="statement">Start <em>here</em></h2>
     <div class="inq-layout">
-      <figure class="inq-side">{pic(9, "Bride with long dark waves, radiant skin and a lace gown", w=600, sizes="20vw")}</figure>
+      <figure class="inq-side">{pic(13, "Bride in long lace sleeves with soft waves and a veil, by the window", w=600, sizes="20vw")}</figure>
       <div class="form-card">{FORM_EMBED}</div>
-      <figure class="inq-side">{pic(31, "Beauty portrait with braids, warm glam and gold earrings", w=600, sizes="20vw")}</figure>
+      <figure class="inq-side">{pic(86, "Campaign portrait with curls and a fresh, glowing face", w=600, sizes="20vw")}</figure>
     </div>
     <p class="terms center">Balance due 7 days before. 20% gratuity included. No hidden fees. <a href="faq.html#policies">Policies</a></p>
     <ul class="contact-row">
@@ -499,7 +504,7 @@ def areas(pic, img, ARROW, TEXT):
     towns = [c["name"] for c in CITIES]
     return f"""
 <section class="page-hero">
-  {pic(6, "Bride and groom outdoors among tropical greenery in Central Florida", w=2000, eager=True)}
+  {pic(26, "Bride by the water with a low updo and white bouquet", w=2000, eager=True)}
   <div class="inner wrap"><span class="label">Areas &amp; venues</span><h1>Central<br>Florida</h1><p>Our studio is in Orlando, and our artists travel to you across Central Florida. Pick your town to see services there.</p></div>
 </section>
 <section class="sheet" aria-labelledby="ar-title">
@@ -516,7 +521,7 @@ def areas(pic, img, ARROW, TEXT):
 def join(pic, img, ARROW, TEXT):
     return f"""
 <section class="page-hero">
-  {pic(41, "Beauty portrait with braided hair and sculpted makeup", w=2000, eager=True)}
+  {pic(108, "The True Artistry team styling a bridal party", w=2000, eager=True)}
   <div class="inner wrap"><span class="label">Careers</span><h1>Join<br>the team</h1><p>Are you a talented, true artist? We work with freelance hair and makeup artists across Central Florida.</p></div>
 </section>
 <section class="sheet" aria-labelledby="jt-title">

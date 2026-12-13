@@ -1,352 +1,680 @@
 [
-{
-"i": 0,
-"file": "IMG_1362.PNG",
-"cat": "logo"
-},
-{
-"i": 1,
-"file": "IMG_1258.jpg",
-"cat": "bridal"
-},
-{
-"i": 2,
-"file": "IMG_1257.jpg",
-"cat": "bridal"
-},
-{
-"i": 3,
-"file": "Screenshot%202023-07-10%20at%202.07.58%20PM.jpeg",
-"cat": "bridal"
-},
-{
-"i": 4,
-"file": "IMG_1445.jpg",
-"cat": "bridal"
-},
-{
-"i": 5,
-"file": "B734E204-147C-4564-9F1B-C34EDB7E65B1.jpeg",
-"cat": "bridal"
-},
-{
-"i": 6,
-"file": "IMG_1466.jpg",
-"cat": "bridal"
-},
-{
-"i": 7,
-"file": "IMG_1459.jpg",
-"cat": "bridal"
-},
-{
-"i": 8,
-"file": "IMG_1433.jpg",
-"cat": "bridal"
-},
-{
-"i": 9,
-"file": "IMG_1402.jpg",
-"cat": "bridal"
-},
-{
-"i": 10,
-"file": "IMG_1453.jpg",
-"cat": "bridal"
-},
-{
-"i": 11,
-"file": "IMG_1452.jpg",
-"cat": "bridal"
-},
-{
-"i": 12,
-"file": "IMG_7170.jpg",
-"cat": "bridal"
-},
-{
-"i": 13,
-"file": "IMG_1446.jpg",
-"cat": "bridal"
-},
-{
-"i": 14,
-"file": "IMG_7335.jpg",
-"cat": "bridal"
-},
-{
-"i": 15,
-"file": "IMG_4854.JPG",
-"cat": "bridal"
-},
-{
-"i": 16,
-"file": "IMG_2927.JPG",
-"cat": "bridal"
-},
-{
-"i": 17,
-"file": "IMG_2921.JPG",
-"cat": "bridal"
-},
-{
-"i": 18,
-"file": "IMG_2933.JPG",
-"cat": "bridal"
-},
-{
-"i": 19,
-"file": "9F7F55B3-6B2F-47A6-9373-25EF7DBC4C2C.jpg",
-"cat": "bridal"
-},
-{
-"i": 20,
-"file": "IMG_2925.JPG",
-"cat": "bridal"
-},
-{
-"i": 21,
-"file": "IMG_4300.JPG",
-"cat": "events"
-},
-{
-"i": 22,
-"file": "image002.jpg",
-"cat": "events"
-},
-{
-"i": 23,
-"file": "IMG_0085.JPG",
-"cat": "events"
-},
-{
-"i": 24,
-"file": "IMG_3675.JPEG",
-"cat": "events"
-},
-{
-"i": 25,
-"file": "Maternidad%20Redes%20Sociales-68-1efbd46.jpg",
-"cat": "maternity"
-},
-{
-"i": 26,
-"file": "VAGV0530.JPEG",
-"cat": "maternity"
-},
-{
-"i": 27,
-"file": "IMG_9208.jpg",
-"cat": "maternity"
-},
-{
-"i": 28,
-"file": "IMG_2907.JPG",
-"cat": "beauty"
-},
-{
-"i": 29,
-"file": "ODUR5105.JPEG",
-"cat": "beauty"
-},
-{
-"i": 30,
-"file": "IMG_7270.JPG",
-"cat": "beauty"
-},
-{
-"i": 31,
-"file": "IMG_6986.JPG",
-"cat": "beauty"
-},
-{
-"i": 32,
-"file": "51CD0D81-DFF9-4549-AF9D-D13B0E64CCF3.jpeg",
-"cat": "beauty"
-},
-{
-"i": 33,
-"file": "869F15DA-7721-4815-97E3-39F0B3E3EF62.jpeg",
-"cat": "beauty"
-},
-{
-"i": 34,
-"file": "IMG_6988.JPG",
-"cat": "beauty"
-},
-{
-"i": 35,
-"file": "IMG_8540.jpg",
-"cat": "beauty"
-},
-{
-"i": 36,
-"file": "IMG_8538.jpg",
-"cat": "beauty"
-},
-{
-"i": 37,
-"file": "IMG_8539.jpg",
-"cat": "beauty"
-},
-{
-"i": 38,
-"file": "OPUD0417.JPEG",
-"cat": "beauty"
-},
-{
-"i": 39,
-"file": "UZEN4404.JPEG",
-"cat": "beauty"
-},
-{
-"i": 40,
-"file": "BAUU1781.JPEG",
-"cat": "beauty"
-},
-{
-"i": 41,
-"file": "CZMH8952.JPEG",
-"cat": "beauty"
-},
-{
-"i": 42,
-"file": "IMG_1392.jpg",
-"cat": "beauty"
-},
-{
-"i": 43,
-"file": "IMG_6990.jpg",
-"cat": "beauty"
-},
-{
-"i": 44,
-"file": "IMG_1375.jpg",
-"cat": "beauty"
-},
-{
-"i": 45,
-"file": "IYVL9749%5B1%5D.JPEG",
-"cat": "beauty"
-},
-{
-"i": 46,
-"file": "IMG_2909.JPG",
-"cat": "beauty"
-},
-{
-"i": 47,
-"file": "IMG_1369.jpg",
-"cat": "beauty"
-},
-{
-"i": 48,
-"file": "WTGZ0920.JPEG",
-"cat": "beauty"
-},
-{
-"i": 49,
-"file": "IMG_7268.JPG",
-"cat": "beauty"
-},
-{
-"i": 50,
-"file": "IMG_7267.JPG",
-"cat": "editorial"
-},
-{
-"i": 51,
-"file": "soul%20sis%205b.jpg",
-"cat": "editorial"
-},
-{
-"i": 52,
-"file": "soul%20sis%205a.jpg",
-"cat": "editorial"
-},
-{
-"i": 53,
-"file": "soul%20sis%205c.jpg",
-"cat": "editorial"
-},
-{
-"i": 54,
-"file": "IMG_1391.jpg",
-"cat": "editorial"
-},
-{
-"i": 55,
-"file": "IMG_6991.JPG",
-"cat": "editorial"
-},
-{
-"i": 56,
-"file": "IMG_1372.jpg",
-"cat": "editorial"
-},
-{
-"i": 57,
-"file": "12A26D90-4347-45EE-A778-15A2FA8A8B94.jpeg",
-"cat": "editorial"
-},
-{
-"i": 58,
-"file": "TOQK4782.JPEG",
-"cat": "editorial"
-},
-{
-"i": 59,
-"file": "SBXX7415.JPEG",
-"cat": "editorial"
-},
-{
-"i": 60,
-"file": "BICM0977.JPEG",
-"cat": "editorial"
-},
-{
-"i": 61,
-"file": "86107A6D-E8B0-4088-B504-B3CF4A41EA87.jpeg",
-"cat": "sfx"
-},
-{
-"i": 62,
-"file": "9E4B26FC-A17B-4EC1-A345-9AB6954D28CC.jpeg",
-"cat": "editorial"
-},
-{
-"i": 63,
-"file": "IMG_1380.jpg",
-"cat": "editorial"
-},
-{
-"i": 64,
-"file": "IMG_1383.jpg",
-"cat": "editorial"
-},
-{
-"i": 65,
-"file": "IMG_7264.JPG",
-"cat": "sfx"
-},
-{
-"i": 66,
-"file": "IMG_7266.JPG",
-"cat": "sfx"
-},
-{
-"i": 67,
-"file": "IMG_7265.JPG",
-"cat": "editorial"
-},
-{
-"i": 68,
-"file": "CBWU5925.JPEG",
-"cat": "editorial"
-},
-{
-"i": 69,
-"file": "IMG_1393.jpg",
-"cat": "sfx"
-}
+ {
+  "i": 1,
+  "file": "Photo Dec 19 2024, 12 39 32 PM.jpg",
+  "cat": "bridal",
+  "alt": "Bride in a pearl-edged veil with radiant soft glam and a blush rose bouquet"
+ },
+ {
+  "i": 2,
+  "file": "Photo Aug 16 2025, 4 44 23 PM.jpg",
+  "cat": "bridal",
+  "alt": "Bride with a sleek updo, glowing skin and a calla lily bouquet"
+ },
+ {
+  "i": 3,
+  "file": "Photo Aug 16 2025, 4 46 39 PM.jpg",
+  "cat": "bridal",
+  "alt": "Bride with a sculpted updo and luminous glam, smiling over her shoulder"
+ },
+ {
+  "i": 4,
+  "file": "Photo Apr 22 2022, 4 25 56 PM.jpg",
+  "cat": "bridal",
+  "alt": "Bride with long soft waves and natural glam, kissed by her groom"
+ },
+ {
+  "i": 5,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (43).jpg",
+  "cat": "bridal",
+  "alt": "Bride and groom kissing under her veil at golden hour"
+ },
+ {
+  "i": 6,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (72).jpg",
+  "cat": "bridal",
+  "alt": "Bride with crystal hair pins, a shimmering lid and a red lip"
+ },
+ {
+  "i": 7,
+  "file": "Photo Dec 13 2026, 1 52 44 PM (1).jpg",
+  "cat": "bridal",
+  "alt": "Black-and-white portrait of a bride with long glossy waves and a jeweled hairpiece"
+ },
+ {
+  "i": 8,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (12) (1).jpg",
+  "cat": "bridal",
+  "alt": "Bride with a soft updo and lace gown, seated with her bouquet"
+ },
+ {
+  "i": 9,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (14) (1).jpg",
+  "cat": "bridal",
+  "alt": "Mother of the bride helping her daughter into her lace gown"
+ },
+ {
+  "i": 10,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (16).jpg",
+  "cat": "bridal",
+  "alt": "Artist applying lip color to a bride in her robe"
+ },
+ {
+  "i": 11,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (17).jpg",
+  "cat": "bridal",
+  "alt": "Bride smiling into the mirror after her makeup"
+ },
+ {
+  "i": 12,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (28) (1).jpg",
+  "cat": "bridal",
+  "alt": "Artist placing a bride's veil by the window"
+ },
+ {
+  "i": 13,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (28).jpg",
+  "cat": "bridal",
+  "alt": "Bride in long lace sleeves with soft waves and a veil, by the window"
+ },
+ {
+  "i": 14,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (34).jpg",
+  "cat": "bridal",
+  "alt": "Artist finishing a bride's braided half-up style"
+ },
+ {
+  "i": 15,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (40) (1).jpg",
+  "cat": "bridal",
+  "alt": "Bride on a garden swing with a soft updo and blush bouquet"
+ },
+ {
+  "i": 16,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (42) (1).jpg",
+  "cat": "bridal",
+  "alt": "Bride holding out her lace cathedral veil"
+ },
+ {
+  "i": 17,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (47).jpg",
+  "cat": "bridal",
+  "alt": "Bride with a lace train and veil, soft updo and bouquet"
+ },
+ {
+  "i": 18,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (5).jpg",
+  "cat": "bridal",
+  "alt": "Newlyweds walking up the aisle after the ceremony"
+ },
+ {
+  "i": 19,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (50).jpg",
+  "cat": "bridal",
+  "alt": "Blonde bride with soft waves laughing with her groom"
+ },
+ {
+  "i": 20,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (73).jpg",
+  "cat": "bridal",
+  "alt": "Bride with a deep red and white bouquet and soft glam"
+ },
+ {
+  "i": 21,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (74).jpg",
+  "cat": "bridal",
+  "alt": "Bride in a strapless ball gown with an elegant updo, outdoors"
+ },
+ {
+  "i": 22,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (79).jpg",
+  "cat": "bridal",
+  "alt": "Groom dipping his bride for a kiss at the reception"
+ },
+ {
+  "i": 23,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (83).jpg",
+  "cat": "bridal",
+  "alt": "Bride and groom in a sparkler exit"
+ },
+ {
+  "i": 24,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (9).jpg",
+  "cat": "bridal",
+  "alt": "Bride with a soft side-swept updo beside a gilded mirror"
+ },
+ {
+  "i": 25,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (92).jpg",
+  "cat": "bridal",
+  "alt": "Boho bride with smoky eyes and soft curls, kissed by her groom"
+ },
+ {
+  "i": 26,
+  "file": "Photo Dec 19 2024, 1 52 47 PM.jpg",
+  "cat": "bridal",
+  "alt": "Bride by the water with a low updo and white bouquet"
+ },
+ {
+  "i": 27,
+  "file": "Photo Dec 19 2024, 12 37 30 PM.jpg",
+  "cat": "bridal",
+  "alt": "Bride with a pearl-trimmed veil and soft, glowing makeup"
+ },
+ {
+  "i": 28,
+  "file": "Photo Feb 17 2024, 10 19 18 AM.jpg",
+  "cat": "bridal",
+  "alt": "Bride in a red and pink lehenga surrounded by her bridal party"
+ },
+ {
+  "i": 29,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (24).jpg",
+  "cat": "bridal",
+  "alt": "Bride in red bridal attire with bold eyes, beside her groom"
+ },
+ {
+  "i": 30,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (25).jpg",
+  "cat": "bridal",
+  "alt": "Bride in a red lehenga dancing with her groom at the reception"
+ },
+ {
+  "i": 31,
+  "file": "Photo Jan 10 2026, 2 58 22 PM.jpg",
+  "cat": "bridal",
+  "alt": "Bride with a lace mantilla veil, embraced by her groom"
+ },
+ {
+  "i": 32,
+  "file": "Photo Jun 15 2026, 11 54 36 AM.jpg",
+  "cat": "bridal",
+  "alt": "Bride and groom under a clear umbrella in the pines"
+ },
+ {
+  "i": 33,
+  "file": "Photo May 07 2026, 11 41 56 PM.jpg",
+  "cat": "bridal",
+  "alt": "Bride with natural curls and a lace veil beside her groom"
+ },
+ {
+  "i": 34,
+  "file": "Photo May 10 2023, 4 18 52 PM.jpg",
+  "cat": "bridal",
+  "alt": "Bride and her mother, both with soft glam and bouquets"
+ },
+ {
+  "i": 35,
+  "file": "Photo May 31 2026, 5 27 07 PM.jpg",
+  "cat": "bridal",
+  "alt": "Bride with long blonde waves nose to nose with her groom"
+ },
+ {
+  "i": 36,
+  "file": "Photo Nov 22 2026, 12 46 36 AM.jpg",
+  "cat": "bridal",
+  "alt": "Bride in a tulle gown with a sleek low bun, seated by the window"
+ },
+ {
+  "i": 37,
+  "file": "Photo Oct 08 2026, 12 17 35 AM.jpg",
+  "cat": "bridal",
+  "alt": "Bride with a curly updo and glowing skin beside her groom"
+ },
+ {
+  "i": 38,
+  "file": "Photo Dec 13 2026, 1 52 44 PM.jpg",
+  "cat": "bridal",
+  "alt": "Bride with long waves and a pearl hairpiece, hugged by her mother"
+ },
+ {
+  "i": 39,
+  "file": "Photo Dec 13 2026, 1 52 44 PM (9).jpg",
+  "cat": "bridal",
+  "alt": "Bride and her flower girl with matching white bouquets"
+ },
+ {
+  "i": 40,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (2).jpg",
+  "cat": "bridal",
+  "alt": "Bride and groom kissing at sunset by a ranch fence"
+ },
+ {
+  "i": 41,
+  "file": "Photo Aug 16 2025, 6 44 44 PM.jpg",
+  "cat": "party",
+  "alt": "Bride with her bridesmaids in emerald gowns"
+ },
+ {
+  "i": 42,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (39).jpg",
+  "cat": "party",
+  "alt": "Bridesmaids in pink robes celebrating with the bride"
+ },
+ {
+  "i": 43,
+  "file": "Photo May 18 2026, 7 59 50 PM.jpg",
+  "cat": "party",
+  "alt": "Bride with her bridesmaids in pastel gowns under an oak tree"
+ },
+ {
+  "i": 44,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (89).jpg",
+  "cat": "party",
+  "alt": "Boho bride with her bridesmaids in black"
+ },
+ {
+  "i": 45,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (76).jpg",
+  "cat": "party",
+  "alt": "Bride with her bridesmaids in dusty blue"
+ },
+ {
+  "i": 46,
+  "file": "Photo Nov 22 2026, 12 59 36 AM.jpg",
+  "cat": "party",
+  "alt": "Bride and bridesmaids in green robes laughing while getting ready"
+ },
+ {
+  "i": 47,
+  "file": "Photo Apr 22 2022, 1 21 12 PM.jpg",
+  "cat": "party",
+  "alt": "Bride with her bridesmaids in sage gowns"
+ },
+ {
+  "i": 48,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (38).jpg",
+  "cat": "party",
+  "alt": "Bridal party in matching pajamas, getting ready together"
+ },
+ {
+  "i": 49,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (36).jpg",
+  "cat": "party",
+  "alt": "Bridal party getting hair and makeup done in the studio"
+ },
+ {
+  "i": 50,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (104).jpg",
+  "cat": "events",
+  "alt": "Quinceañera in a lilac ball gown and crown, laughing at sunset"
+ },
+ {
+  "i": 51,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (101).jpg",
+  "cat": "events",
+  "alt": "Quinceañera in a lilac gown in front of stained glass"
+ },
+ {
+  "i": 52,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (103).jpg",
+  "cat": "events",
+  "alt": "Quinceañera with a soft updo and a lilac flower gown"
+ },
+ {
+  "i": 53,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (54).jpg",
+  "cat": "events",
+  "alt": "Quinceañera in a teal and gold gown with a tiara and soft glam"
+ },
+ {
+  "i": 54,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (52).jpg",
+  "cat": "events",
+  "alt": "Quinceañera in a teal gown in front of a flower wall"
+ },
+ {
+  "i": 55,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (56).jpg",
+  "cat": "events",
+  "alt": "Quinceañera with her mother, both glammed for the celebration"
+ },
+ {
+  "i": 56,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (67) (1).jpg",
+  "cat": "events",
+  "alt": "Quinceañera with her court in gold satin dresses"
+ },
+ {
+  "i": 57,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (11).jpg",
+  "cat": "events",
+  "alt": "Quinceañera in an emerald gown under the lights at night"
+ },
+ {
+  "i": 58,
+  "file": "Photo Jul 31 2024, 2 10 40 AM.jpg",
+  "cat": "events",
+  "alt": "Quinceañera in a champagne gown with a crown"
+ },
+ {
+  "i": 59,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (49).jpg",
+  "cat": "events",
+  "alt": "Quinceañera seated on her throne in a teal gown"
+ },
+ {
+  "i": 60,
+  "file": "Photo Dec 14 2022, 3 57 55 PM.jpg",
+  "cat": "events",
+  "alt": "Birthday glam with lilac shimmer and long Hollywood waves"
+ },
+ {
+  "i": 61,
+  "file": "Photo Dec 14 2022, 4 27 57 PM.jpg",
+  "cat": "events",
+  "alt": "Close-up glam with sculpted brows and glossy lips against purple tinsel"
+ },
+ {
+  "i": 62,
+  "file": "Photo Dec 14 2022, 4 00 22 PM.jpg",
+  "cat": "events",
+  "alt": "Birthday look in a sequin dress against a silver tinsel wall"
+ },
+ {
+  "i": 63,
+  "file": "Photo Dec 18 2023, 9 34 34 PM.jpg",
+  "cat": "events",
+  "alt": "1920s-inspired glam with a jeweled headpiece and burgundy lip"
+ },
+ {
+  "i": 64,
+  "file": "Photo Dec 17 2023, 2 32 27 PM.jpg",
+  "cat": "events",
+  "alt": "Flapper-style birthday glam with a feather headpiece and pin curls"
+ },
+ {
+  "i": 65,
+  "file": "Photo Dec 17 2023, 2 32 57 PM.jpg",
+  "cat": "events",
+  "alt": "Gatsby glam with finger waves, pearls and opera gloves"
+ },
+ {
+  "i": 66,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (85).jpg",
+  "cat": "maternity",
+  "alt": "Maternity portrait in a blue tulle gown"
+ },
+ {
+  "i": 67,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (68).jpg",
+  "cat": "maternity",
+  "alt": "Maternity session on the beach in a flowing mauve gown"
+ },
+ {
+  "i": 68,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (96).jpg",
+  "cat": "maternity",
+  "alt": "Maternity portrait standing in the water at dusk"
+ },
+ {
+  "i": 69,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (97).jpg",
+  "cat": "maternity",
+  "alt": "Maternity session seated in tall grass"
+ },
+ {
+  "i": 70,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (71).jpg",
+  "cat": "maternity",
+  "alt": "Expecting couple on the beach"
+ },
+ {
+  "i": 71,
+  "file": "Photo Nov 05 2022, 6 12 31 PM.jpg",
+  "cat": "maternity",
+  "alt": "Expecting mother holding baby's breath in golden light"
+ },
+ {
+  "i": 72,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (69).jpg",
+  "cat": "maternity",
+  "alt": "Maternity portrait by the water at sunset"
+ },
+ {
+  "i": 73,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (100).jpg",
+  "cat": "events",
+  "alt": "Engaged couple, with soft glam and a blush dress"
+ },
+ {
+  "i": 74,
+  "file": "Photo Nov 06 2026, 9 04 43 AM (1).jpg",
+  "cat": "events",
+  "alt": "Engagement portrait with long curls and a bright smile"
+ },
+ {
+  "i": 75,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (98).jpg",
+  "cat": "events",
+  "alt": "City engagement session with heart sunglasses and a short white dress"
+ },
+ {
+  "i": 76,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (94).jpg",
+  "cat": "events",
+  "alt": "Portrait in a blush dress with soft glam and vintage curls"
+ },
+ {
+  "i": 77,
+  "file": "Photo Mar 28 2025, 7 24 45 PM (1).jpg",
+  "cat": "events",
+  "alt": "Long half-up waves tied with a bow, styled for a ranch session"
+ },
+ {
+  "i": 78,
+  "file": "Photo Jan 09 2024, 1 06 56 PM.jpg",
+  "cat": "beauty",
+  "alt": "Three models with curly, wavy and textured hair and glowing skin"
+ },
+ {
+  "i": 79,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (44).jpg",
+  "cat": "beauty",
+  "alt": "Beauty portrait of three women with bronzed, dewy skin"
+ },
+ {
+  "i": 80,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (23).jpg",
+  "cat": "beauty",
+  "alt": "Beauty portrait with natural, sculpted skin on three skin tones"
+ },
+ {
+  "i": 81,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (1).jpg",
+  "cat": "beauty",
+  "alt": "Headshot with polished makeup, a deep red lip and natural curls"
+ },
+ {
+  "i": 82,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (10).jpg",
+  "cat": "beauty",
+  "alt": "Event glam with luminous skin and soft waves"
+ },
+ {
+  "i": 83,
+  "file": "Photo Aug 11 2026, 11 16 09 PM.jpg",
+  "cat": "beauty",
+  "alt": "Soft glam with bouncy blonde waves"
+ },
+ {
+  "i": 84,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (6).jpg",
+  "cat": "beauty",
+  "alt": "Two women with fresh, polished makeup"
+ },
+ {
+  "i": 85,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (48).jpg",
+  "cat": "beauty",
+  "alt": "Beauty portrait with braids, a warm glow and pearl earrings"
+ },
+ {
+  "i": 86,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (53).jpg",
+  "cat": "beauty",
+  "alt": "Campaign portrait with curls and a fresh, glowing face"
+ },
+ {
+  "i": 87,
+  "file": "Photo Nov 04 2023, 12 23 57 PM.jpg",
+  "cat": "beauty",
+  "alt": "Portrait with sculpted cheekbones and a radiant smile"
+ },
+ {
+  "i": 88,
+  "file": "Photo Nov 04 2023, 11 57 48 AM.jpg",
+  "cat": "beauty",
+  "alt": "Beauty portrait with a short crop and luminous deep skin"
+ },
+ {
+  "i": 89,
+  "file": "Photo Oct 23 2023, 4 14 38 PM.jpg",
+  "cat": "editorial",
+  "alt": "Editorial portrait with a classic red lip and long waves in dramatic light"
+ },
+ {
+  "i": 90,
+  "file": "Photo Oct 23 2023, 4 28 20 PM.jpg",
+  "cat": "editorial",
+  "alt": "Editorial with a red lip in a white suit among mirror balls"
+ },
+ {
+  "i": 91,
+  "file": "Photo Oct 23 2023, 4 19 20 PM.jpg",
+  "cat": "editorial",
+  "alt": "Editorial portrait with a wink in front of a star-shaped light"
+ },
+ {
+  "i": 92,
+  "file": "Photo Oct 23 2023, 3 36 51 PM.jpg",
+  "cat": "editorial",
+  "alt": "Portrait with a red lip and glossy waves in an off-shoulder dress"
+ },
+ {
+  "i": 93,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (62).jpg",
+  "cat": "editorial",
+  "alt": "Graphic winged liner and a berry lip on a fashion shoot"
+ },
+ {
+  "i": 94,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (64).jpg",
+  "cat": "editorial",
+  "alt": "Fashion shoot in a green dress against marble"
+ },
+ {
+  "i": 95,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (55).jpg",
+  "cat": "editorial",
+  "alt": "Editorial with bright pink eyeshadow framed by a lilac sleeve"
+ },
+ {
+  "i": 96,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (59).jpg",
+  "cat": "editorial",
+  "alt": "Fashion editorial with pink eyeshadow and a blue track jacket"
+ },
+ {
+  "i": 97,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (57).jpg",
+  "cat": "editorial",
+  "alt": "Fashion editorial posed on a giant chessboard"
+ },
+ {
+  "i": 98,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (65).jpg",
+  "cat": "editorial",
+  "alt": "Fashion shoot in a cobalt suit"
+ },
+ {
+  "i": 99,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (66).jpg",
+  "cat": "editorial",
+  "alt": "Editorial pose in a cobalt suit on a reflective floor"
+ },
+ {
+  "i": 100,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (78).jpg",
+  "cat": "editorial",
+  "alt": "Editorial portrait with a voluminous pompadour and cobalt blazer"
+ },
+ {
+  "i": 101,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (80) (1).jpg",
+  "cat": "editorial",
+  "alt": "Editorial with orange light, a sculpted updo and a cobalt jacket"
+ },
+ {
+  "i": 102,
+  "file": "Photo Nov 04 2023, 11 55 33 AM.jpg",
+  "cat": "editorial",
+  "alt": "Editorial in a white gown against a dark backdrop"
+ },
+ {
+  "i": 103,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (30).jpg",
+  "cat": "creative",
+  "alt": "Floral beauty editorial with a fresh, rosy face and green tulle"
+ },
+ {
+  "i": 104,
+  "file": "Photo Jan 09 2024, 2 46 42 PM.jpg",
+  "cat": "creative",
+  "alt": "Beauty shot with orchids over one eye and long auburn waves"
+ },
+ {
+  "i": 105,
+  "file": "Photo Jan 09 2024, 3 31 01 PM.jpg",
+  "cat": "creative",
+  "alt": "Natural curls decorated with flowers, glowing skin and soft glam"
+ },
+ {
+  "i": 106,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (33) (1).jpg",
+  "cat": "creative",
+  "alt": "Three models in bold, colorful light with textured hair"
+ },
+ {
+  "i": 107,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (15).jpg",
+  "cat": "bridal",
+  "alt": "Bride laughing in the makeup chair while getting ready"
+ },
+ {
+  "i": 108,
+  "file": "Photo Dec 13 2026, 1 52 45 PM (37).jpg",
+  "cat": "party",
+  "alt": "The True Artistry team styling a bridal party"
+ },
+ {
+  "i": 109,
+  "file": "Photo Apr 19 2024, 10 13 19 AM.jpg",
+  "cat": "iliana",
+  "alt": "Iliana Rivera in a pink blazer, holding a makeup brush"
+ },
+ {
+  "i": 110,
+  "file": "Photo Apr 19 2024, 10 27 57 AM.jpg",
+  "cat": "iliana",
+  "alt": "Iliana Rivera smiling with a red lipstick in hand"
+ },
+ {
+  "i": 111,
+  "file": "Photo Apr 19 2024, 10 32 30 AM.jpg",
+  "cat": "iliana",
+  "alt": "Iliana Rivera holding gold lipsticks"
+ },
+ {
+  "i": 112,
+  "file": "Photo Apr 19 2024, 10 37 09 AM.jpg",
+  "cat": "iliana",
+  "alt": "Iliana Rivera seated in her bright studio"
+ },
+ {
+  "i": 113,
+  "file": "Photo Jul 06 2026, 8 10 23 PM.jpg",
+  "cat": "iliana",
+  "alt": "Iliana Rivera beside a neon sign"
+ }
 ]

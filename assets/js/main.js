@@ -1,22 +1,13 @@
-/* True Artistry site script: header state, hero photo stack, menu, reveals, inquiry form. */
+/* True Artistry site script: header state, menu, reveals, inquiry form. */
 (() => {
   const header = document.querySelector('.site-header');
   const hero = document.querySelector('.hero');
-  const frames = hero ? [...hero.querySelectorAll('figure')] : [];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Header turns solid once the visitor scrolls past the dark hero.
   const onScroll = () => {
     const limit = hero ? hero.offsetHeight - window.innerHeight * 0.9 : (document.querySelector('.page-hero:not(.plain)') ? 120 : -1);
     if (header && !header.classList.contains('light')) header.classList.toggle('solid', window.scrollY > limit);
-
-    // Hero photos cross-fade as the visitor scrolls through the sticky stage.
-    if (frames.length && !reduce) {
-      const total = hero.offsetHeight - window.innerHeight;
-      const p = Math.min(Math.max(window.scrollY / Math.max(total, 1), 0), 0.999);
-      const idx = Math.floor(p * frames.length);
-      frames.forEach((f, i) => f.classList.toggle('on', i === idx));
-    }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
@@ -89,4 +80,33 @@
       status.textContent = 'Your email app should open with your details filled in. If it does not, email info@true-artistry.com.';
     });
   }
+
+  // Client guide forms (bride-preview, bride-final-details): same behavior, own subject and thank-you.
+  document.querySelectorAll('.client-form').forEach((cf) => {
+    cf.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = cf.querySelector('.form-status');
+      if (!cf.reportValidity()) return;
+      const data = new FormData(cf);
+      const endpoint = cf.dataset.endpoint;
+      if (endpoint) {
+        status.textContent = 'Sending…';
+        try {
+          const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(String(res.status));
+          cf.reset();
+          status.textContent = cf.dataset.thanks;
+        } catch (err) {
+          status.textContent = 'Something went wrong. Please email info@true-artistry.com or call 407-738-1155.';
+        }
+        return;
+      }
+      const lines = [];
+      data.forEach((v, k) => { if (String(v).trim()) lines.push(`${k}: ${v}`); });
+      const who = data.get('Name') || data.get('Bride') || '';
+      const subject = `${cf.dataset.subject}: ${who} ${data.get('Wedding date') || ''}`.trim();
+      window.location.href = `mailto:info@true-artistry.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      status.textContent = 'Your email app should open with your answers filled in. Press send and you are done.';
+    });
+  });
 })();

@@ -79,26 +79,29 @@ em, i { font-style: italic; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .actions.center { justify-content: center; }
 
-/* ---------- Hero (sticky photo stack with the wordmark) ---------- */
-.hero { position: relative; height: 280vh; background: var(--oxblood); }
-.hero-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; color: var(--white); }
-.hero-stage figure { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .9s ease; }
-.hero-stage figure.on { opacity: 1; }
-.hero-stage img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
-.hero-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 12, 10, .45) 0%, rgba(20, 12, 10, .05) 38%, rgba(20, 12, 10, .55) 100%); }
-.hero-copy { position: absolute; inset: auto 0 0; z-index: 2; padding: 0 var(--gutter) clamp(36px, 7vh, 80px); text-align: center; }
-.hero-mark { width: min(92vw, 1100px); margin: 0 auto; color: var(--white); filter: drop-shadow(0 2px 24px rgba(0, 0, 0, .25)); }
+/* ---------- Hero (three looks side by side, with the wordmark) ---------- */
+.hero { position: relative; background: var(--oxblood); }
+.hero-stage { position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: var(--white); display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.hero-stage figure { position: relative; margin: 0; overflow: hidden; }
+.hero-stage img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+.hero-stage figcaption { position: absolute; z-index: 2; top: clamp(96px, 14vh, 140px); left: 0; right: 0; text-align: center; color: var(--white); text-shadow: 0 1px 12px rgba(0, 0, 0, .45); }
+.hero-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(20, 12, 10, .5) 0%, rgba(20, 12, 10, .05) 32%, rgba(20, 12, 10, .15) 55%, rgba(20, 12, 10, .72) 100%); }
+.hero-copy { position: absolute; inset: auto 0 0; z-index: 2; padding: 0 var(--gutter) calc(var(--radius) + clamp(20px, 4vh, 48px)); text-align: center; }
+.hero-mark { width: min(92vw, 760px, 82svh); margin: 0 auto; color: var(--white); filter: drop-shadow(0 2px 24px rgba(0, 0, 0, .25)); }
 .hero-mark svg { width: 100%; height: auto; }
 .hero-tag { margin: clamp(14px, 2.5vh, 26px) auto 0; max-width: 34em; }
 .hero-cta { margin-top: 22px; justify-content: center; }
-.scroll-cue { position: absolute; left: 50%; top: calc(100svh - 34px); z-index: 2; transform: translateX(-50%); width: 1px; height: 26px; background: rgba(255, 255, 255, .7); }
 @media (max-width: 700px) {
-  .hero { height: 220vh; }
-  .hero-stage img { object-position: center 18%; }
+  /* One look at a time on phones, cycling bridal, quinceañera, editorial. */
+  .hero-stage { display: block; }
+  .hero-stage figure { position: absolute; inset: 0; opacity: 0; animation: hero-cycle 12s infinite; }
+  .hero-stage figure:nth-child(2) { animation-delay: 4s; }
+  .hero-stage figure:nth-child(3) { animation-delay: 8s; }
+  .hero-stage figcaption { top: 92px; }
   .hero-cta .btn { width: 100%; justify-content: center; }
-  .hero-copy { padding-bottom: 104px; }
-  .scroll-cue { display: none; }
+  .hero-copy { padding-bottom: calc(var(--radius) + 56px); }
 }
+@keyframes hero-cycle { 0% { opacity: 0; } 6%, 33% { opacity: 1; } 40%, 100% { opacity: 0; } }
 
 /* page hero for inner pages */
 .page-hero { position: relative; min-height: min(78svh, 760px); display: grid; align-items: end; color: var(--white); background: var(--oxblood); overflow: hidden; }
@@ -323,10 +326,8 @@ em, i { font-style: italic; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal, .float-pair img, .hero-stage figure, .link-row h3, .masonry img { transition: none !important; transform: none !important; opacity: 1; }
-  .hero { height: auto; }
-  .hero-stage { position: relative; }
-  .hero-stage figure:not(:first-child) { display: none; }
+  .reveal, .float-pair img, .link-row h3, .masonry img { transition: none !important; transform: none !important; opacity: 1; }
+  .hero-stage figure { animation: none !important; }
   .hero-stage figure:first-child { opacity: 1; }
   .package { position: static; }
 }
@@ -410,3 +411,37 @@ body.no-bar .mobile-bar { display: none; }
 .inq-side img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; }
 .inq-side:last-child { margin-top: 140px; }
 @media (max-width: 1100px) { .inq-layout { grid-template-columns: minmax(0, 720px); justify-content: center; } .inq-side { display: none; } }
+
+/* Client guides (src/client.py): /01-/04 series sent to booked brides */
+.guide-nav ul { list-style: none; padding: 0; margin: 0 0 clamp(28px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 10px; }
+.guide-nav a { display: inline-flex; gap: 8px; align-items: baseline; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 11px 16px; font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.guide-nav a span { font: italic 400 15px/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--red-deep); }
+.guide-nav a:hover, .guide-nav a[aria-current="page"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.guide-nav a:hover span, .guide-nav a[aria-current="page"] span { color: var(--sand); }
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); margin-top: clamp(32px, 5vw, 60px); }
+.guide-card { display: flex; flex-direction: column; text-decoration: none; background: var(--paper); border-radius: 22px; padding: clamp(26px, 3vw, 40px); transition: background .25s, color .25s; }
+.guide-card:hover { background: var(--oxblood); color: var(--paper); }
+.guide-card .guide-num { font: italic 400 clamp(36px, 4vw, 54px)/1 var(--serif); color: var(--red); margin-bottom: 18px; }
+.guide-card:hover .guide-num, .guide-card:hover .text-link { color: var(--sand); }
+.guide-card h3 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 10px; }
+.guide-card p { color: inherit; opacity: .8; font-size: 15.5px; }
+.guide-card .text-link { margin-top: auto; padding-top: 10px; color: var(--red-deep); }
+.guide-next { display: flex; flex-direction: column; gap: 8px; text-decoration: none; margin-top: clamp(40px, 6vw, 72px); padding-top: 24px; border-top: 1px solid currentColor; }
+.guide-next .label { color: var(--red-deep); }
+.guide-next .h-md::after { content: " \2192"; }
+.guide-next:hover .h-md { font-style: italic; }
+.form-set { border: 0; padding: 0; margin: clamp(32px, 4vw, 48px) 0 0; }
+.form-set legend { padding: 0; font-family: var(--serif); }
+.two-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 80px); }
+.checklist.no li::before { content: "\00D7"; width: auto; height: auto; background: none; top: 13px; left: 3px; font: 400 22px/1 var(--sans); color: var(--red-deep); }
+.countdown { list-style: none; padding: 0; margin: clamp(32px, 5vw, 64px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.countdown li { background: var(--paper); border-radius: 22px; padding: 26px; }
+.countdown .label { color: var(--red-deep); display: block; margin-bottom: 12px; }
+.countdown h3 { font-size: 26px; margin-bottom: 8px; }
+.countdown p { font-size: 15px; color: var(--ink-soft); margin: 0; }
+.schedule { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 16px; }
+.schedule th { text-align: left; font: 600 12.5px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 0 12px 12px 0; border-bottom: 1px solid var(--ink); }
+.schedule td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.schedule td:first-child { font: italic 400 20px/1.2 var(--serif); color: var(--red-deep); white-space: nowrap; width: 8.5em; }
+@media (max-width: 900px) { .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two-lists { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .guide-grid, .countdown { grid-template-columns: 1fr; } }
