@@ -457,3 +457,48 @@ body.no-bar .mobile-bar { display: none; }
 .schedule td:first-child { font: italic 400 20px/1.2 var(--serif); color: var(--red-deep); white-space: nowrap; width: 8.5em; }
 @media (max-width: 900px) { .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two-lists { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .guide-grid, .countdown { grid-template-columns: 1fr; } }
+
+/* Print / PDF (client guides; scripts/make_guide_pdfs.py). Also used when a bride prints a page. */
+.print-only { display: none; }
+@media print {
+  @page { size: letter; margin: 0.45in 0.5in; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 11pt; }
+  body { padding-bottom: 0 !important; }
+  .skip, .site-header, .mobile-menu, .float-text, .mobile-bar, .site-footer, .guide-nav, .guide-next, .form-status, .client-form .actions { display: none !important; }
+  .print-only { display: block; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .page-hero { min-height: 4.1in; border-radius: 22px; break-after: avoid; }
+  .page-hero .inner { padding: 0.5in 0.45in 0.45in; }
+  .page-hero h1 { font-size: 60px; }
+  .page-hero p { font-size: 14px; }
+  .sheet { margin-top: 0; border-radius: 0; padding: 30px 0 10px; }
+  .band { padding: 30px 0; border-radius: 22px; margin-top: 18px; }
+  .wrap, .narrow { width: 100%; }
+  .h-xl { font-size: 44px; } .h-lg { font-size: 34px; } .h-md { font-size: 24px; }
+  .split { grid-template-columns: 1.15fr .85fr !important; gap: 28px; align-items: start; }
+  .split img { max-height: 4.2in; object-fit: cover; border-radius: 18px; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px 18px; }
+  .steps li::before { font-size: 30px; }
+  .steps h3, .countdown h3 { font-size: 19px; }
+  .countdown { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .two-lists { grid-template-columns: 1fr 1fr !important; gap: 28px; }
+  .guide-grid { grid-template-columns: 1fr 1fr !important; }
+  .checklist li { padding: 9px 0 9px 28px; font-size: 10.5pt; }
+  .checklist li::before { top: 18px; }
+  .checklist.no li::before { top: 7px; }
+  .form-grid { grid-template-columns: 1fr 1fr !important; gap: 10px 16px; margin-top: 12px; }
+  .field input, .field select, .field textarea { padding: 10px 12px; min-height: 38px; border-radius: 8px; }
+  .field textarea { min-height: 80px; }
+  .field label { font-size: 9pt; }
+  .field .hint { font-size: 9pt; }
+  .form-set { margin-top: 20px; }
+  .form-set legend { break-after: avoid; }
+  .page-hero img.print-logo { position: static; inset: auto; display: block; width: 190px; height: auto; object-fit: contain; margin-bottom: 0.45in; }
+  .print-opts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 10pt; padding-top: 2px; }
+  .schedule td { padding: 8px 12px 8px 0; }
+  li, tr, .field, .guide-card, .countdown li, .steps li, figure { break-inside: avoid; }
+  h2, h3, .eyebrow, legend { break-after: avoid; }
+  a { text-decoration: none; }
+  .band.blush:last-child { padding: 20px 0; break-inside: avoid; }
+  .print-note { margin-top: 18px; font-size: 10pt; color: var(--ink-soft); }
+}

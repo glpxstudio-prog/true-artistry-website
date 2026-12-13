@@ -28,6 +28,8 @@ A static website for True Artistry, luxury bridal hair and makeup in Orlando and
 | `bride-party.html` | /03 Bridal party guide |
 | `bride-morning.html` | /04 Wedding morning prep & schedule |
 
+**PDF versions** live in `assets/guides/` (one per guide, plus `true-artistry-bridal-guides.pdf` with all of them). Rebuild them after any change with `python3.12 build.py && python3.12 scripts/make_guide_pdfs.py` (needs Google Chrome). On paper, dropdowns become tick boxes.
+
 The two forms open an email to the studio until `data-endpoint` is set on the `<form>` (for example a GoHighLevel webhook).
 
 ## Editing
