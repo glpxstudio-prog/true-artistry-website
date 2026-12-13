@@ -9,8 +9,10 @@ kept out of the menu and the sitemap, and numbered /01 to /04 like a little seri
   bride-party.html           /03 Bridal party guide (forward to bridesmaids)
   bride-morning.html         /04 Wedding morning prep & schedule
 
-The two forms use the site's form script: set data-endpoint on the <form> (GoHighLevel
-webhook, Formspree...) and answers post there; until then they open an email to the studio.
+The two forms go to GoHighLevel: paste each GHL form's ID into GHL_FORMS below and rebuild.
+The page then shows the GHL form (answers land on the bride's contact and GHL emails the
+studio); the printed/PDF version keeps the branded paper form. With no ID, the page shows
+the branded form, which opens an email to the studio. Setup steps: docs/ghl-guide-forms.md.
 Facts come from the bridal page and FAQ. Items marked TODO need Iliana's confirmation.
 """
 
@@ -64,9 +66,31 @@ def _fieldset(legend, fields):
     return f'<fieldset class="form-set"><legend class="h-md">{legend}</legend><div class="form-grid">{"".join(fields)}</div></fieldset>'
 
 
+# GoHighLevel form IDs (Sites > Forms > the form > Integrate: the ID in the embed URL).
+GHL_FORMS = {
+    "preview-form": "rICOHu3E1hhdXc0OvwdY",   # "True Artistry Preview Questionnaire"
+    "details-form": "jQnfcR1AEg1KoeTVdPSg",   # "True Artistry Final Details"
+}
+
+
+def _ghl_embed(form_id, name):
+    """GHL inline form embed, same setup as the inquiry form in build.py."""
+    return (f'<div class="ghl-embed ghl-guide"><iframe src="https://api.leadconnectorhq.com/widget/form/{form_id}" '
+            f'style="width:100%;height:100%;border:none;border-radius:3px" id="inline-{form_id}" '
+            'data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-trigger-value="" '
+            'data-activation-type="alwaysActivated" data-activation-value="" '
+            'data-deactivation-type="neverDeactivate" data-deactivation-value="" '
+            f'data-form-name="{name}" data-layout-iframe-id="inline-{form_id}" '
+            f'data-form-id="{form_id}" title="{name}"></iframe>'
+            '<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>'
+            '<noscript><p>This form needs JavaScript. Email <a href="mailto:info@true-artistry.com">info@true-artistry.com</a> or text 407-738-1155.</p></noscript></div>')
+
+
 def _form(fid, subject, thanks, sets, button):
-    # TODO: set data-endpoint (e.g. a GoHighLevel inbound webhook) so answers land in the CRM.
-    return f"""<form class="client-form" id="{fid}" data-subject="{subject}" data-thanks="{thanks}" novalidate>
+    ghl = GHL_FORMS.get(fid)
+    embed = _ghl_embed(ghl, subject) if ghl else ""
+    cls = "client-form has-ghl" if ghl else "client-form"
+    return embed + f"""<form class="{cls}" id="{fid}" data-subject="{subject}" data-thanks="{thanks}" novalidate>
   {"".join(sets)}
   <div class="actions mt-m"><button class="btn" type="submit">{button}</button></div>
   <p class="form-status" role="status" aria-live="polite"></p>

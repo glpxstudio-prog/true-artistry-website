@@ -502,3 +502,8 @@ body.no-bar .mobile-bar { display: none; }
   .band.blush:last-child { padding: 20px 0; break-inside: avoid; }
   .print-note { margin-top: 18px; font-size: 10pt; color: var(--ink-soft); }
 }
+
+/* Guide forms on GoHighLevel: the GHL form shows on screen, the branded paper form only in print/PDF. */
+.client-form.has-ghl { display: none; }
+.ghl-guide { margin-top: 28px; }
+@media print { .client-form.has-ghl { display: block; } .ghl-guide { display: none !important; } }
