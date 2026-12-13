@@ -451,7 +451,7 @@ def faq(pic, img, ARROW, TEXT):
 
 
 def inquire(pic, img, ARROW, TEXT):
-    from build import HB_EMBED
+    from build import FORM_EMBED
     return f"""
 <section class="page-hero plain">
   <div class="inner wrap"><span class="label">Check your date</span><h1>Tell us<br>about your day</h1><p class="muted">We reply with availability and a quote within 1 business day. Weekend inquiries are answered Monday.</p></div>
@@ -478,7 +478,7 @@ def inquire(pic, img, ARROW, TEXT):
     <h2 id="inq-form-title" class="statement">Start <em>here</em></h2>
     <div class="inq-layout">
       <figure class="inq-side">{pic(9, "Bride with long dark waves, radiant skin and a lace gown", w=600, sizes="20vw")}</figure>
-      <div class="form-card">{HB_EMBED}</div>
+      <div class="form-card">{FORM_EMBED}</div>
       <figure class="inq-side">{pic(31, "Beauty portrait with braids, warm glam and gold earrings", w=600, sizes="20vw")}</figure>
     </div>
     <p class="terms center">Balance due 7 days before. 20% gratuity included. No hidden fees. <a href="faq.html#policies">Policies</a></p>

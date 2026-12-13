@@ -80,14 +80,18 @@ def header(current, light):
 </div>"""
 
 
-HB_PID = "63d4252dc45ede7f30420869"
-# Iliana's HoneyBook contact form (copied from the old GoDaddy inquiry page). Submissions go straight into HoneyBook.
-HB_EMBED = (f'<div class="hb-embed"><div class="hb-p-{HB_PID}-5"></div>'
-            f'<img height="1" width="1" style="display:none" alt="" src="https://www.honeybook.com/p.png?pid={HB_PID}">'
-            '<script>(function(h,b,s,n,i,p,e,t){h._HB_=h._HB_||{};h._HB_.pid=i;t=b.createElement(s);t.type="text/javascript";t.async=!0;t.src=n;'
-            'e=b.getElementsByTagName(s)[0];e.parentNode.insertBefore(t,e);})(window,document,"script",'
-            f'"https://widget.honeybook.com/assets_users_production/websiteplacements/placement-controller.min.js","{HB_PID}");</script>'
-            '<noscript><p>Our inquiry form needs JavaScript. Email <a href="mailto:info@true-artistry.com">info@true-artistry.com</a> or text 407-738-1155.</p></noscript></div>')
+GHL_FORM_ID = "W8WzKOdFdFHzjn9HNEV5"
+# True Artistry inquiry form in GoHighLevel (sub-account "True Artistry"). Submissions create contacts in GHL.
+# Fields are edited in GHL (Sites > Forms > True Artistry Inquiry); the embed picks up changes without a rebuild.
+FORM_EMBED = (f'<div class="ghl-embed"><iframe src="https://api.leadconnectorhq.com/widget/form/{GHL_FORM_ID}" '
+              f'style="width:100%;height:100%;border:none;border-radius:3px" id="inline-{GHL_FORM_ID}" '
+              'data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-trigger-value="" '
+              'data-activation-type="alwaysActivated" data-activation-value="" '
+              'data-deactivation-type="neverDeactivate" data-deactivation-value="" '
+              f'data-form-name="True Artistry Inquiry" data-layout-iframe-id="inline-{GHL_FORM_ID}" '
+              f'data-form-id="{GHL_FORM_ID}" title="True Artistry Inquiry"></iframe>'
+              '<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>'
+              '<noscript><p>Our inquiry form needs JavaScript. Email <a href="mailto:info@true-artistry.com">info@true-artistry.com</a> or text 407-738-1155.</p></noscript></div>')
 
 
 def closing(c=None):
@@ -99,7 +103,7 @@ def closing(c=None):
     <span class="label eyebrow">{eyebrow}</span>
     <h2 id="closing-title">Let's check <em>your</em> date</h2>
     <p>{text}</p>
-    <div class="form-card">{HB_EMBED}</div>
+    <div class="form-card">{FORM_EMBED}</div>
     <p class="closing-alt">Prefer to text? <a href="{TEXT_HREF}">Text 407-738-1155</a></p>
   </div>
 </section>"""
