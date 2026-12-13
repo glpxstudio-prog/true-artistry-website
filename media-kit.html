@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Kit · Iliana Rivera · True Artistry</title>
+<meta name="description" content="True Artistry media kit: Iliana Rivera, hairstylist, makeup artist and educator in Orlando. Services, production clients and the bridal price menu.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5a0d09">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* True Artistry media kit. Every slide is 16:9 and sized in cqw (1cqw = 1% of the slide width),
+   so it scales on screen and prints as one 1280x720 page per slide. */
+:root{--ink:#1b1b1b;--soft:#5e5e5e;--paper:#faf7f4;--cream:#f3ebe6;--red:#dd1d13;--red-deep:#c41810;--ox:#5a0d09;--sand:#f39a92;
+  --serif:"Playfair Display",Georgia,serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#2a1513;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;padding:24px 16px 48px}
+img{display:block;max-width:100%}
+p{margin:0 0 1em}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1;letter-spacing:-.01em}
+em{font-style:italic}
+
+.toolbar{max-width:1280px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;color:#f3c9c3;font-size:14px}
+.toolbar img{height:34px;width:auto}
+.toolbar a{color:#fff;background:var(--red);padding:10px 20px;border-radius:99px;text-decoration:none;font-weight:600}
+
+.slide{position:relative;width:min(1280px,100%);aspect-ratio:16/9;margin:0 auto 24px;overflow:hidden;container-type:inline-size;
+  background:var(--paper);border-radius:14px;box-shadow:0 20px 60px -30px rgba(0,0,0,.6)}
+.inner{position:absolute;inset:0;font-size:1.2cqw;line-height:1.6}
+.dark{background:var(--ox);color:#fff}
+.ink{background:var(--ink);color:#fff}
+.cream{background:var(--cream)}
+.red{background:var(--red);color:#fff}
+
+.label{font:600 .95cqw/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--red-deep)}
+.dark .label,.ink .label{color:var(--sand)} .red .label{color:#fff;opacity:.85}
+.h-xl{font-size:7.4cqw;line-height:.95} .h-lg{font-size:4.6cqw} .h-md{font-size:3cqw}
+.h-xl em,.h-lg em,.h-md em{color:var(--red)} .dark em,.ink em{color:var(--sand)} .red em{color:#fff}
+.foot{position:absolute;left:4cqw;right:4cqw;bottom:2.2cqw;display:flex;justify-content:space-between;font:500 .8cqw/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.photo{position:absolute;object-fit:cover}
+.round{border-radius:1.6cqw}
+
+/* 1 cover */
+.cover .photo{right:0;top:0;width:52%;height:100%;object-position:50% 25%}
+.cover .shade{position:absolute;right:0;top:0;width:52%;height:100%;background:linear-gradient(90deg,var(--ox) 0,rgba(90,13,9,0) 30%)}
+.cover .txt{position:absolute;left:5cqw;top:5cqw;bottom:5cqw;width:46%;display:flex;flex-direction:column}
+.cover .logo{width:17cqw}
+.cover .h-xl{margin-top:auto}
+.cover .role{font:500 1.35cqw/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-top:2cqw;color:var(--sand)}
+.cover .tag{font:italic 400 2cqw/1.3 var(--serif);margin-top:2.6cqw;padding-top:2.2cqw;border-top:1px solid rgba(255,255,255,.25);max-width:34cqw}
+.cover .kit{font:600 .95cqw/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-top:auto;opacity:.75}
+
+/* 2 contents */
+.toc .photo{left:0;top:0;width:36%;height:100%;object-position:50% 30%}
+.toc .txt{position:absolute;left:41%;right:5cqw;top:5.5cqw}
+.toc ol{list-style:none;margin:3.4cqw 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:4cqw}
+.toc li{display:flex;align-items:baseline;gap:1.4cqw;padding:1.35cqw 0;border-bottom:1px solid rgba(27,27,27,.14);font:400 1.9cqw/1.2 var(--serif)}
+.toc li b{font:600 .9cqw/1 var(--sans);letter-spacing:.12em;color:var(--red-deep);width:2.4cqw}
+.toc li span{margin-left:auto;font:500 1cqw/1 var(--sans);color:var(--soft)}
+
+/* split layouts */
+.split .photo.left{left:4cqw;top:4cqw;bottom:4cqw;width:38%;height:auto}
+.split .txt{position:absolute;left:47%;right:5cqw;top:5cqw}
+.split .txt.l{left:5cqw;right:auto;width:44%}
+.lead{font-size:1.32cqw;margin-top:2cqw}
+.sig{font:italic 400 2.2cqw/1 var(--serif);color:var(--red-deep);margin-top:1.4cqw}
+
+/* mission */
+.mission .photo{right:4cqw;top:4cqw;bottom:4cqw;width:34%;height:auto;object-position:50% 20%}
+.mission .txt{position:absolute;left:5cqw;top:5cqw;width:52%}
+.mission .quote{font:400 3.5cqw/1.15 var(--serif);margin:2cqw 0 2.4cqw}
+.mission p{color:rgba(255,255,255,.86)}
+.pill-row{display:flex;gap:.8cqw;flex-wrap:wrap;margin-top:.6cqw}
+.pill{font:600 .85cqw/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:.9cqw 1.4cqw;border-radius:99px;border:1px solid currentColor;opacity:.9}
+
+/* cards with photos */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;margin-top:2cqw}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:1.2cqw}
+.card h3{font-size:1.75cqw;margin:1.1cqw 0 .4cqw}
+.card p{font-size:1.05cqw;line-height:1.5;color:var(--soft);margin:0}
+.dark .card p,.ink .card p{color:rgba(255,255,255,.75)}
+.artistry .hero{left:0;top:0;width:44%;height:100%;object-position:50% 40%}
+.artistry .hero-t{position:absolute;left:4cqw;bottom:4.5cqw;color:#fff;z-index:2}
+.artistry .grad{position:absolute;left:0;top:0;width:44%;height:100%;background:linear-gradient(0deg,rgba(27,27,27,.7),rgba(27,27,27,0) 55%)}
+.artistry .txt{position:absolute;left:48.5%;right:4cqw;top:4.2cqw}
+.artistry .txt>p{font-size:1.12cqw;line-height:1.55;margin-top:1.4cqw}
+.artistry .cards img{aspect-ratio:16/13}
+
+/* educator */
+.edu .txt{position:absolute;left:5cqw;top:5cqw;width:40%}
+.edu .right{position:absolute;left:50%;right:4cqw;top:5cqw}
+.edu .right .cards{margin-top:0}
+.edu .right .card img{aspect-ratio:4/4.4}
+.edu .txt p{font-size:1.15cqw}
+
+/* production */
+.prod .photo{left:0;top:0;width:33%;height:100%;object-position:50% 30%}
+.prod .txt{position:absolute;left:37%;right:4cqw;top:4.2cqw}
+.prod .txt>p{font-size:1.08cqw;line-height:1.55;color:rgba(255,255,255,.82);margin:1.2cqw 0 0}
+.clients{display:grid;grid-template-columns:repeat(3,1fr);gap:.7cqw;margin-top:2cqw}
+.clients div{border:1px solid rgba(255,255,255,.2);border-radius:.8cqw;padding:1.1cqw 1.2cqw;font:400 1.55cqw/1.1 var(--serif)}
+.clients small{display:block;font:500 .78cqw/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--sand);margin-top:.4cqw}
+.campaigns{margin-top:1.6cqw;font-size:1.05cqw;color:rgba(255,255,255,.82)}
+.campaigns b{color:#fff;font-weight:600}
+
+/* weddings */
+.wed .txt{position:absolute;left:5cqw;top:5cqw;width:38%}
+.wed .txt p{font-size:1.2cqw}
+.wed .q{font:italic 400 2.1cqw/1.3 var(--serif);color:var(--red-deep);border-left:3px solid var(--red);padding-left:1.6cqw;margin-top:2cqw}
+.wed .a{left:47%;top:4cqw;width:21%;height:calc(100% - 8cqw);object-position:50% 25%}
+.wed .b{left:70%;top:4cqw;width:26%;height:calc(50% - 5cqw);object-position:50% 20%}
+.wed .c{left:70%;top:calc(50% - 0cqw);width:26%;height:calc(50% - 4cqw);object-position:50% 25%}
+
+/* team */
+.team .photo{right:0;top:0;width:55%;height:100%;object-position:50% 40%}
+.team .txt{position:absolute;left:5cqw;top:5cqw;width:36%}
+.team .txt p{font-size:1.3cqw}
+.team .stats{display:flex;gap:3cqw;margin-top:2.4cqw;padding-top:2cqw;border-top:1px solid rgba(255,255,255,.35)}
+.team .stats b{display:block;font:400 3.4cqw/1 var(--serif)}
+.team .stats span{font:600 .8cqw/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+
+/* price menu */
+.price .head{position:absolute;left:5cqw;right:5cqw;top:3.6cqw;display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid rgba(27,27,27,.16);padding-bottom:1.6cqw}
+.price .head img{width:11cqw}
+.price .body{position:absolute;left:5cqw;width:62%;top:11.6cqw}
+.price .side{position:absolute;right:5cqw;top:11.6cqw;bottom:5cqw;width:24%;display:grid;gap:1.4cqw}
+.price .side img{width:100%;height:100%;object-fit:cover;border-radius:1.2cqw;min-height:0}
+.grp{display:grid;grid-template-columns:14cqw 1fr;gap:2cqw;padding:1.15cqw 0;border-bottom:1px solid rgba(27,27,27,.1)}
+.grp:last-child{border-bottom:0}
+.grp h3{font:italic 400 2cqw/1.1 var(--serif);color:var(--red-deep);padding-top:.2cqw}
+.row{display:flex;align-items:baseline;gap:.8cqw;font-size:1.08cqw;line-height:1.35;padding:.32cqw 0}
+.row .n{font-weight:500}
+.row .d{flex:1;border-bottom:1px dotted rgba(27,27,27,.3);transform:translateY(-.3cqw)}
+.row .p{font:500 1.15cqw/1 var(--sans);white-space:nowrap}
+.row .p small{font-size:.8cqw;color:var(--soft);font-weight:400;letter-spacing:.06em;text-transform:uppercase;margin-right:.4cqw}
+.note{font-size:.88cqw;color:var(--soft);margin:-.1cqw 0 .2cqw}
+
+/* contact */
+.contact .photo{right:0;top:0;width:36%;height:100%;object-position:50% 25%}
+.contact .txt{position:absolute;left:5cqw;top:4.5cqw;width:56%}
+.contact .h-xl{font-size:6.6cqw}
+.contact .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:4cqw;margin-top:3cqw}
+.ci{margin-bottom:1.25cqw}
+.ci span{display:block;font:600 .8cqw/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+.ci b{font:400 1.6cqw/1.3 var(--serif)}
+.next{list-style:none;margin:0;padding:0}
+.next li{display:flex;gap:1cqw;padding:.85cqw 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:1.15cqw;line-height:1.35}
+.next li::before{content:"";flex:none;width:.6cqw;height:.6cqw;border-radius:50%;background:var(--red);margin-top:.5cqw}
+.contact .logo{position:absolute;left:5cqw;bottom:4cqw;width:13cqw}
+
+@page{size:1280px 720px;margin:0}
+@media print{
+  body{background:none;padding:0}
+  .toolbar{display:none}
+  .slide{width:1280px;margin:0;border-radius:0;box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar"><img src="assets/img/logo-wordmark-light.svg" alt="True Artistry"><a href="assets/guides/true-artistry-media-kit.pdf" download>Download PDF</a></div>
+
+<!-- 1 · Cover -->
+<section class="slide" aria-label="Cover"><div class="inner dark cover">
+  <img class="photo" src="assets/img/photos/109-1000.webp" alt="Iliana Rivera in a pink blazer, holding a makeup brush">
+  <div class="shade"></div>
+  <div class="txt">
+    <img class="logo" src="assets/img/logo-wordmark-light.svg" alt="True Artistry">
+    <h1 class="h-xl">Iliana<br><em>Rivera</em></h1>
+    <div class="role">Hairstylist · Makeup Artist · Educator</div>
+    <div class="tag">If you dream it, our team can achieve it.</div>
+    <div class="kit" style="margin-top:3cqw">Media kit · Orlando, Florida</div>
+  </div>
+</div></section>
+
+<!-- 2 · Contents -->
+<section class="slide" aria-label="Contents"><div class="inner toc">
+  <img class="photo" src="assets/img/photos/1-1000.webp" alt="Bride in a pearl-edged veil with radiant soft glam">
+  <div class="txt">
+    <span class="label">Media kit</span>
+    <h2 class="h-lg" style="margin-top:1.2cqw">What's <em>inside</em></h2>
+    <ol>
+      <li><b>01</b>Meet Iliana<span>03</span></li>
+      <li><b>05</b>Production<span>07</span></li>
+      <li><b>02</b>Our mission<span>04</span></li>
+      <li><b>06</b>Weddings<span>08</span></li>
+      <li><b>03</b>Makeup artistry<span>05</span></li>
+      <li><b>07</b>The True Artistry team<span>09</span></li>
+      <li><b>04</b>Makeup educator<span>06</span></li>
+      <li><b>08</b>Price menu<span>10</span></li>
+    </ol>
+  </div>
+  <div class="foot" style="left:41%"><span>True Artistry · Media kit</span><span>02</span></div>
+</div></section>
+
+<!-- 3 · About -->
+<section class="slide" aria-label="Meet Iliana"><div class="inner split">
+  <img class="photo left round" src="assets/img/iliana-rivera.webp" alt="Iliana Rivera, owner and lead artist of True Artistry" style="object-position:50% 20%">
+  <div class="txt">
+    <span class="label">01 · Owner &amp; lead artist</span>
+    <h2 class="h-lg" style="margin-top:1.2cqw">Meet <em>Iliana</em></h2>
+    <div class="lead">
+      <p>Hi, I'm Iliana, a lover of all things creative and beautiful. I believe my purpose is to spread positivity, knowledge and confidence, especially among women. Having struggled with self-confidence myself, I found my calling in helping women embrace their unique beauty.</p>
+      <p>I'm here not only as a hair and makeup artist but as a cheerleader: helping every woman feel her best and walk down the aisle knowing she is beautiful, strong and capable of anything. It is an honor to be part of that journey.</p>
+    </div>
+    <div class="sig">— Iliana Rivera</div>
+  </div>
+  <div class="foot" style="left:47%"><span>True Artistry · Media kit</span><span>03</span></div>
+</div></section>
+
+<!-- 4 · Mission -->
+<section class="slide" aria-label="Our mission"><div class="inner dark mission">
+  <img class="photo round" src="assets/img/photos/34-1000.webp" alt="Bride and her mother, both with soft glam and bouquets">
+  <div class="txt">
+    <span class="label">02 · Our mission</span>
+    <div class="quote">Every bride deserves to feel <em>celebrated</em> and empowered on her day.</div>
+    <p>We strive to elevate the bridal experience by helping every bride embrace her unique beauty with confidence and grace. Our hair and makeup artistry goes beyond appearance: it builds self-assurance while celebrating diversity and inclusivity. We believe true beauty knows no boundaries.</p>
+    <div class="pill-row"><span class="pill">Confidence</span><span class="pill">Inclusivity</span><span class="pill">Artistry</span></div>
+  </div>
+  <div class="foot" style="right:40%"><span>True Artistry · Media kit</span><span>04</span></div>
+</div></section>
+
+<!-- 5 · Makeup artistry -->
+<section class="slide" aria-label="Makeup artistry"><div class="inner artistry">
+  <img class="photo hero" src="assets/img/photos/78-1000.webp" alt="Three models with curly, wavy and textured hair and glowing skin">
+  <div class="grad"></div>
+  <div class="hero-t"><span class="label" style="color:#fff;opacity:.85">03</span><h2 class="h-lg" style="margin-top:.8cqw">Makeup<br><em style="color:#fff">artistry</em></h2></div>
+  <div class="txt">
+    <span class="label">20 years in Orlando</span>
+    <p>Iliana has been a certified professional makeup artist and licensed cosmetologist in Orlando for 20 years. She and her team work across weddings, special occasions, photoshoots, TV productions, commercials, makeup lessons and gala events. We also offer haircuts, color, manicures and pedicures, spray tanning and more.</p>
+    <div class="cards">
+      <div class="card"><img src="assets/img/photos/81-1000.webp" alt="Headshot with polished makeup, a deep red lip and natural curls" style="object-position:50% 30%"><h3>Photoshoot makeup</h3><p>A clean look that reads beautifully on camera while enhancing the client's features.</p></div>
+      <div class="card"><img src="assets/img/photos/89-1000.webp" alt="Editorial portrait with a classic red lip and long waves" style="object-position:50% 25%"><h3>Full glam</h3><p>For special occasions and production photo or video shoots.</p></div>
+    </div>
+  </div>
+  <div class="foot" style="left:48.5%"><span>True Artistry · Media kit</span><span>05</span></div>
+</div></section>
+
+<!-- 6 · Educator -->
+<section class="slide" aria-label="Makeup educator"><div class="inner cream edu">
+  <div class="txt">
+    <span class="label">04 · Makeup educator</span>
+    <h2 class="h-lg" style="margin-top:1.2cqw">Learn the <em>tricks</em> of the trade</h2>
+    <p style="margin-top:2cqw">Gather your girlfriends for an intimate, hands-on makeup lesson. Whether you want to perfect your routine or throw a glam party, our 1-on-1 and semi-private group lessons fit any occasion.</p>
+    <p>All skill levels are welcome, fellow makeup artists included. Planning a bridal shower? We'll come to you. You can also bring us to your company for a team-building experience.</p>
+    <div class="pill-row" style="color:var(--ox)"><span class="pill">1-on-1</span><span class="pill">Bridal showers</span><span class="pill">Corporate</span></div>
+  </div>
+  <div class="right">
+    <div class="cards">
+      <div class="card"><img src="assets/img/photos/49-1000.webp" alt="Bridal party getting hair and makeup done in the studio"><h3>Semi-private group lesson</h3><p>For beginner makeup artists building pro skills.</p></div>
+      <div class="card"><img src="assets/img/photos/42-1000.webp" alt="Friends in pink robes celebrating together"><h3>Girlfriends glam class</h3><p>Self-application: master your own makeup routine together.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>True Artistry · Media kit</span><span>06</span></div>
+</div></section>
+
+<!-- 7 · Production -->
+<section class="slide" aria-label="Production"><div class="inner ink prod">
+  <img class="photo" src="assets/img/photos/90-1000.webp" alt="Editorial with a red lip in a white suit among mirror balls">
+  <div class="txt">
+    <span class="label">05 · Production</span>
+    <h2 class="h-lg" style="margin-top:1.2cqw">On set, <em>on time</em>, on vision</h2>
+    <p>With over 20 years in the industry, Iliana and the True Artistry team work hand in hand with directors, photographers and stylists to bring a vision to life. From live and pre-recorded shows to live events, we fit seamlessly into any crew and adapt to any style or theme.</p>
+    <div class="clients">
+      <div>Golf Channel</div><div>ESPN</div><div>Walt Disney World</div>
+      <div>ABC<small>&amp; WFTV</small></div><div>CBS<small>&amp; WKMG</small></div><div>FOX</div>
+      <div>CW Network</div><div>Nona Media Group</div><div>Local &amp; national<small>Production companies &amp; brands</small></div>
+    </div>
+    <p class="campaigns">Recent campaigns: <b>Corkcicle × Disney</b> &nbsp;·&nbsp; <b>Corkcicle × Kendra Scott</b></p>
+  </div>
+  <div class="foot" style="left:37%"><span>True Artistry · Media kit</span><span>07</span></div>
+</div></section>
+
+<!-- 8 · Weddings -->
+<section class="slide" aria-label="Weddings"><div class="inner wed">
+  <div class="txt">
+    <span class="label">06 · Weddings</span>
+    <h2 class="h-lg" style="margin-top:1.2cqw">The most beautiful <em>you</em></h2>
+    <p style="margin-top:2cqw">I'm a bridal hair and makeup artist who loves helping brides feel like the most beautiful version of themselves on their big day.</p>
+    <p>I love bringing out natural beauty while showcasing personal style. Being part of such a momentous day is a privilege, and I treasure every chance to send a bride down the aisle confident and stunning.</p>
+    <div class="q">"Let's create some magic together and make someone's wedding day dreams come true!"</div>
+  </div>
+  <img class="photo round a" src="assets/img/photos/13-1000.webp" alt="Bride in long lace sleeves with soft waves and a veil, by the window">
+  <img class="photo round b" src="assets/img/photos/33-1000.webp" alt="Bride with natural curls and a lace veil beside her groom">
+  <img class="photo round c" src="assets/img/photos/20-1000.webp" alt="Bride with a deep red and white bouquet and soft glam">
+  <div class="foot" style="right:55%"><span>True Artistry · Media kit</span><span>08</span></div>
+</div></section>
+
+<!-- 9 · Team -->
+<section class="slide" aria-label="The True Artistry team"><div class="inner red team">
+  <img class="photo" src="assets/img/photos/108-1000.webp" alt="The True Artistry team styling a bridal party">
+  <div class="txt">
+    <span class="label">07 · The team</span>
+    <h2 class="h-lg" style="margin-top:1.2cqw">The True Artistry <em>team</em></h2>
+    <p style="margin-top:2cqw">To keep the wedding day flowing smoothly, I've built a dedicated bridal team that comes together on the day. Our hair and makeup artists are experienced, professional and reliable, and they take pride in being part of your day.</p>
+    <p>Beyond weddings, the team is ready on location for productions, special events, photoshoots and video shoots.</p>
+    <div class="stats"><div><b>20+</b><span>Years in<br>the industry</span></div><div><b>On site</b><span>Anywhere in<br>Central Florida</span></div></div>
+  </div>
+  <div class="foot" style="right:58%"><span>True Artistry · Media kit</span><span>09</span></div>
+</div></section>
+
+<!-- 10 · Price: bridal hair -->
+<section class="slide" aria-label="Price menu: bridal hair"><div class="inner price">
+  <div class="head"><div><span class="label">08 · Price menu</span><h2 class="h-md" style="margin-top:.8cqw">Bridal <em>hair</em></h2></div><img src="assets/img/logo-wordmark-dark.svg" alt="True Artistry"></div>
+  <div class="body">
+    <div class="grp"><h3>The bride</h3><div>
+      <div class="row"><span class="n">Bride hair trial</span><span class="d"></span><span class="p">$150</span></div>
+      <div class="row"><span class="n">Wedding day hairstyle / updo</span><span class="d"></span><span class="p">$175</span></div>
+      <div class="row"><span class="n">Wedding day Hollywood waves</span><span class="d"></span><span class="p">$275</span></div>
+      <div class="note">Includes extension placement</div>
+      <div class="row"><span class="n">Wedding day haircut</span><span class="d"></span><span class="p">$100</span></div>
+    </div></div>
+    <div class="grp"><h3>Bridal party &amp; guests</h3><div>
+      <div class="row"><span class="n">Medium to long hair</span><span class="d"></span><span class="p">$125</span></div>
+      <div class="row"><span class="n">Extra-long or thick hair</span><span class="d"></span><span class="p">$140</span></div>
+      <div class="row"><span class="n">Short hair</span><span class="d"></span><span class="p">$85</span></div>
+      <div class="note">Anything above the collarbone</div>
+      <div class="row"><span class="n">Flower girl, ages 9 &amp; under</span><span class="d"></span><span class="p">$60</span></div>
+    </div></div>
+    <div class="grp"><h3>Add-ons</h3><div>
+      <div class="row"><span class="n">Blow-dry</span><span class="d"></span><span class="p"><small>from</small>$50</span></div>
+      <div class="row"><span class="n">Padding for a fuller updo</span><span class="d"></span><span class="p">$10</span></div>
+      <div class="row"><span class="n">Extension placement</span><span class="d"></span><span class="p">$35</span></div>
+      <div class="row"><span class="n">Bridal glam hair piece</span><span class="d"></span><span class="p">$20</span></div>
+    </div></div>
+  </div>
+  <div class="side"><img src="assets/img/photos/4-1000.webp" alt="Bride with long soft waves, kissed by her groom"><img src="assets/img/photos/6-1000.webp" alt="Bride with crystal hair pins and a red lip" style="object-position:50% 30%"></div>
+  <div class="foot"><span>True Artistry · Media kit</span><span>10</span></div>
+</div></section>
+
+<!-- 11 · Price: bridal makeup -->
+<section class="slide" aria-label="Price menu: bridal makeup"><div class="inner price">
+  <div class="head"><div><span class="label">08 · Price menu</span><h2 class="h-md" style="margin-top:.8cqw">Bridal <em>makeup</em></h2></div><img src="assets/img/logo-wordmark-dark.svg" alt="True Artistry"></div>
+  <div class="body">
+    <div class="grp"><h3>The bride</h3><div>
+      <div class="row"><span class="n">Bride makeup trial</span><span class="d"></span><span class="p">$150</span></div>
+      <div class="row"><span class="n">Wedding day makeup</span><span class="d"></span><span class="p">$175</span></div>
+      <div class="note">Includes airbrush makeup, lashes, and a touch-up &amp; aftercare kit</div>
+    </div></div>
+    <div class="grp"><h3>Bridal party</h3><div>
+      <div class="row"><span class="n">Bridal party makeup</span><span class="d"></span><span class="p">$125</span></div>
+      <div class="row"><span class="n">Junior bridesmaid, ages 10–15</span><span class="d"></span><span class="p">$65</span></div>
+      <div class="row"><span class="n">Flower girl, ages 10 &amp; under</span><span class="d"></span><span class="p">$35</span></div>
+    </div></div>
+    <div class="grp"><h3>Add-ons</h3><div>
+      <div class="row"><span class="n">Lashes only</span><span class="d"></span><span class="p">$20</span></div>
+      <div class="row"><span class="n">Airbrush makeup</span><span class="d"></span><span class="p">$20</span></div>
+      <div class="row"><span class="n">Touch-up kit</span><span class="d"></span><span class="p">$25</span></div>
+      <div class="row"><span class="n">Male conceal / powder</span><span class="d"></span><span class="p">$40</span></div>
+      <div class="row"><span class="n">Tattoo cover-up</span><span class="d"></span><span class="p"><small>from</small>$40</span></div>
+      <div class="row"><span class="n">Body makeup</span><span class="d"></span><span class="p"><small>from</small>$40</span></div>
+      <div class="note">Evens out the complexion on the chest, back or arms</div>
+    </div></div>
+  </div>
+  <div class="side"><img src="assets/img/photos/43-1000.webp" alt="Bride with her bridesmaids in pastel gowns under an oak tree"><img src="assets/img/photos/27-1000.webp" alt="Bride with a pearl-trimmed veil and soft, glowing makeup" style="object-position:50% 30%"></div>
+  <div class="foot"><span>True Artistry · Media kit</span><span>11</span></div>
+</div></section>
+
+<!-- 12 · Price: other fees -->
+<section class="slide" aria-label="Price menu: other fees"><div class="inner price">
+  <div class="head"><div><span class="label">08 · Price menu</span><h2 class="h-md" style="margin-top:.8cqw">Other <em>fees</em></h2></div><img src="assets/img/logo-wordmark-dark.svg" alt="True Artistry"></div>
+  <div class="body">
+    <div class="grp"><h3>On location</h3><div>
+      <div class="row"><span class="n">Travel fee</span><span class="d"></span><span class="p"><small>from</small>$50</span></div>
+      <div class="row"><span class="n">Early morning, 12 AM – 6 AM, per artist</span><span class="d"></span><span class="p">$100</span></div>
+      <div class="row"><span class="n">Holiday fee, per artist</span><span class="d"></span><span class="p">$100</span></div>
+    </div></div>
+    <div class="grp"><h3>On the day</h3><div>
+      <div class="row"><span class="n">Assistant, per artist</span><span class="d"></span><span class="p">$25</span></div>
+      <div class="row"><span class="n">Touch-ups, hourly</span><span class="d"></span><span class="p">$100</span></div>
+    </div></div>
+    <div class="grp" style="border:0;margin-top:1cqw"><span></span><div style="background:var(--cream);border-radius:1.2cqw;padding:1.8cqw 2cqw">
+      <h3 style="font:400 1.9cqw/1.2 var(--serif);color:var(--ink)">No surprises</h3>
+      <p style="font-size:1.08cqw;margin:.8cqw 0 0;color:var(--soft)">Every fee is listed here and on your written quote. Check your date at <b style="color:var(--ink)">true-artistry.com/inquire</b>.</p>
+    </div></div>
+  </div>
+  <div class="side"><img src="assets/img/photos/28-1000.webp" alt="Bride in a red and pink lehenga surrounded by her bridal party" style="object-position:50% 30%"></div>
+  <div class="foot"><span>True Artistry · Media kit</span><span>12</span></div>
+</div></section>
+
+<!-- 13 · Contact -->
+<section class="slide" aria-label="Let's work together"><div class="inner dark contact">
+  <img class="photo" src="assets/img/photos/110-1000.webp" alt="Iliana Rivera smiling with a red lipstick in hand">
+  <div class="txt">
+    <span class="label">Your hair &amp; makeup expert, Iliana</span>
+    <h2 class="h-xl" style="margin-top:1.2cqw">Let's work <em>together</em></h2>
+    <div class="cols">
+      <div>
+        <div class="ci"><span>Email</span><b>info@true-artistry.com</b></div>
+        <div class="ci"><span>Phone</span><b>407-738-1155</b></div>
+        <div class="ci"><span>Website</span><b>true-artistry.com</b></div>
+        <div class="ci"><span>Instagram</span><b>@trueartistryteam<br>@yourprettyparlor</b></div>
+      </div>
+      <ul class="next">
+        <li>Book an appointment for hair and makeup</li>
+        <li>Send us your referrals: we love them</li>
+        <li>Make us a preferred vendor</li>
+        <li>Hire Iliana as an educator for your company</li>
+      </ul>
+    </div>
+  </div>
+  <img class="logo" src="assets/img/logo-wordmark-light.svg" alt="True Artistry">
+  <div class="foot" style="right:40%;left:auto;justify-content:flex-end"><span>13</span></div>
+</div></section>
+
+</body>
+</html>
