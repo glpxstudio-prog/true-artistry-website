@@ -121,7 +121,8 @@ def footer():
         ("corporate-hair-makeup-orlando.html", "Corporate"), ("editorial-hair-makeup-orlando.html", "Editorial"),
         ("makeup-classes-orlando.html", "Private classes")])
     more = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in [
-        ("areas-we-serve.html", "Areas & venues we serve"), ("join-the-team.html", "Join the team"),
+        ("areas-we-serve.html", "Areas & venues we serve"), ("vendors.html", "Preferred vendors"),
+        ("join-the-team.html", "Join the team"),
         ("privacy.html", "Privacy")])
     return f"""<footer class="site-footer">
   <div class="wrap">

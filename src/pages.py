@@ -535,6 +535,45 @@ def join(pic, img, ARROW, TEXT):
 """
 
 
+VENDORS = [
+    # (name, role, tagline, description, website, extra links)
+    ("GLPX Studio", "Photographer", "Editorial, branding and event photography",
+     "GLPX Studio is the photographer we trust to capture our work. From bridal details to branding shoots, "
+     "they know how to light hair and makeup so every look reads true on camera.",
+     "https://www.glpxstudio.com/", [("Instagram", "https://www.instagram.com/glpxstudio/")]),
+    ("MindSync", "Website &amp; systems", "Websites, automation and booking systems",
+     "MindSync built this website and the systems behind it, from our inquiry form to the follow-up that "
+     "gets you an answer within 1 business day.",
+     "https://gomindsync.com/", []),
+]
+
+
+def vendors(pic, img, ARROW, TEXT):
+    def card(v):
+        name, role, tag, text, site, extra = v
+        links = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for t, u in extra)
+        host = site.split("//")[1].strip("/").removeprefix("www.")
+        return f"""      <article class="package">
+        <div><span class="label">{role}</span><h3>{name}</h3><span class="label tag">{tag}</span></div>
+        <div><p>{text}</p>{f'<ul>{links}</ul>' if links else ''}<a class="text-link" href="{site}" target="_blank" rel="noopener">Visit {host}</a></div>
+      </article>"""
+    return f"""
+<section class="page-hero">
+  {pic(121, "Branding portrait in a pink blazer with soft waves on a pink backdrop", w=2000, eager=True)}
+  <div class="inner wrap"><span class="label">Preferred vendors</span><h1>Our<br>creative team</h1><p>The people we trust behind the camera and behind the scenes. Mention True Artistry when you reach out.</p></div>
+</section>
+<section class="sheet" aria-labelledby="vd-title">
+  <div class="wrap">
+    <h2 id="vd-title" class="h-lg">Vendors we <em>love</em> working with</h2>
+    <div class="packages vendors">
+{chr(10).join(card(v) for v in VENDORS)}
+    </div>
+    <p class="terms">Are you a wedding or event vendor in Central Florida? <a href="mailto:info@true-artistry.com">Email us</a> to collaborate.</p>
+  </div>
+</section>
+"""
+
+
 def privacy(pic, img, ARROW, TEXT):
     return """
 <section class="page-hero plain"><div class="inner wrap"><span class="label">Privacy</span><h1>Privacy</h1></div></section>
@@ -567,6 +606,8 @@ PAGES = [
      "description": "True Artistry styles brides on location across Central Florida, from Orlando and Winter Park to Lake Nona, Windermere and Kissimmee."},
     {"file": "join-the-team.html", "title": "Join Our Hair & Makeup Team | True Artistry", "body": join, "no_closing": True,
      "description": "Freelance hair and makeup artist opportunities with True Artistry in Orlando and Central Florida."},
+    {"file": "vendors.html", "title": "Preferred Vendors | True Artistry Orlando", "body": vendors,
+     "description": "True Artistry's preferred vendors in Orlando: GLPX Studio for photography and MindSync for websites and systems."},
     {"file": "privacy.html", "title": "Privacy | True Artistry", "body": privacy, "light": True, "no_closing": True, "noindex": True,
      "description": "How True Artistry uses the information you share with us."},
 ]

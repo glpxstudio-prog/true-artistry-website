@@ -183,6 +183,7 @@ em, i { font-style: italic; }
 .package { position: sticky; top: 90px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 5vw, 80px); padding: clamp(28px, 4vw, 48px) 0; border-top: 1px solid var(--line); background: var(--white); }
 .band.paper .package { background: var(--paper); }
 .package h3 { font-size: clamp(42px, 6vw, 88px); }
+.packages.vendors .package { position: static; }
 .package .tag { display: inline-block; margin-top: 16px; color: var(--red-deep); }
 .package ul { list-style: none; padding: 0; margin: 14px 0 22px; }
 .package li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
