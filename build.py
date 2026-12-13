@@ -36,12 +36,14 @@ TEXT_HREF = "sms:+14077381155?&body=Hi%20True%20Artistry!%20My%20wedding%20is%20
 
 
 SIZES = json.loads((ROOT / "assets" / "img" / "photos" / "sizes.json").read_text())
+# Version tag on photo URLs: browsers cache photos for hours, so a changed photo set needs new URLs.
+PHOTO_V = hashlib.sha1((ROOT / "src" / "images.json").read_bytes()).hexdigest()[:8]
 
 
 def img(i, w=1400):
     """Path of portfolio photo i at the closest stored width (600, 1000 or 1600)."""
     step = next((x for x in (600, 1000, 1600) if x >= w), 1600)
-    return f"assets/img/photos/{i}-{step}.webp"
+    return f"assets/img/photos/{i}-{step}.webp?v={PHOTO_V}"
 
 
 def pic(i, alt, cls="", w=1400, eager=False, sizes="(max-width: 700px) 100vw, 60vw"):
@@ -49,7 +51,7 @@ def pic(i, alt, cls="", w=1400, eager=False, sizes="(max-width: 700px) 100vw, 60
     widths = {}
     for x in (600, 1000, 1600):
         widths.setdefault(min(x, ow), x)  # files wider than the original are the original size
-    srcset = ", ".join(f"assets/img/photos/{i}-{x}.webp {real}w" for real, x in widths.items())
+    srcset = ", ".join(f"assets/img/photos/{i}-{x}.webp?v={PHOTO_V} {real}w" for real, x in widths.items())
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     c = f' class="{cls}"' if cls else ""
     return (f'<img{c} src="{img(i, w)}" srcset="{srcset}" sizes="{sizes}" alt="{alt}" '

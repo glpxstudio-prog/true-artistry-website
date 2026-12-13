@@ -81,11 +81,22 @@ em, i { font-style: italic; }
 
 /* ---------- Hero (three looks side by side, with the wordmark) ---------- */
 .hero { position: relative; background: var(--oxblood); }
-.hero-stage { position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: var(--white); display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.hero-stage { position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: var(--white); display: grid; grid-template-columns: repeat(3, 1fr); }
 .hero-stage figure { position: relative; margin: 0; overflow: hidden; }
 .hero-stage img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+/* Line the three faces up at the same height: each photo is zoomed a little from its own anchor. */
+@media (min-width: 701px) {
+  .hero-stage img { object-position: center top; }
+  .hero-stage figure:nth-child(1) img { transform: scale(1.22); transform-origin: 40% 100%; }
+  .hero-stage figure:nth-child(2) img { transform: scale(1.145); transform-origin: 50% 100%; }
+  .hero-stage figure:nth-child(3) img { transform: scale(1.66); transform-origin: 55% 0%; }
+  .hero-stage figure figcaption { top: clamp(78px, 9.5vh, 96px); }
+  /* Soft blend where the photos meet: each later photo overlaps the one before and fades in. */
+  .hero-stage figure + figure { margin-left: -7vw; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7vw); mask-image: linear-gradient(90deg, transparent 0, #000 7vw); }
+  .hero-stage figure + figure figcaption { padding-left: 7vw; }
+}
 .hero-stage figcaption { position: absolute; z-index: 2; top: clamp(96px, 14vh, 140px); left: 0; right: 0; text-align: center; color: var(--white); text-shadow: 0 1px 12px rgba(0, 0, 0, .45); }
-.hero-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(20, 12, 10, .5) 0%, rgba(20, 12, 10, .05) 32%, rgba(20, 12, 10, .15) 55%, rgba(20, 12, 10, .72) 100%); }
+.hero-stage figure::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(20, 12, 10, .5) 0%, rgba(20, 12, 10, .05) 32%, rgba(20, 12, 10, .15) 55%, rgba(20, 12, 10, .72) 100%); }
 .hero-copy { position: absolute; inset: auto 0 0; z-index: 2; padding: 0 var(--gutter) calc(var(--radius) + clamp(20px, 4vh, 48px)); text-align: center; }
 .hero-mark { width: min(92vw, 760px, 82svh); margin: 0 auto; color: var(--white); filter: drop-shadow(0 2px 24px rgba(0, 0, 0, .25)); }
 .hero-mark svg { width: 100%; height: auto; }
