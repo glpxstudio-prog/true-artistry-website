@@ -35,7 +35,7 @@ def home(pic, img, ARROW, TEXT):
     <figure>{pic(53, "Quinceañera in a teal and gold gown with a tiara and soft glam", w=1000, eager=True, sizes="(max-width: 700px) 100vw, 34vw")}<figcaption class="label">Quinceañeras</figcaption></figure>
     <figure>{pic(89, "Editorial portrait with a classic red lip and long waves in dramatic light", w=1000, eager=True, sizes="(max-width: 700px) 100vw, 34vw")}<figcaption class="label">Editorial</figcaption></figure>
     <div class="hero-copy">
-      <h1 class="hero-mark"><img src="assets/img/logo-wordmark-light.svg" alt="True Artistry" width="1100" height="430"><span class="visually-hidden"> Luxury Bridal Hair &amp; Makeup in Orlando</span></h1>
+      <h1 class="hero-mark"><img src="assets/img/logo-wordmark-light.svg" alt="True Artistry" width="1100" height="471"><span class="visually-hidden"> Luxury Bridal Hair &amp; Makeup in Orlando</span></h1>
       <p class="hero-tag label">Bridal hair &amp; makeup · Orlando &amp; Central Florida</p>
       <div class="actions hero-cta"><a class="btn light" href="inquire.html">Check your date</a><a class="btn ghost" href="portfolio.html">See the work</a></div>
     </div>

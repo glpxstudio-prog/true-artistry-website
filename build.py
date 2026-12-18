@@ -128,7 +128,7 @@ def footer():
   <div class="wrap">
     <div class="footer-top">
       <div>
-        <img class="footer-mark" src="assets/img/logo-wordmark-light.svg" alt="True Artistry" width="320" height="125">
+        <img class="footer-mark" src="assets/img/logo-wordmark-light.svg" alt="True Artistry" width="320" height="137">
         <p class="footer-note">Luxury bridal hair and makeup in Orlando and across Central Florida. In studio or on location.</p>
       </div>
       <div><p class="label fh">Services</p><ul>{services}</ul></div>
