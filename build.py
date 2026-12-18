@@ -153,7 +153,7 @@ _town_names = [c["name"] for c in CITIES]
 SCHEMA = json.dumps([{
     "@context": "https://schema.org", "@type": "BeautySalon", "@id": BIZ_ID, "name": "True Artistry",
     "legalName": "True-Artistry LLC", "url": f"{SITE}/", "telephone": "+1-407-738-1155", "email": "info@true-artistry.com",
-    "image": f"{SITE}/assets/img/og-logo.png", "logo": f"{SITE}/assets/img/og-logo.png", "priceRange": "$$",
+    "image": f"{SITE}/assets/img/og-logo.png?v=2", "logo": f"{SITE}/assets/img/og-logo.png?v=2", "priceRange": "$$",
     "address": {"@type": "PostalAddress", "streetAddress": "7350 Futures Dr, Ste 22, Studio 10",
                 "addressLocality": "Orlando", "addressRegion": "FL", "postalCode": "32819", "addressCountry": "US"},
     "geo": {"@type": "GeoCoordinates", "latitude": 28.4393782, "longitude": -81.428671},
@@ -194,7 +194,7 @@ def page(p):
 <meta property="og:description" content="{p['description']}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}/{'' if p['file'] == 'index.html' else p['file']}">
-<meta property="og:image" content="{SITE}/assets/img/og-logo.png">
+<meta property="og:image" content="{SITE}/assets/img/og-logo.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">

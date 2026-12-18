@@ -91,7 +91,7 @@ def card_page(file, cover_src, cover_srcset):
 <link rel="canonical" href="{SITE}/links">
 <meta property="og:title" content="Iliana Rivera · True Artistry">
 <meta property="og:description" content="Luxury bridal and event hair &amp; makeup in Orlando. Save my contact or book your consultation.">
-<meta property="og:image" content="{SITE}/assets/img/og-logo.png">
+<meta property="og:image" content="{SITE}/assets/img/og-logo.png?v=2">
 <meta name="theme-color" content="#5a0d09">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
